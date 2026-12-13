@@ -12,6 +12,7 @@
 <meta property="og:site_name" content="Primal Order Clan">
 
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="manifest" href="manifest.json">
 </head>
 <body data-page="dex">
 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Άνοιγμα μενού">☰</button>
@@ -196,7 +197,7 @@
 </section>
 
 <section id="mmo-costs"><h2>09 · MMO Breeding Costs & Budget</h2>
-<p>Υπολόγισε το συνολικό κόστος breeding στο MMO. Ο Κτηνοτρόφος δείχνει ₽40.000 ανά Power Item και ₽15.000 ανά Everstone — και επειδή οι δύο γονείς μένουν σε αυτόν για πάντα μαζί με τα items τους, κάθε attempt χρεώνει ξανά τα held items. Επιλογή φύλου (official guide): ₽12.000 για 50/50, ₽20.000/₽35.000 για 75/25 και ₽25.000/₽60.000 για 87.5/12.5 (συχνό/σπάνιο).</p>
+<p>Υπολόγισε το συνολικό κόστος breeding στο MMO. Ο Κτηνοτρόφος δείχνει ₽40.000 ανά Power Item και ₽15.000 ανά Everstone — και επειδή οι δύο γονείς μένουν σε αυτόν για πάντα μαζί με τα items τους, κάθε attempt χρεώνει ξανά τα held items. Επιλογή φύλου (official guide): ₽12.000 για 50/50, ₽20.000/₽35.000 για 75/25 και ₽25.000/₽60.000 για 87.5/12.5 (συχνό/σπάνιο).</p><div class="callout"><b>Shiny tip:</b> γονείς από δύο διαφορετικούς εκπαιδευτές κάνουν το shiny 6× πιο πιθανό (official guide). Χρήσιμο στο chain breeding: μοιράστε τα ζευγαρώματα σε δύο accounts — αφού κάθε σύζευξη καταναλώνει τους γονείς της, κάθε βήμα μπορεί να γίνει σε άλλον trainer χωρίς επιπλέον κόστος OT.
 <div class="grid">
 <div class="card"><h3>Κόστη ανά breeding</h3>
 <label>Power Item (Pokéyen ₽)</label><input id="costIv" type="number" min="0" step="1" value="40000">
@@ -231,6 +232,7 @@
 <script src="data/gen4-forms.js" defer></script>
 <script src="assets/js/pvp-builds.js" defer></script>
 <script src="assets/js/app.js" defer></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
 

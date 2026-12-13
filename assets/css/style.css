@@ -430,3 +430,5 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .egg-plan-goal{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
 .egg-plan-goal:last-of-type{border-bottom:none}
 .egg-plan-goal .muted{display:block}
+.breeding-plan-step.infeasible{border-color:var(--pink);background:#241320}
+.plan-consumption{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:7px;margin-top:7px}

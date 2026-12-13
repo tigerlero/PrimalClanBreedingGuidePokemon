@@ -1,0 +1,28 @@
+const CACHE='primal-order-v2';
+const CORE=[
+  'index.html','ev-training.html','breeding-lab.html','egg-moves.html','guide.html','mmo-tools.html','pokedex.html','empire-trainers.html',
+  'assets/css/style.css','assets/js/app.js','assets/js/egg-moves.js','assets/js/ev-training.js','assets/js/empire-updates.js','assets/js/pvp-builds.js',
+  'data/ev-yields.js','data/pokemon-reference-gen1-4.js','data/gen4-forms.js','data/pvp-reference.js','data/empire-trainers-updates.json',
+  'assets/img/icon-192.png','assets/img/icon-512.png','manifest.json'
+];
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(CACHE).then(cache=>Promise.allSettled(CORE.map(url=>cache.add(new Request(url,{cache:'reload'}))))).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET'||new URL(request.url).origin!==location.origin)return;
+  const isHtml=request.mode==='navigate'||(request.headers.get('accept')||'').includes('text/html');
+  if(isHtml){
+    event.respondWith(fetch(request).then(response=>{
+      const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));return response;
+    }).catch(()=>caches.match(request).then(hit=>hit||caches.match('index.html'))));
+    return;
+  }
+  event.respondWith(caches.match(request).then(hit=>hit||fetch(request).then(response=>{
+    if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy))}
+    return response;
+  })));
+});

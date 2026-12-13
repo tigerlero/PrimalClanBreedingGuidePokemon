@@ -636,12 +636,41 @@ function planCostPerAttempt(a,b){
   const items=Number(a.powerStat>=0)+Number(b.powerStat>=0);
   return num('costBreed')+items*num('costIv')+num('useGender')*num('costGender')+num('useEverstone')*num('costEverstone');
 }
+function validatePlanConsumption(){
+  const stock=new Map(),eggs=new Map();
+  parentPool.forEach(p=>{if(p.id&&p.gender)stock.set(p.id+'|'+p.gender,(stock.get(p.id+'|'+p.gender)||0)+1)});
+  const sourceFor=pd=>{
+    if(!pd||!pd.id)return {status:'unknown'};
+    const key=pd.id+'|'+pd.gender;
+    if((stock.get(key)||0)>0)return {status:'stock',key};
+    if((eggs.get(pd.id)||0)>0)return {status:'egg',key:pd.id};
+    return {status:'missing'};
+  };
+  return breedingPlanSteps.map(step=>{
+    const a=step.parentData?.[0],b=step.parentData?.[1];
+    const mother=[a,b].find(pd=>pd&&pd.gender==='female')||null;
+    const ca=sourceFor(a),cb=sourceFor(b);
+    const feasible=(ca.status==='stock'||ca.status==='egg')&&(cb.status==='stock'||cb.status==='egg');
+    if(feasible){
+      for(const [pd,src] of [[a,ca],[b,cb]]){
+        if(src.status==='stock')stock.set(src.key,stock.get(src.key)-1);
+        else eggs.set(src.key,eggs.get(src.key)-1);
+      }
+      const motherId=mother?mother.id:(a&&a.id)||(b&&b.id);
+      if(motherId)eggs.set(motherId,(eggs.get(motherId)||0)+1);
+    }
+    return {feasible,ca,cb,motherId:mother?mother.id:null};
+  });
+}
 function renderBreedingPlan(){
   const root=$('breedingPlanSteps'),summary=$('breedingPlanSummary');if(!root||!summary)return;
   root.replaceChildren();if(!breedingPlanSteps.length){summary.textContent='Δεν έχεις προσθέσει βήματα.';return}
   let product=1,expectedCost=0,allKnown=true,onePassCost=breedingPlanSteps.reduce((sum,step)=>sum+Number(step.perAttempt||0),0);
+  const validation=validatePlanConsumption();
+  let infeasible=0;
   breedingPlanSteps.forEach((step,index)=>{
     const card=document.createElement('article');card.className='breeding-plan-step';
+    const check=validation[index];if(check&&!check.feasible){card.classList.add('infeasible');infeasible++}
     const head=document.createElement('div');head.className='plan-step-head';
     const title=document.createElement('b');title.textContent=`Βήμα ${index+1} · ${step.parents[0]} + ${step.parents[1]}`;
     const remove=document.createElement('button');remove.type='button';remove.className='action-btn secondary-btn';remove.textContent='Αφαίρεση';remove.setAttribute('aria-label',`Αφαίρεση βήματος ${index+1}`);remove.addEventListener('click',()=>{breedingPlanSteps.splice(index,1);saveBreedingPlanSteps();renderBreedingPlan()});head.append(title,remove);
@@ -650,9 +679,18 @@ function renderBreedingPlan(){
     if(step.probability===null){estimate.textContent='Πιθανότητα: δεν υπολογίζεται (χρειάζονται όλα τα φυσικά IV και χωρίς Power Item).';allKnown=false}
     else if(step.probability===0){estimate.textContent='Πιθανότητα στόχου: 0% με αυτά τα δεδομένα.';product=0;expectedCost=Infinity}
     else{estimate.textContent=`Εκτίμηση ανά αυγό: ${(step.probability*100).toLocaleString('el-GR',{maximumFractionDigits:2})}% · κατά μέσο όρο ${(1/step.probability).toLocaleString('el-GR',{maximumFractionDigits:1})} attempts · αναμενόμενο κόστος ${(step.perAttempt/step.probability).toLocaleString('el-GR',{maximumFractionDigits:0})} ₽`;product*=step.probability;expectedCost+=step.perAttempt/step.probability}
-    card.append(head,details,estimate);root.append(card);
+    card.append(head,details,estimate);
+    if(check){
+      const sourceLabel=status=>status==='stock'?'από το απόθεμά σου':status==='egg'?'από προηγούμενο αυγό':'— ΔΕΝ είναι διαθέσιμος';
+      const eggLabel=check.motherId?`αυγό ${parentLabel({id:check.motherId})} (είδος μητέρας)`:'αυγό';
+      const consume=document.createElement('p');consume.className='plan-consumption';
+      consume.innerHTML=`${check.feasible?'✓ Εφικτό':'⚠ Μη εφικτό'} · Καταναλώνει: ${escapeHtml(step.parents[0])} (${sourceLabel(check.ca.status)}) + ${escapeHtml(step.parents[1])} (${sourceLabel(check.cb.status)}) → παράγει ${eggLabel}`;
+      card.append(consume);
+    }
+    root.append(card);
   });
-  summary.textContent=allKnown?`Πιθανότητα να πετύχουν με την πρώτη και τα ${breedingPlanSteps.length} βήματα: ${(product*100).toLocaleString('el-GR',{maximumFractionDigits:2})}% · Κόστος για 1 προσπάθεια ανά βήμα: ${Math.round(onePassCost).toLocaleString('el-GR')} ₽ · Αναμενόμενο κόστος μέχρι επιτυχία: ${Number.isFinite(expectedCost)?Math.round(expectedCost).toLocaleString('el-GR'):'— (μη εφικτός στόχος)'} ₽.`:`Πιθανότητα και κόστος επανάληψης εμφανίζονται μερικώς όταν κάποιο βήμα δεν έχει διαθέσιμη εκτίμηση. Κόστος για 1 προσπάθεια ανά βήμα: ${Math.round(onePassCost).toLocaleString('el-GR')} ₽. Οι υπολογισμοί κρατούν τις τιμές που ίσχυαν όταν προστέθηκε το κάθε βήμα.`;
+  const consumptionNote=`Κανόνας MMO: κάθε σύζευξη καταναλώνει και τους δύο γονείς${infeasible?` — ⚠ ${infeasible} βήμα${infeasible===1?'':'τα'} δεν ${infeasible===1?'είναι':'είναι'} εφικτά με το τρέχον απόθεμα (οι 4 γονείς του pool + τα αυγά από προηγούμενα βήματα). Αναδιοργάνωσε τη σειρά ή πιάσε περισσότερους γονείς.`:' — τα βήματα ελέγχθηκαν με σειρά και απόθεμα.'}`;
+  summary.textContent=(allKnown?`Πιθανότητα να πετύχουν με την πρώτη και τα ${breedingPlanSteps.length} βήματα: ${(product*100).toLocaleString('el-GR',{maximumFractionDigits:2})}% · Κόστος για 1 προσπάθεια ανά βήμα: ${Math.round(onePassCost).toLocaleString('el-GR')} ₽ · Αναμενόμενο κόστος μέχρι επιτυχία: ${Number.isFinite(expectedCost)?Math.round(expectedCost).toLocaleString('el-GR'):'— (μη εφικτός στόχος)'} ₽ · `:`Πιθανότητα και κόστος επανάληψης εμφανίζονται μερικώς όταν κάποιο βήμα δεν έχει διαθέσιμη εκτίμηση. Κόστος για 1 προσπάθεια ανά βήμα: ${Math.round(onePassCost).toLocaleString('el-GR')} ₽ · `)+consumptionNote;
 }
 function addCurrentBreedingStep(){
   if(dexState.species.length<493){$('planTransferStatus').textContent='Περίμενε να φορτωθούν τα δεδομένα Pokédex πριν προσθέσεις βήμα.';return}
