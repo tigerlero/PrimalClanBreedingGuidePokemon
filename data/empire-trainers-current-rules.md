@@ -41,6 +41,14 @@
 - PvP is level 50. Ranked Standard and Ubers have separate queues; Ubers has no rank (official guide).
 - The breeding calculator supports compatible, breedable species across National Dex 001–493 using the offline Gen I–IV reference. This is a compatibility/calculation scope, not a guarantee that every species is obtainable in the MMO; verify availability and rules in the in-game Dex. The active map guide remains FireRed/Kanto; HeartGold map content is still a later project expansion.
 
+## Event schedule (Greek time, from the official guide)
+
+- Route Boss: 8× daily at 00:15, 04:15, 05:20, 07:15, 10:15, 14:15, 16:15, 19:15 (Sunday 00:15 boss spawns at 01:05 after sieges). Stays up to 20 minutes; 15-minute warning via game/Discord/phone.
+- Tournaments (sign-ups open 24h before, need 2+ hours played, starts with 4+ online, cap 64): Wednesday 21:00 Standard, Saturday 21:00 Ubers, Sunday 21:00 Standard.
+- Catch the Starters!: Wednesday/Saturday/Sunday at 19:40 for 60 minutes; rewards go to the top 3 catches scored by IV, HP and level.
+- Clan war sieges end Sunday 23:00 Greek time; neutral cities are decided then.
+- Seasonal events recur yearly: Valentine's 10–16 February (Cerulean/Cianwood), Carnival until Clean Monday. Legendary island events (Southern Island, Birth Island, Navel Rock, Faraway Island, birds, Mewtwo, Johto beasts) open ad-hoc for a few days; ticket/Legend Pass costs 1,000 💎 + 300,000₽; legends are never shiny and can be met once per event.
+
 ## Data provenance
 
 - MMO-specific facts above come from the Project Empire guide and update feed.
