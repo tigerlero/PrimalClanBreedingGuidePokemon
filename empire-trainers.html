@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080e19">
-<meta name="description" content="Τρέχοντες κανόνες και αρχείο ενημερώσεων του Empire Trainers MMO.">
-<title>Empire Trainers — Source of Truth</title>
+<meta name="description" content="Τρέχοντες κανόνες και αρχείο ενημερώσεων του Project Empire MMO.">
+<title>Project Empire — Source of Truth</title>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="rules">
@@ -16,6 +16,7 @@
   <nav class="side-nav" aria-label="Κύρια πλοήγηση">
   <a href="index.html" data-page="home"><span class="nav-icon">⌂</span><span>Αρχική</span></a>
   <a href="pokedex.html" data-page="dex"><span class="nav-icon">⌕</span><span>Pokédex 001–493</span></a>
+    <a href="ev-training.html" data-page="ev"><span class="nav-icon">⚡</span><span>EV Training</span></a>
   <details class="nav-group" data-nav-page="breeding"><summary><span class="nav-icon">⚗</span><span>Αναπαραγωγή</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
     <a href="breeding-lab.html" data-page="breeding"><span>Εργαστήριο IV</span></a>
     <a href="breeding-lab.html#planner" data-page="breeding"><span>Συνδυασμός Γονέων</span></a>
@@ -37,18 +38,20 @@
 </aside>
 <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
 <div class="main-area"><main class="page-content">
-  <header class="page-header"><p class="page-kicker">EMPIRE TRAINERS · OFFICIAL SOURCES</p><h1>Τρέχοντες κανόνες &amp; ενημερώσεις</h1><p>Το επίσημο guide και η πιο πρόσφατη έκδοση υπερισχύουν κάθε παλιότερης σημείωσης.</p></header>
+  <header class="page-header"><p class="page-kicker">PROJECT EMPIRE · OFFICIAL SOURCES</p><h1>Τρέχοντες κανόνες &amp; ενημερώσεις</h1><p>Το επίσημο guide και η πιο πρόσφατη έκδοση υπερισχύουν κάθε παλιότερης σημείωσης.</p></header>
   <section class="card" id="current-truth">
     <h2>Source of truth</h2>
     <div class="callout"><b>Έλεγχος: 13 Δεκεμβρίου 2026 · Έκδοση 0.37.26.</b> Η σελίδα καταγράφει τους τρέχοντες κανόνες του MMO. Ο ενεργός χάρτης του project παραμένει FireRed· το HeartGold είναι μελλοντική επέκταση χάρτη, ενώ το Pokédex και το Breeding Lab καλύπτουν National Dex 001–493.</div>
     <p>Πηγές: <a href="https://empiretrainers.com/guide" target="_blank" rel="noopener">Επίσημος οδηγός</a> · <a href="https://empiretrainers.com/updates" target="_blank" rel="noopener">Επίσημες ενημερώσεις</a> · <a href="data/empire-trainers-current-rules.md">Τοπικό digest κανόνων</a>.</p>
     <h3>Breeding, IVs και Bottle Caps</h3>
     <ul>
+      <li>Ο Κτηνοτρόφος κρατά και τους δύο γονείς για πάντα, μαζί με τα αντικείμενα αναπαραγωγής που κρατάνε — κάθε breeding καταναλώνει και τα held items (Power item, Everstone). Το αυγό δίνεται αμέσως.</li>
       <li>Το Egg παίρνει 3 IV από τους γονείς· τα υπόλοιπα 3 είναι ο μέσος όρος των IV των δύο γονιών.</li>
       <li>Κάθε Power item κλειδώνει το δικό του stat IV στο Egg. Η έκδοση 0.37.17 επιβεβαιώνει ότι το περνάει πάντα.</li>
       <li>Το Everstone περνάει τη Nature του γονέα. Γονείς από διαφορετικούς εκπαιδευτές κάνουν το shiny 6 φορές πιθανότερο.</li>
       <li>Το breeding κοστίζει ₽15.000, ανεξάρτητα από τα φυσικά τέλεια IV των γονιών.</li>
-      <li>Στον Breeder, κάθε Power item κοστίζει ₽40.000 και το Everstone ₽15.000.</li>
+      <li>Στον Breeder, κάθε Power item κοστίζει ₽40.000 και το Everstone ₽15.000. Εναλλακτικά: Clan Mart — Power item 60 Clan Tokens, Everstone 30· Battle Tower — Power item 176 BP, Everstone 11 BP.</li>
+      <li>Επιλογή φύλου: ₽12.000 για είδη 50/50· ₽20.000 συχνό / ₽35.000 σπάνιο στα 75/25· ₽25.000 συχνό / ₽60.000 σπάνιο στα 87.5/12.5.</li>
       <li>Το Bottle Cap κάνει ένα επιλεγμένο stat να μετρά ως IV 31 μόνο για το συγκεκριμένο Pokémon· δεν περνάει στα Eggs.</li>
       <li>Bottle Cap: χρήση από Lv. 50, έως 2 ανά Pokémon και έως 4 τέλεια stats συνολικά. Η χρήση κοστίζει ₽75.000 και κλειδώνει τις ανταλλαγές για 7 ημέρες.</li>
       <li>Τα capped IV ξεχωρίζουν με ⛭. Στον optimizer σημειώνονται ξεχωριστά και δεν μετρούν ως κληρονομήσιμα.</li>
@@ -60,7 +63,7 @@
     <h3>Εξελίξεις με ώρα</h3>
     <p>Η Eevee γίνεται Espeon τη μέρα και Umbreon τη νύχτα, με βάση την ώρα που δείχνει το ρολόι του παιχνιδιού (επίσημη ενημέρωση 0.31.4). Οι εξελίξεις που εξαρτώνται από συγκεκριμένη περιοχή ακολουθούν τον αντίστοιχο τρόπο του παιχνιδιού (ενημέρωση 0.30.82).</p>
     <h3>Χάρτης αυτού του οδηγού</h3>
-    <p>Το τρέχον scope είναι FireRed/Kanto. Οι σημειώσεις του Empire Trainers μπορούν να αναφέρουν Johto και άλλες περιοχές, αλλά δεν ενεργοποιούν περιεχόμενο HeartGold στον παρόντα χάρτη.</p>
+    <p>Το τρέχον scope είναι FireRed/Kanto. Οι σημειώσεις του Project Empire μπορούν να αναφέρουν Johto και άλλες περιοχές, αλλά δεν ενεργοποιούν περιεχόμενο HeartGold στον παρόντα χάρτη.</p>
   </section>
   <section class="card" id="history">
     <h2>Ιστορικό εκδόσεων · ερωτήσεις και απαντήσεις</h2>

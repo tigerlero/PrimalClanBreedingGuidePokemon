@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Οδηγός EV training για Project Empire: βασικοί κανόνες Gen III/IV, σημεία εκπαίδευσης σε FireRed και HeartGold, βάση EV yields για όλα τα Pokémon 001–493 και υπολογιστής.">
+<title>EV Training — Primal Order Clan</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="ev">
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Άνοιγμα μενού">☰</button>
+<div class="site-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand-lockup" href="index.html" style="text-decoration:none;color:inherit"><div class="brand-mark">PO</div><div><strong>PRIMAL ORDER</strong><small>CLAN FIELD MANUAL</small></div></a>
+  <nav class="side-nav" aria-label="Κύρια πλοήγηση">
+    <a href="index.html" data-page="home"><span class="nav-icon">⌂</span><span>Αρχική</span></a>
+    <a href="pokedex.html" data-page="dex"><span class="nav-icon">⌕</span><span>Pokédex 001–493</span></a>
+    <a href="ev-training.html" data-page="ev"><span class="nav-icon">⚡</span><span>EV Training</span></a>
+    <details class="nav-group" data-nav-page="breeding"><summary><span class="nav-icon">⚗</span><span>Αναπαραγωγή</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="breeding-lab.html" data-page="breeding"><span>Εργαστήριο IV</span></a>
+      <a href="breeding-lab.html#planner" data-page="breeding"><span>Συνδυασμός Γονέων</span></a>
+    </div></details>
+    <details class="nav-group" data-nav-page="guide"><summary><span class="nav-icon">◈</span><span>Οδηγός &amp; Γνώση</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="guide.html#basics" data-page="guide"><span>Βασικοί Κανόνες</span></a>
+      <a href="guide.html#groups" data-page="guide"><span>Ομάδες Αυγών</span></a>
+      <a href="guide.html#ivs" data-page="guide"><span>Κληρονόμηση IV</span></a>
+      <a href="guide.html#items" data-page="guide"><span>Αντικείμενα Αναπαραγωγής</span></a>
+      <a href="guide.html#moves" data-page="guide"><span>Κινήσεις Αυγών</span></a>
+      <a href="egg-moves.html" data-page="egg-moves"><span>Κινήσεις Αυγών PvP</span></a>
+      <a href="empire-trainers.html" data-page="rules"><span>Κανόνες MMO</span></a>
+    </div></details>
+    <details class="nav-group" data-nav-page="mmo"><summary><span class="nav-icon">⚔</span><span>Εργαλεία MMO</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="mmo-tools.html#strategy" data-page="mmo"><span>Στρατηγική MMO</span></a>
+      <a href="mmo-tools.html#mmo-costs" data-page="mmo"><span>Υπολογισμός Κόστους</span></a>
+    </div></details>
+  </nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> ΧΑΡΤΗΣ MMO <small>FIRERED · HEARTGOLD ΑΡΓΟΤΕΡΑ</small></div>
+</aside>
+<div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+<div class="main-area"><main class="wrap">
+  <header class="hero"><div class="kicker">PVP BUILDING · EV TRAINING</div><h1>Εκπαίδευση EV</h1><p>Όλα για τα Effort Values στο <b>Project Empire</b>: πώς δουλεύουν στη Gen III/IV, πού τρένάρεις κάθε stat στον χάρτη FireRed και στο μελλοντικό HeartGold, βάση δεδομένων με τα EV yields όλων των Pokémon 001–493 και υπολογιστής προόδου.</p><span class="stamp">GEN III/IV MECHANICS · OFFLINE EV DATABASE</span></header>
+
+  <section id="ev-basics">
+    <h2>01 · Βασικοί κανόνες EV</h2>
+    <div class="grid">
+      <article class="card"><h3>Μετρητές</h3><p>Ένα Pokémon μπορεί να πιάσει <b>510 EV συνολικά</b> και έως <b>255 σε κάθε stat</b>. Κάθε <b>4 EV = 1 πόντος</b> στο αντίστοιχο stat στο επίπεδο 100. Πρακτικά ο στόχος είναι <b>252/252/4</b>, γιατί από τον 253ο EV ο πόντος σπαταλιέται.</p></article>
+      <article class="card"><h3>Από πού έρχονται</h3><p>Κάθε νίκη σε άγριο Pokémon ήtrainer δίνει τα EV yields του αντιπάλου (π.χ. Gastly +1 Sp. Atk). Οι <b>βιταμίνες</b> δίνουν +10 EV η καθεμία, έως 100 EV ανά stat (10 βιταμίνες) — μετά σταματούν να δουλεύουν.</p></article>
+      <article class="card"><h3>Πολλαπλασιαστές</h3><p>Το <b>Macho Brace</b> διπλασιάζει τα EV κάθε νίκης αλλά μειώνει την Speed στη μάχη όσο κρατιέται. Το <b>Pokérus</b> διπλασιάζει ξανά (συνδυάζεται με Macho Brace: ×4). Στη Gen IV τα <b>Power items</b> δίνουν +4 EV ανά νίκη.</p></article>
+    </div>
+    <div class="callout"><b>MMO σημειώσεις:</b> Το επίσημο guide δεν τεκμηριώνει custom EV κανόνες — ισχύουν οι Gen IV μάχες (update 0.30.50) και άρα η παραπάνω μηχανική. Επιβεβαιωμένα σημεία αγοράς: <b>Macho Brace 32 BP</b> στο Battle Tower, <b>βιταμίνες 10 BP</b> στο Battle Tower και <b>7.500₽ στο Clan Mart</b> (μία βιταμίνη ανά πόλη, έως 5 την εβδομάδα, δεμένες). Το <b>Pokérus</b> και το <b>+4 EV των Power items</b> δεν είναι επιβεβαιωμένα στο MMO — τα Power items του Breeder τεκμηριώνονται μόνο για IV inheritance, οπότε ελέγξε in-game πριν βασιστείς.</div>
+    <div class="callout">Σε αντίθεση με το breeding, το EV training <b>δεν καταναλώνει τίποτα</b>: το Pokémon σου μένει μαζί σου. Ο κανόνας «οι δύο γονείς χάνονται» ισχύει μόνο στον Κτηνοτρόφο, γι' αυτό βγάλε πρώτα τα IVs/Nature στο Lab και μετά τρένα EVs.</div>
+  </section>
+
+  <section id="ev-firered">
+    <h2>02 · Πού τρένάρεις · FireRed / LeafGreen (Κάντο)</h2>
+    <p>Ο τρέχων χάρτης του Project Empire είναι FireRed. Κλασικά σημεία ανά stat — τα yields είναι επιβεβαιωμένα από το offline dataset πιο κάτω:</p>
+    <table><thead><tr><th>Stat</th><th>Pokémon (EV)</th><th>Πού</th></tr></thead><tbody>
+      <tr><td><b>HP</b></td><td>Snorlax (+2) · Jigglypuff (+2) · Nidoran♀ (+1) · Dunsparce (+1) · Slowpoke (+1)</td><td>Snorlax: στατικά 2 στο παιχνίδι. Jigglypuff: Route 3, Mt. Moon, Route 4. Nidoran♀: Routes 3–4, Safari Zone. Dunsparce: Three Isle Port. Slowpoke: Surf — <b>μόνο LeafGreen</b>· σε FireRed χρησιμοποίησε Vs. Seeker στη Lass Julia (Route 8, 2× Clefairy = +4 HP).</td></tr>
+      <tr><td><b>Attack</b></td><td>Machop (+1) · Nidoran♂ (+1) · Paras (+1) · Krabby (+1)</td><td>Machop: Rock Tunnel, Mt. Ember, Victory Road. Nidoran♂: Routes 3–4, Safari Zone. Paras: Mt. Moon B2F, Safari Zone. Krabby: Super Rod στη θάλασσα.</td></tr>
+      <tr><td><b>Defense</b></td><td>Geodude (+1) · Onix (+1) · Tangela (+1) · Sandshrew (+1) · Graveler (+2) · Marowak (+2) · Weezing (+2)</td><td>Geodude/Onix/Graveler: Rock Tunnel, Victory Road. Tangela: Route 21, Safari Zone. Marowak: Victory Road. Weezing: Pokémon Mansion (<b>μόνο FireRed</b>). Sandshrew: Routes 4/8/9/10/11/23 (<b>μόνο LeafGreen</b>).</td></tr>
+      <tr><td><b>Sp. Atk</b></td><td>Gastly (+1) · Abra (+1) · Psyduck (+1) · Magnemite (+1) · Golduck (+2)</td><td>Gastly: Pokémon Tower 3F–7F (ατελείωτα). Abra: Routes 24–25. Psyduck/Golduck: Seafoam Islands. Magnemite: Power Plant.</td></tr>
+      <tr><td><b>Sp. Def</b></td><td>Tentacool (+1) · Drowzee (+1) · Venonat (+1)</td><td>Tentacool: Surf οπουδήποτε στη θάλασσα — η κλασική ατελείωτη πηγή. Drowzee: Routes 11–12. Venonat: Routes 12–13, Berry Forest.</td></tr>
+      <tr><td><b>Speed</b></td><td>Diglett (+1) · Zubat (+1) · Magikarp (+1) · Rattata (+1) · Pidgey/Spearow (+1)</td><td><b>Diglett's Cave είναι το καλύτερο σημείο</b>: μόνο Diglett, χτυπιούνται με μία κίνηση. Zubat: σπήλαια. Magikarp: Old Rod παντού. Rattata/Pidgey: Routes 1–4.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="ev-heartgold">
+    <h2>03 · Πού τρένάρεις · HeartGold / SoulSilver (Τζότο + Κάντο)</h2>
+    <p>Για το μελλοντικό HeartGold expansion. Στο HGSS δεν υπάρχει Vs. Seeker — ξαναμάχες μόνο μέσω τηλεφώνων στο Pokégear, οπότε τα wild σημεία έχουν μεγαλύτερη βαρύτητα:</p>
+    <table><thead><tr><th>Stat</th><th>Pokémon (EV)</th><th>Πού</th></tr></thead><tbody>
+      <tr><td><b>HP</b></td><td>Wooper (+1) · Slowpoke (+1) · Hoothoot (+1) · Dunsparce (+1) · Marill (+2) · Snorlax (+2)</td><td>Wooper: Route 32, Ruins of Alph, Union Cave. Slowpoke: Slowpoke Well. Hoothoot: Routes 29/30 τη νύχτα. Dunsparce: Dark Cave (σπάνιο). Marill: Mt. Mortar. Snorlax: στατικό δίπλα στο Diglett's Cave.</td></tr>
+      <tr><td><b>Attack</b></td><td>Machop (+1) · Sentret (+1) · Goldeen (+1) · Krabby (+1) · Machoke (+2)</td><td>Machop: Route 46, Mt. Mortar. Sentret: Route 29 (μέρα). Goldeen/Krabby: ψάρεμα σε ποτάμια/θάλασσα. Machoke: Mt. Mortar, Victory Road.</td></tr>
+      <tr><td><b>Defense</b></td><td>Geodude (+1) · Onix (+1) · Tangela (+1) · Graveler (+2)</td><td>Geodude: Union Cave, Dark Cave, Mt. Mortar, Rock Tunnel. Onix: Union Cave, Route 45, Rock Tunnel, Victory Road. Tangela: Route 21 (Κάντο). Graveler: Victory Road, Mt. Silver.</td></tr>
+      <tr><td><b>Sp. Atk</b></td><td>Gastly (+1) · Mareep (+1) · Abra (+1) · Natu (+1) · Psyduck (+1) · Flaaffy (+2) · Golduck (+2)</td><td><b>Gastly: Sprout Tower τη νύχτα — το κλασικό Johto σημείο</b>. Mareep: Routes 32/42/43 (Route 43 έχει και Flaaffy/Girafarig +2). Abra: Routes 34–35, 5–6, 24–25. Natu: Ruins of Alph. Psyduck/Golduck: surf σε Route 6, Route 35, Ilex Forest.</td></tr>
+      <tr><td><b>Sp. Def</b></td><td>Hoppip (+1) · Ledyba (+1) · Drowzee (+1) · Tentacool (+1)</td><td>Hoppip: Routes 30/31/33. Ledyba: Routes 29–30 (πρωί/μέρα). Drowzee: Routes 34–35 τη νύχτα. Tentacool: Surf στη θάλασσα.</td></tr>
+      <tr><td><b>Speed</b></td><td>Zubat (+1) · Rattata (+1) · Pidgey (+1) · Magikarp (+1) · Diglett (+1)</td><td>Zubat: Slowpoke Well, Dark Cave, Union Cave, Mt. Moon. Rattata/Pidgey: Routes 29–33. Magikarp: Old Rod. Diglett: Diglett's Cave (Κάντο πλευρά).</td></tr>
+    </tbody></table>
+    <div class="callout"><b>Bonus με ραδιόφωνο:</b> στο HGSS τα Hoenn Sound / Sinnoh Sound φέρνουν επιπλέον EV sources (π.χ. Whismur +1 HP, Bronzor +1 Def στο Victory Road) αφού πάρεις το εθνικό Dex και τις κάρτες ραδιοφώνου της κάθε περιοχής.</div>
+  </section>
+
+  <section id="ev-database">
+    <h2>04 · Βάση δεδομένων EV yields · Dex 001–493</h2>
+    <p>Αναζήτησε οποιοδήποτε Pokémon και δες τι EV δίνει. Κλικ σε ένα αποτέλεσμα ανοίγει τις Egg Moves του (για breeding planning). Yields από vanilla Gen III/IV reference, αποθηκευμένα offline.</p>
+    <div class="ev-controls">
+      <label for="evDbSearch">Αναζήτηση<input id="evDbSearch" type="search" placeholder="Όνομα ή αριθμός Dex…"></label>
+      <label for="evDbStat">Stat με EV yield<select id="evDbStat"><option value="0">Όλα τα stats</option><option value="1">HP</option><option value="2">Attack</option><option value="3">Defense</option><option value="4">Sp. Atk</option><option value="5">Sp. Def</option><option value="6">Speed</option></select></label>
+      <label for="evDbSort">Ταξινόμηση<select id="evDbSort"><option value="dex">Αριθμός Dex</option><option value="yield">Μεγαλύτερο yield</option></select></label>
+    </div>
+    <div class="dex-status" id="evDbCount" aria-live="polite"></div>
+    <div id="evDbList" class="ev-db-grid"></div>
+  </section>
+
+  <section id="ev-calc">
+    <h2>05 · Υπολογιστής &amp; tracker EV</h2>
+    <p>Για κάθε stat: βάλτε πόσες βιταμίνες έδωσες, τι EV δίνει ο αντίπαλος πουKOάρεις και πόσες μάχες κάνανες. Οι πολλαπλασιαστές εφαρμόζονται και στα base EV και στα +4 των Power items (Gen IV κανόνας). Το tracker κρατιέται στη συνεδρία του browser.</p>
+    <div id="evCalcRows"></div>
+    <div class="iv-result" id="evTotal"></div>
+    <button class="action-btn secondary-btn" id="evReset" type="button" style="margin-top:12px">Μηδένισε το tracker</button>
+    <div class="callout" style="margin-top:14px"><b>Σειρά εργασίας για PvP creature:</b> 1) Breeding Lab για IVs + Nature + Egg Moves (εδώ χάνονται οι γονείς — ένα λάθος κοστίζει), 2) level-up με το σωστό moveset πριν τις εξελίξεις που καθυστερούν, 3) EV training στα σημεία πιο πάνω, 4) Bottle Caps μόνο στο τέλος για stat που έμεινε κάτω από 31 (δεν κληρονομούνται στα Eggs και χρειάζονται Lv. 50).</div>
+  </section>
+
+  <footer><p>EV yields: vanilla Gen III/IV reference (Pokémon 001–493), αποθηκευμένα offline. Για MMO-specific EV κανόνες ισχύει ο <a href="https://empiretrainers.com/guide" target="_blank" rel="noopener">επίσημος οδηγός του Project Empire</a> και το <a href="empire-trainers.html">αρχείο updates</a>.</p></footer>
+</main></div></div>
+<script src="data/ev-yields.js"></script>
+<script src="assets/js/ev-training.js"></script>
+</body>
+</html>

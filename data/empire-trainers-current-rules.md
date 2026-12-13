@@ -1,6 +1,7 @@
-# Empire Trainers MMO — Current Rules and Data Sources
+# Project Empire MMO — Current Rules and Data Sources
 
-- Retrieved: 2026-12-13
+- Game name: Project Empire. The official site itself is branded "Project Empire" (page titles, logo, `dl/ProjectEmpire.zip`); the older "Empire Trainers" naming survives only in the domain name and older references. Both refer to the same game.
+- Retrieved: 2026-12-13 (updates re-checked against `https://empiretrainers.com/api/updates` the same day: 351/351 versions match, no content or date differences)
 - Current game version: 0.37.26
 - Official sources: https://empiretrainers.com/guide and https://empiretrainers.com/updates
 - Offline update history: `empire-trainers-updates.json` and `assets/js/empire-updates-data.js` (351 releases, v0.27.0–v0.37.26)
@@ -12,6 +13,7 @@
 - Update 0.30.50 says all 467 moves were checked to follow Generation IV battle mechanics. The offline reference now includes details and Greek/English descriptions for all 467 standard Gen I–IV moves. The update publishes these examples: Outrage 120 power, Hi Jump Kick 100, Fly 90, Dig 80, Leaf Blade 90, Zap Cannon 120; Waterfall has a 20% flinch chance; Volt Tackle has a 10% paralysis chance; Disable lasts 4–7 turns, Encore 4–8, Taunt 3–5; Struggle costs 1/4 of max HP; Recover, Soft-Boiled, and Milk Drink have 10 PP.
 - The same update lists Gen IV spread-move behavior: multi-target moves deal 75% damage in double battles and Surf also hits the ally.
 - The official guide says TMs are unlimited and can be used across regions on any compatible species. The Egg Move Tutor teaches species Egg Moves for ₽250,000 per move; the Pokémon must be in the party. Current guide locations: Four Island (Kanto), Route 34 (Johto), and Route 117 (third region).
+- EV training uses vanilla Gen III/IV mechanics (no custom MMO EV rule is documented in the guide). Confirmed item sources: Macho Brace 32 BP at the Battle Tower; vitamins 10 BP at the Battle Tower and ₽7,500 each at the Clan Mart (one vitamin type per city, up to 5 per week, bound items). Pokérus and the Gen IV Power item +4 EV bonus are unconfirmed for the MMO.
 - The MMO's in-game Dex move tabs are the authoritative learnset for an individual creature. The offline learnset bundled here is a vanilla HeartGold/SoulSilver reference, with documented MMO move-mechanic overrides applied where official updates provide exact values. It is not presented as a complete MMO custom learnset.
 - The game runs Generation IV ability mechanics (update 0.30.50). The offline Pokédex bundles current canonical ability slots for National Dex 001–493, including Hidden Ability references added after Gen IV, with Greek and English descriptions. Later-generation slots do not prove MMO availability for that species; the in-game Dex is authoritative.
 - Alternate forms available by Gen IV are bundled as separate Pokédex views for Deoxys, Unown, Castform, Burmy, Wormadam, Cherrim, Shellos, Gastrodon, Rotom, Giratina, Shaymin, and Arceus. Form types/stats are reference data; MMO availability and form-change requirements must be checked in-game.
@@ -24,10 +26,13 @@
 
 ## Breeding and items
 
+- Parent consumption (official guide, Breeder section): the Breeder stands outside the Day Care, takes both creatures and the Egg is given right away. Both parents stay with the Breeder for good, together with the breeding items they hold. Each breeding therefore also consumes any held Power item or Everstone on the parents.
+- Gender selection costs (official guide): ₽12,000 for 50/50 species; ₽20,000 common / ₽35,000 rare at 75/25; ₽25,000 common / ₽60,000 rare at 87.5/12.5.
 - An Egg receives three IVs from its parents; the remaining three are the average of both parents' values. Power items lock their matching IV.
 - Current rule: Power items always pass that IV (update 0.37.17). This supersedes update 0.37.15's temporary 95% chance.
 - Everstone passes the parent's Nature. Parents belonging to different trainers make a shiny six times more likely (official guide).
-- Breeding costs ₽15,000 regardless of the parents' natural perfect IVs (update 0.36.64, superseding 0.36.62's temporary scaling price). Power items cost ₽40,000 and Everstone costs ₽15,000 in the user's Poké Mart reference.
+- Breeding costs ₽15,000 regardless of the parents' natural perfect IVs (update 0.36.64, superseding 0.36.62's temporary scaling price). Power items cost ₽40,000 and Everstone costs ₽15,000 at the Breeder (official guide). Other confirmed sources: Clan Mart — Power item 60 Clan Tokens, Everstone 30; Battle Tower — Power item 176 BP, Everstone 11 BP.
+- Because both parents stay with the Breeder along with their held items, the calculator charges held-item prices on every attempt, not once.
 - A Bottle Cap costs 40 Hunter Seals and ₽75,000 to apply. It makes one selected stat count as IV 31 for that creature only; capped IVs do not pass to Eggs. Use requires level 50+, at most two Caps per creature, and no more than four perfect stats total. A capped creature is trade-locked for seven days; capped IVs show the ⛭ mark (official guide).
 
 ## Evolution and PvP scope
@@ -38,6 +43,6 @@
 
 ## Data provenance
 
-- MMO-specific facts above come from the Empire Trainers guide and update feed.
+- MMO-specific facts above come from the Project Empire guide and update feed.
 - Pokémon, evolution, move, stat, and ability reference entries come from PokéAPI and are bundled for offline use. The project normalizes historical types/stats and move values to Gen IV where PokéAPI provides history.
 - Greek ability and move descriptions are machine translations of the English reference effects. The English effect remains alongside them; MMO-specific ability behavior may differ and should be confirmed in-game.

@@ -398,3 +398,25 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .pvp-team-guide li{margin:5px 0}
 .pvp-team-guide p{font-size:11px}
 @media(max-width:600px){.pvp-build-panel{padding:11px}.pvp-team-controls{grid-template-columns:90px minmax(0,1fr);gap:6px}.pvp-team-controls select{font-size:11px}.pvp-teammate{grid-template-columns:1fr}.pvp-teammate p{grid-column:auto}}
+
+/* EV Training page */
+.ev-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0}
+.ev-db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin-top:10px}
+.ev-chip{display:flex;flex-direction:column;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 11px;color:var(--txt);text-decoration:none;font-size:13px}
+.ev-chip b{color:var(--txt)}
+.ev-chip small{color:var(--muted)}
+.ev-chip:hover{border-color:var(--cyan)}
+.ev-chip-yields{display:flex;flex-wrap:wrap;gap:4px}
+.ev-yield{font-size:11px;font-weight:800;color:var(--gold);background:#231d10;border:1px solid #4d3f1e;border-radius:6px;padding:1px 6px}
+.ev-stat-row{display:grid;grid-template-columns:74px repeat(3,minmax(0,1fr)) repeat(3,auto) minmax(170px,1.2fr);gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin:8px 0}
+.ev-stat-row label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.ev-stat-row label input[type=number],.ev-stat-row label select{width:82px;padding:7px}
+.ev-stat-row input[type=checkbox]{width:15px;min-height:15px;height:15px;accent-color:var(--cyan)}
+.ev-stat-name{font-weight:850;color:var(--cyan);font-size:15px}
+.ev-stat-out{display:flex;flex-direction:column;gap:4px}
+.ev-ev{font-weight:850;color:var(--gold)}
+.ev-bar{height:9px;background:#0d1626;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ev-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),#3fb9c4);transition:width .2s}
+.ev-fill.full{background:linear-gradient(90deg,var(--green),#4fc98a)}
+@media(max-width:900px){.ev-stat-row{grid-template-columns:1fr 1fr;gap:7px}.ev-stat-name{grid-column:1/-1}.ev-stat-out{grid-column:1/-1}}
+@media(max-width:600px){.ev-controls{grid-template-columns:1fr}}
