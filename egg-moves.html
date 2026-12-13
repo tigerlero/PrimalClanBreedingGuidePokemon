@@ -50,7 +50,15 @@
     <p>Διάλεξε Pokémon για να δεις Egg Moves από το offline HeartGold/SoulSilver learnset (Gen IV). Οι κινήσεις ταξινομούνται πρώτα κατά priority και μετά κατά δύναμη· οι ετικέτες δείχνουν STAB, κάλυψη τύπου ή υποστήριξη. Είναι πρακτικές ενδείξεις PvP, όχι καθολική κατάταξη ή επιβεβαίωση MMO learnset.</p>
     <div class="egg-move-controls"><label for="eggMovePokemon">Pokémon</label><select id="eggMovePokemon"><option value="">Φόρτωση National Dex…</option></select><label for="eggMoveRole">Ρόλος κίνησης</label><select id="eggMoveRole"><option value="all">Όλοι οι ρόλοι</option><option value="priority">Προτεραιότητα</option><option value="damage">Ζημιά / κάλυψη</option><option value="utility">Setup / υποστήριξη</option></select></div>
     <div id="eggMoveStatus" class="dex-status" aria-live="polite">Φόρτωση Pokémon…</div>
+    <div class="callout"><b>Κανόνας Gen IV:</b> ο <b>πατέρας</b> περνάει τις Egg Moves και η μητέρα καθορίζει το είδος του μωρού. Στο <b>Project Empire</b> κάθε σύζευξη καταναλώνει και τους δύο γονείς, οπότε στόχευσε πατέρα που περνάει πολλές κινήσεις μαζί — και θυμήσου το Egg Move Tutor (₽250.000/κίνηση) ως εναλλακτική. Σημείωση: genderless Pokémon δεν κληρονομούν Egg Moves με breeding.</div>
     <div id="eggMoveResults" class="egg-move-results"></div>
+  </section>
+  <section id="egg-plan">
+    <h2>Σχέδιο breeding για κινήσεις</h2>
+    <div class="card" id="eggMoveGoals" style="display:none">
+      <div id="eggMoveGoalList"></div>
+      <div id="eggMoveFathers"></div>
+    </div>
   </section>
   <section id="how-to-get-eggmoves">
     <h2>Πώς τα αποκτάς στο MMO</h2>

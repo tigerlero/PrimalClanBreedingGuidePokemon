@@ -423,3 +423,10 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .iv-paste-row{display:flex;gap:6px}
 .iv-paste-row input{flex:1;min-width:0}
 .iv-paste-row button{flex:0 0 auto;white-space:nowrap}
+.egg-goal-toggle{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:3px 8px;margin-left:auto;cursor:pointer;white-space:nowrap}
+.egg-goal-toggle input{width:14px;min-height:14px;height:14px;accent-color:var(--gold);margin:0}
+.egg-move-card.goal{border-color:var(--gold)}
+.egg-move-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.egg-plan-goal{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.egg-plan-goal:last-of-type{border-bottom:none}
+.egg-plan-goal .muted{display:block}
