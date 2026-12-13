@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Οδηγός επιλογής και απόκτησης Egg Moves για PvP στο Empire Trainers MMO.">
+<title>Egg Moves για PvP — Primal Order Clan</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="egg-moves">
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Άνοιγμα μενού">☰</button>
+<div class="site-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand-lockup" href="index.html" style="text-decoration:none;color:inherit"><div class="brand-mark">PO</div><div><strong>PRIMAL ORDER</strong><small>CLAN FIELD MANUAL</small></div></a>
+  <nav class="side-nav" aria-label="Κύρια πλοήγηση">
+    <a href="index.html" data-page="home"><span class="nav-icon">⌂</span><span>Αρχική</span></a>
+    <a href="pokedex.html" data-page="dex"><span class="nav-icon">⌕</span><span>Pokédex 001–493</span></a>
+    <details class="nav-group" data-nav-page="breeding"><summary><span class="nav-icon">⚗</span><span>Αναπαραγωγή</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="breeding-lab.html" data-page="breeding"><span>Εργαστήριο IV</span></a>
+      <a href="breeding-lab.html#planner" data-page="breeding"><span>Συνδυασμός Γονέων</span></a>
+    </div></details>
+    <details class="nav-group" data-nav-page="guide"><summary><span class="nav-icon">◈</span><span>Οδηγός &amp; Γνώση</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="guide.html#basics" data-page="guide"><span>Βασικοί Κανόνες</span></a>
+      <a href="guide.html#groups" data-page="guide"><span>Ομάδες Αυγών</span></a>
+      <a href="guide.html#ivs" data-page="guide"><span>Κληρονόμηση IV</span></a>
+      <a href="guide.html#items" data-page="guide"><span>Αντικείμενα Αναπαραγωγής</span></a>
+      <a href="guide.html#moves" data-page="guide"><span>Κινήσεις Αυγών</span></a>
+      <a href="egg-moves.html" data-page="egg-moves"><span>Κινήσεις Αυγών PvP</span></a>
+      <a href="empire-trainers.html" data-page="rules"><span>Κανόνες MMO</span></a>
+    </div></details>
+    <details class="nav-group" data-nav-page="mmo"><summary><span class="nav-icon">⚔</span><span>Εργαλεία MMO</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="mmo-tools.html#strategy" data-page="mmo"><span>Στρατηγική MMO</span></a>
+      <a href="mmo-tools.html#mmo-costs" data-page="mmo"><span>Υπολογισμός Κόστους</span></a>
+    </div></details>
+  </nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> ΧΑΡΤΗΣ MMO <small>FIRERED · HEARTGOLD ΑΡΓΟΤΕΡΑ</small></div>
+</aside>
+<div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+<div class="main-area"><main class="wrap">
+  <header class="hero"><div class="kicker">PVP BUILDING · EGG MOVES</div><h1>Κινήσεις Αυγών για PvP</h1><p>Βρες Egg Move candidates για breedable Pokémon του National Dex 001–493, δες τον ρόλο τους στη μάχη και επιβεβαίωσε την MMO διαθεσιμότητα στο in-game Dex.</p><span class="stamp">GEN I–IV · OFFLINE HGSS REFERENCE</span></header>
+  <section id="egg-move-finder">
+    <h2>Εξερεύνηση Egg Moves</h2>
+    <p>Διάλεξε Pokémon για να δεις Egg Moves από το offline HeartGold/SoulSilver learnset (Gen IV). Οι κινήσεις ταξινομούνται πρώτα κατά priority και μετά κατά δύναμη· οι ετικέτες δείχνουν STAB, κάλυψη τύπου ή υποστήριξη. Είναι πρακτικές ενδείξεις PvP, όχι καθολική κατάταξη ή επιβεβαίωση MMO learnset.</p>
+    <div class="egg-move-controls"><label for="eggMovePokemon">Pokémon</label><select id="eggMovePokemon"><option value="">Φόρτωση National Dex…</option></select><label for="eggMoveRole">Ρόλος κίνησης</label><select id="eggMoveRole"><option value="all">Όλοι οι ρόλοι</option><option value="priority">Προτεραιότητα</option><option value="damage">Ζημιά / κάλυψη</option><option value="utility">Setup / υποστήριξη</option></select></div>
+    <div id="eggMoveStatus" class="dex-status" aria-live="polite">Φόρτωση Pokémon…</div>
+    <div id="eggMoveResults" class="egg-move-results"></div>
+  </section>
+  <section id="how-to-get-eggmoves">
+    <h2>Πώς τα αποκτάς στο MMO</h2>
+    <div class="callout"><b>Τρέχων επίσημος κανόνας:</b> ο Egg Move Tutor μαθαίνει σε ένα Pokémon κινήσεις που το είδος του αποκτά κανονικά μόνο από Egg. Κοστίζει ₽250.000 ανά κίνηση και το Pokémon πρέπει να είναι στην ομάδα. Στον FireRed χάρτη, ο Tutor βρίσκεται κοντά στο Day-Care στο Four Island.</div>
+    <ol><li>Διάλεξε πρώτα τον ρόλο της ομάδας σου: sweeper, wallbreaker, support ή defensive pivot.</li><li>Έλεγξε αν το Egg Move προσφέρει κάλυψη τύπου, προτεραιότητα, setup ή υποστήριξη που λείπει από το moveset.</li><li>Επιβεβαίωσε την κίνηση στην καρτέλα του Pokémon ή στον Tutor μέσα στο MMO πριν ξοδέψεις χρήματα. Η λίστα παραπάνω είναι Gen IV reference και το MMO μπορεί να έχει διαφορετικά learnsets.</li><li>Πρόσεξε το κόστος: κάθε κίνηση χρεώνεται ξεχωριστά. Σχεδίασε Nature, Ability, IVs και τα υπόλοιπα moves πριν την τελική PvP ομάδα.</li></ol>
+    <p>Το επίσημο guide είναι η πηγή των τρεχόντων κανόνων: <a href="https://empiretrainers.com/guide" target="_blank" rel="noopener">Empire Trainers Player Guide</a>. Οι αλλαγές που επηρεάζουν κινήσεις και breeding φαίνονται στο <a href="https://empiretrainers.com/updates" target="_blank" rel="noopener">ιστορικό updates</a>.</p>
+  </section>
+  <section><h2>Πώς να ξεχωρίζεις χρήσιμα PvP Egg Moves</h2><div class="grid">
+    <article class="card"><h3>Προτεραιότητα</h3><p>Κινήσεις με positive priority μπορούν να τελειώσουν γρήγορο ή χαμηλό HP αντίπαλο πριν επιτεθεί. Έλεγξε δύναμη, τύπο και αν το Pokémon τις αξιοποιεί με STAB.</p></article>
+    <article class="card"><h3>Κάλυψη</h3><p>Μια Egg Move διαφορετικού τύπου από τα STAB σου μπορεί να χτυπήσει counters. Διάλεξέ την με βάση τις αδυναμίες που έχει πραγματικά η ομάδα σου.</p></article>
+    <article class="card"><h3>Setup και υποστήριξη</h3><p>Κινήσεις που ενισχύουν stats, προκαλούν status ή βοηθούν την ομάδα μπορεί να αξίζουν περισσότερο από μια κίνηση με υψηλή δύναμη. Η αξία εξαρτάται από ρόλο, ταχύτητα και αντοχή.</p></article>
+  </div><div class="callout">Δεν υπάρχει μία «καλύτερη» Egg Move για κάθε Pokémon. Συνδύασε την κίνηση με Ability, Nature, IVs, αντικείμενο και το format PvP που παίζεις.</div></section>
+  <footer><p>Offline move reference: vanilla HeartGold/SoulSilver (Gen IV). Για MMO learnset και mechanics, ισχύει ο <a href="https://empiretrainers.com/guide" target="_blank" rel="noopener">επίσημος οδηγός</a> και ο in-game Dex.</p></footer>
+</main></div></div>
+<script src="data/pokemon-reference-gen1-4.js"></script>
+<script src="assets/js/egg-moves.js"></script>
+</body>
+</html>
+

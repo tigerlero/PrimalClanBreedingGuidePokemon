@@ -1,0 +1,43 @@
+# Empire Trainers MMO — Current Rules and Data Sources
+
+- Retrieved: 2026-12-13
+- Current game version: 0.37.26
+- Official sources: https://empiretrainers.com/guide and https://empiretrainers.com/updates
+- Offline update history: `empire-trainers-updates.json` and `assets/js/empire-updates-data.js` (351 releases, v0.27.0–v0.37.26)
+- The current official guide and latest applicable update take precedence over older release notes.
+
+## Battle rules and learnsets
+
+- The official guide says battles follow the original games unless an MMO addition is documented.
+- Update 0.30.50 says all 467 moves were checked to follow Generation IV battle mechanics. The offline reference now includes details and Greek/English descriptions for all 467 standard Gen I–IV moves. The update publishes these examples: Outrage 120 power, Hi Jump Kick 100, Fly 90, Dig 80, Leaf Blade 90, Zap Cannon 120; Waterfall has a 20% flinch chance; Volt Tackle has a 10% paralysis chance; Disable lasts 4–7 turns, Encore 4–8, Taunt 3–5; Struggle costs 1/4 of max HP; Recover, Soft-Boiled, and Milk Drink have 10 PP.
+- The same update lists Gen IV spread-move behavior: multi-target moves deal 75% damage in double battles and Surf also hits the ally.
+- The official guide says TMs are unlimited and can be used across regions on any compatible species. The Egg Move Tutor teaches species Egg Moves for ₽250,000 per move; the Pokémon must be in the party. Current guide locations: Four Island (Kanto), Route 34 (Johto), and Route 117 (third region).
+- The MMO's in-game Dex move tabs are the authoritative learnset for an individual creature. The offline learnset bundled here is a vanilla HeartGold/SoulSilver reference, with documented MMO move-mechanic overrides applied where official updates provide exact values. It is not presented as a complete MMO custom learnset.
+- The game runs Generation IV ability mechanics (update 0.30.50). The offline Pokédex bundles current canonical ability slots for National Dex 001–493, including Hidden Ability references added after Gen IV, with Greek and English descriptions. Later-generation slots do not prove MMO availability for that species; the in-game Dex is authoritative.
+- Alternate forms available by Gen IV are bundled as separate Pokédex views for Deoxys, Unown, Castform, Burmy, Wormadam, Cherrim, Shellos, Gastrodon, Rotom, Giratina, Shaymin, and Arceus. Form types/stats are reference data; MMO availability and form-change requirements must be checked in-game.
+
+## Hidden Abilities
+
+- Update 0.30.95 introduced Hidden Abilities, shown with a gold Hidden tag. They can be found rarely in hordes or through breeding; an eligible parent passes the Hidden Ability with 60% probability. Ditto never passes it.
+- Update 0.30.96 says the Hidden Ability can pass even when the baby only gains that ability after evolving; the Summary and Breeder show the future Hidden Ability. The update also added incense breeding and Sinnoh second abilities for many early species on new catches and Eggs.
+- Species-specific exclusions apply to Ranked and tournaments: Politoed with Drizzle, Vulpix/Ninetales with Drought, and Torchic/Combusken/Blaziken with Speed Boost are excluded there, but allowed elsewhere (update 0.30.95).
+
+## Breeding and items
+
+- An Egg receives three IVs from its parents; the remaining three are the average of both parents' values. Power items lock their matching IV.
+- Current rule: Power items always pass that IV (update 0.37.17). This supersedes update 0.37.15's temporary 95% chance.
+- Everstone passes the parent's Nature. Parents belonging to different trainers make a shiny six times more likely (official guide).
+- Breeding costs ₽15,000 regardless of the parents' natural perfect IVs (update 0.36.64, superseding 0.36.62's temporary scaling price). Power items cost ₽40,000 and Everstone costs ₽15,000 in the user's Poké Mart reference.
+- A Bottle Cap costs 40 Hunter Seals and ₽75,000 to apply. It makes one selected stat count as IV 31 for that creature only; capped IVs do not pass to Eggs. Use requires level 50+, at most two Caps per creature, and no more than four perfect stats total. A capped creature is trade-locked for seven days; capped IVs show the ⛭ mark (official guide).
+
+## Evolution and PvP scope
+
+- Evolution conditions use the relevant original game's rules, including time-of-day friendship evolutions; MMO updates can add or correct locations and methods. Check the in-game condition when the MMO differs.
+- PvP is level 50. Ranked Standard and Ubers have separate queues; Ubers has no rank (official guide).
+- The breeding calculator supports compatible, breedable species across National Dex 001–493 using the offline Gen I–IV reference. This is a compatibility/calculation scope, not a guarantee that every species is obtainable in the MMO; verify availability and rules in the in-game Dex. The active map guide remains FireRed/Kanto; HeartGold map content is still a later project expansion.
+
+## Data provenance
+
+- MMO-specific facts above come from the Empire Trainers guide and update feed.
+- Pokémon, evolution, move, stat, and ability reference entries come from PokéAPI and are bundled for offline use. The project normalizes historical types/stats and move values to Gen IV where PokéAPI provides history.
+- Greek ability and move descriptions are machine translations of the English reference effects. The English effect remains alongside them; MMO-specific ability behavior may differ and should be confirmed in-game.

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Primal Order Clan Generation III Pokémon breeding compendium and MMO tools.">
+<title>Breeding Knowledge Base — Primal Order Clan</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="guide">
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Άνοιγμα μενού">☰</button>
+<div class="site-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand-lockup" href="index.html" style="text-decoration:none;color:inherit">
+    <div class="brand-mark">PO</div>
+    <div><strong>PRIMAL ORDER</strong><small>CLAN FIELD MANUAL</small></div>
+  </a>
+  <nav class="side-nav" aria-label="Κύρια πλοήγηση">
+  <a href="index.html" data-page="home"><span class="nav-icon">⌂</span><span>Αρχική</span></a>
+  <a href="pokedex.html" data-page="dex"><span class="nav-icon">⌕</span><span>Pokédex 001–493</span></a>
+  <details class="nav-group" data-nav-page="breeding"><summary><span class="nav-icon">⚗</span><span>Αναπαραγωγή</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+    <a href="breeding-lab.html" data-page="breeding"><span>Εργαστήριο IV</span></a>
+    <a href="breeding-lab.html#planner" data-page="breeding"><span>Συνδυασμός Γονέων</span></a>
+  </div></details>
+  <details class="nav-group" data-nav-page="guide"><summary><span class="nav-icon">◈</span><span>Οδηγός & Γνώση</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+    <a href="guide.html#basics" data-page="guide"><span>Βασικοί Κανόνες</span></a>
+    <a href="guide.html#groups" data-page="guide"><span>Ομάδες Αυγών</span></a>
+    <a href="guide.html#ivs" data-page="guide"><span>Κληρονόμηση IV</span></a>
+    <a href="guide.html#items" data-page="guide"><span>Αντικείμενα Αναπαραγωγής</span></a>
+    <a href="guide.html#moves" data-page="guide"><span>Κινήσεις Αυγών</span></a><a href="egg-moves.html" data-page="egg-moves"><span>Κινήσεις Αυγών PvP</span></a>
+    <a href="empire-trainers.html" data-page="rules"><span>Κανόνες MMO</span></a>
+  </div></details>
+  <details class="nav-group" data-nav-page="mmo"><summary><span class="nav-icon">⚔</span><span>Εργαλεία MMO</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+    <a href="mmo-tools.html#strategy" data-page="mmo"><span>Στρατηγική MMO</span></a>
+    <a href="mmo-tools.html#mmo-costs" data-page="mmo"><span>Υπολογισμός Κόστους</span></a>
+  </div></details>
+</nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span> ΧΑΡΤΗΣ MMO <small>FIRERED · HEARTGOLD ΑΡΓΟΤΕΡΑ</small></div>
+</aside>
+<div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+<div class="main-area">
+
+
+<main class="wrap">
+<header class="hero">
+<div class="kicker">PRIMAL ORDER CLAN · MMO FIELD MANUAL</div>
+<h1>🥚 BREEDING<br>COMPENDIUM</h1>
+<p>Ο πρακτικός οδηγός breeding για το <b>Pokémon MMO στον χάρτη FireRed</b>: Egg Groups, συμβατότητα, IVs, Nature, Egg Moves και στρατηγική για MMO.</p>
+<span class="stamp">FIRE RED MAP · CURRENT</span><span class="stamp" style="margin-left:7px">BY PRIMAL ORDER CLAN</span>
+<div class="warning"><b>⚠ MMO ΚΑΝΟΝΑΣ — ΠΡΟΣΟΧΗ:</b> Στο MMO που περιγράφεις, <b>και οι δύο γονείς εξαφανίζονται μετά το breeding</b>. Δεν υπάρχει δεύτερη προσπάθεια με το ίδιο ζευγάρι. Έλεγξε IVs, Nature, φύλο, Egg Group και moves πριν επιβεβαιώσεις.</div>
+</header>
+
+<section id="home-dashboard" class="home-dashboard">
+  <div class="home-eyebrow">WELCOME TO THE FIELD MANUAL</div>
+  <h2>PRIMAL ORDER CLAN <span>·</span> BREEDING HQ</h2>
+  <p>Ο κεντρικός οδηγός breeding για τον τρέχοντα χάρτη FireRed του MMO. HeartGold θα προστεθεί αργότερα. Οργάνωσε τους γονείς σου, έλεγξε Egg Groups και IVs και υπολόγισε το κόστος πριν από κάθε breeding.</p>
+  <div class="home-grid">
+    <a class="home-tile" href="pokedex.html"><span class="home-tile-icon">⌕</span><strong>Pokédex 001–493</strong><small>Αναζήτηση Pokémon, Egg Groups και συμβατών parents.</small><b>OPEN DATABASE →</b></a>
+    <a class="home-tile" href="breeding-lab.html"><span class="home-tile-icon">⚗</span><strong>Breeding Lab</strong><small>Καταχώρισε γονείς, IVs και βρες το καλύτερο pairing.</small><b>OPEN LAB →</b></a>
+    <a class="home-tile" href="guide.html"><span class="home-tile-icon">◈</span><strong>Knowledge Base</strong><small>Βασικοί κανόνες, Egg Groups, IV inheritance και items.</small><b>READ THE GUIDE →</b></a>
+    <a class="home-tile" href="mmo-tools.html"><span class="home-tile-icon">⚔</span><strong>MMO Tools</strong><small>Στρατηγική breeding και υπολογισμός κόστους.</small><b>OPEN TOOLS →</b></a>
+  </div>
+  <div class="home-alert"><b>FIRE RED MAP</b><span>Τώρα παίζουμε στον χάρτη FireRed. Το HeartGold θα ανοίξει αργότερα. Στο MMO που περιγράφεις, και οι δύο γονείς καταναλώνονται μετά το breeding. Έλεγξε τα πάντα πριν επιβεβαιώσεις.</span></div>
+</section>
+
+<section id="dex"><h2>Pokédex 001–493 · Αναζήτηση & συμβατοί parents</h2>
+<p>Αναζήτησε οποιοδήποτε Pokémon της Generation III, άνοιξε την καρτέλα του και δες Egg Groups, δυνατότητα breeding και συμβατούς partners. Η τρέχουσα περιοχή του MMO είναι ο χάρτης FireRed. Τα δεδομένα Pokémon, Abilities, κινήσεων και εξελίξεων είναι αποθηκευμένα τοπικά και λειτουργούν offline.</p>
+<div class="dex-toolbar">
+  <input id="dexSearch" type="search" aria-label="Αναζήτηση Pokémon" placeholder="🔎 Όνομα ή αριθμός Dex…" autocomplete="off"><span id="dexCount" class="dex-count" aria-live="polite"></span>
+  <select id="dexGroup"><option value="">Όλα τα Egg Groups</option></select>
+</div>
+<div id="dexStatus" class="dex-status">Φόρτωση Pokédex 001–493…</div>
+<div class="dex-layout">
+  <div id="dexList" class="dex-list" role="list" aria-label="Λίστα Pokémon"></div>
+  <article id="dexDetail" class="dex-detail"><div class="muted" style="text-align:center;padding:65px 10px">Επίλεξε ένα Pokémon από τη λίστα για να δεις αναλυτικά στοιχεία και συμβατούς parents.</div></article>
+</div>
+</section>
+
+<section id="basics"><h2>01 · Πώς λειτουργεί το breeding</h2>
+<div class="grid">
+<div class="card"><div class="big">♀ + ♂</div><h3>Συμβατό ζευγάρι</h3><p>Δύο Pokémon διαφορετικού φύλου μπορούν να κάνουν Egg όταν μοιράζονται τουλάχιστον ένα Egg Group.</p></div>
+<div class="card"><div class="big">Ditto</div><h3>Ο universal partner</h3><p>Το Ditto μπορεί να ζευγαρώσει με Pokémon που μπορούν να αναπαραχθούν, ανεξάρτητα από Egg Group. Δεν αναπαράγεται με άλλο Ditto.</p></div>
+<div class="card"><div class="big">♀ → Egg</div><h3>Ποιο Pokémon βγαίνει;</h3><p>Συνήθως το Egg είναι η βασική μορφή της μητέρας. Με Ditto, είναι η βασική μορφή του άλλου γονέα.</p></div>
+<div class="card"><div class="big">—</div><h3>Δεν αναπαράγονται</h3><p>Τα Pokémon του Undiscovered Egg Group, τα περισσότερα Legendary και τα baby Pokémon δεν μπορούν να κάνουν breed.</p></div>
+</div>
+<div class="callout"><b>Σημαντικό:</b> Το Nidoran♀ και το Nidoran♂ ανήκουν σε διαφορετικές γραμμές φύλου, αλλά η οικογένεια Nidoran έχει ειδική συμπεριφορά. Για ασφαλές αποτέλεσμα, χρησιμοποίησε συμβατό partner ή Ditto.</div>
+<div class="callout"><b>Εξελίξεις με βάση την ώρα:</b> Στον χάρτη FireRed του MMO υπάρχουν time-based evolutions. Παράδειγμα: Eevee εξελίσσεται σε Espeon την ημέρα ή Umbreon τη νύχτα, όταν πληρούνται οι απαιτήσεις φιλίας. Έλεγξε την ώρα του παιχνιδιού και τις προϋποθέσεις μέσα στο MMO πριν εξελίξεις Pokémon· οι κανόνες του MMO υπερισχύουν των vanilla FireRed.</div>
+</section>
+
+<section id="groups"><h2>02 · Egg Groups της Generation III</h2>
+<p>Για να γίνει breed χωρίς Ditto, οι δύο γονείς πρέπει να έχουν <b>τουλάχιστον ένα κοινό group</b>. Τα ονόματα είναι τα επίσημα Egg Groups· η λίστα παρακάτω δίνει αντιπροσωπευτικά Pokémon των Gen I–III, όχι κάθε εξέλιξη.</p>
+<div class="grid">
+<div class="card"><h3>Monster</h3><span class="tag">Bulbasaur</span><span class="tag">Charmander</span><span class="tag">Squirtle</span><span class="tag">Pikachu? No</span><span class="tag">Nidoran</span><span class="tag">Slowpoke</span><span class="tag">Cubone</span><span class="tag">Lapras</span><span class="tag">Larvitar</span><span class="tag">Treecko line? No</span><span class="tag">Mudkip</span></div>
+<div class="card"><h3>Water 1</h3><span class="tag">Squirtle</span><span class="tag">Psyduck</span><span class="tag">Poliwag</span><span class="tag">Slowpoke</span><span class="tag">Seel</span><span class="tag">Lapras</span><span class="tag">Horsea</span><span class="tag">Totodile</span><span class="tag">Mudkip</span><span class="tag">Lotad</span><span class="tag">Wingull? No</span></div>
+<div class="card"><h3>Water 2</h3><span class="tag">Goldeen</span><span class="tag">Magikarp</span><span class="tag">Gyarados</span><span class="tag">Marill</span><span class="tag">Wooper</span><span class="tag">Remoraid</span><span class="tag">Feebas</span><span class="tag">Carvanha</span><span class="tag">Wailmer</span><span class="tag">Barboach</span></div>
+<div class="card"><h3>Water 3</h3><span class="tag">Tentacool</span><span class="tag">Shellder</span><span class="tag">Krabby</span><span class="tag">Staryu</span><span class="tag">Omanyte</span><span class="tag">Kabuto</span><span class="tag">Anorith</span><span class="tag">Lileep</span><span class="tag">Corphish</span><span class="tag">Relicanth</span></div>
+<div class="card"><h3>Field</h3><span class="tag">Rattata</span><span class="tag">Pikachu</span><span class="tag">Eevee</span><span class="tag">Vulpix</span><span class="tag">Growlithe</span><span class="tag">Abra? No</span><span class="tag">Mankey</span><span class="tag">Tauros</span><span class="tag">Snorlax</span><span class="tag">Torchic</span><span class="tag">Zigzagoon</span></div>
+<div class="card"><h3>Flying</h3><span class="tag">Pidgey</span><span class="tag">Spearow</span><span class="tag">Zubat</span><span class="tag">Farfetch'd</span><span class="tag">Doduo</span><span class="tag">Scyther? No</span><span class="tag">Wingull</span><span class="tag">Swablu</span><span class="tag">Taillow</span><span class="tag">Tropius</span></div>
+<div class="card"><h3>Bug</h3><span class="tag">Caterpie</span><span class="tag">Weedle</span><span class="tag">Paras</span><span class="tag">Venonat</span><span class="tag">Scyther</span><span class="tag">Pinsir</span><span class="tag">Heracross</span><span class="tag">Ledyba</span><span class="tag">Wurmple</span><span class="tag">Nincada</span></div>
+<div class="card"><h3>Grass</h3><span class="tag">Oddish</span><span class="tag">Bellsprout</span><span class="tag">Exeggcute</span><span class="tag">Tangela</span><span class="tag">Chikorita</span><span class="tag">Hoppip</span><span class="tag">Seedot</span><span class="tag">Shroomish</span><span class="tag">Roselia</span><span class="tag">Cacnea</span></div>
+<div class="card"><h3>Human-Like</h3><span class="tag">Abra</span><span class="tag">Machop</span><span class="tag">Drowzee</span><span class="tag">Mr. Mime</span><span class="tag">Jynx</span><span class="tag">Elekid</span><span class="tag">Magby</span><span class="tag">Ralts? Gen III Amorphous</span><span class="tag">Makuhita</span><span class="tag">Meditite</span></div>
+<div class="card"><h3>Mineral</h3><span class="tag">Geodude</span><span class="tag">Magnemite</span><span class="tag">Onix</span><span class="tag">Voltorb</span><span class="tag">Porygon</span><span class="tag">Nosepass</span><span class="tag">Aron</span><span class="tag">Beldum</span></div>
+<div class="card"><h3>Amorphous</h3><span class="tag">Grimer</span><span class="tag">Gastly</span><span class="tag">Koffing</span><span class="tag">Misdreavus</span><span class="tag">Unown? No</span><span class="tag">Shuppet</span><span class="tag">Duskull</span><span class="tag">Ralts</span><span class="tag">Spoink</span></div>
+<div class="card"><h3>Dragon</h3><span class="tag">Charmander</span><span class="tag">Ekans</span><span class="tag">Horsea</span><span class="tag">Dratini</span><span class="tag">Totodile? No</span><span class="tag">Trapinch</span><span class="tag">Vibrava</span><span class="tag">Bagon</span><span class="tag">Altaria</span></div>
+<div class="card"><h3>Fairy</h3><span class="tag">Clefairy</span><span class="tag">Jigglypuff</span><span class="tag">Pikachu</span><span class="tag">Marill</span><span class="tag">Snubbull</span><span class="tag">Plusle? No</span><span class="tag">Skitty</span></div>
+<div class="card"><h3>Ditto</h3><span class="tag">Ditto only</span><p class="muted">Το Ditto έχει δικό του group και λειτουργεί ως ειδικός partner, όχι ως κοινό group match.</p></div>
+<div class="card"><h3>Undiscovered</h3><span class="tag">Baby Pokémon</span><span class="tag">Legendaries</span><span class="tag">Unown</span><span class="tag">Nidorina</span><span class="tag">Nidoqueen</span><span class="tag">Ditto? No</span><p class="muted">Δεν μπορούν να κάνουν breed.</p></div>
+</div>
+<div class="callout">Οι παραπάνω κάρτες είναι γρήγορος οδηγός και περιλαμβάνουν μερικά παραδείγματα/εξελικτικές γραμμές, όχι πλήρη απογραφή 386 ειδών. Τα Egg Groups διαφέρουν σε ορισμένες περιπτώσεις από μεταγενέστερες γενιές· εδώ μετράνε οι ταξινομήσεις Gen III.</div>
+</section>
+
+<section id="ivs"><h2>03 · IV inheritance — FireRed map</h2>
+<div class="grid">
+<div class="card"><h3>FireRed / LeafGreen</h3><div class="big">3 / 6</div><p>Ακριβώς τρία διαφορετικά stats κληρονομούνται από τους γονείς. Τα υπόλοιπα τρία παράγονται τυχαία. Κάθε inherited stat παίρνει την τιμή από έναν από τους δύο γονείς.</p><span class="pill">Χωρίς Power Items</span></div>
+<div class="card"><h3>Vanilla Emerald reference</h3><div class="big">3 επιλογές*</div><p>Το παιχνίδι κάνει τρεις επιλογές inherited stats, αλλά οι επόμενες επιλογές μπορούν να πέσουν σε stat που επιλέχθηκε ήδη και να το αντικαταστήσουν. Έτσι μπορεί να καταλήξεις με μόνο 1–3 διαφορετικά inherited stats.</p><span class="pill">HP έχει χαμηλή πιθανότητα inheritance</span></div>
+</div>
+<table><thead><tr><th>Stat</th><th>Τι να συγκρίνεις</th><th>Στόχος για breeding</th></tr></thead><tbody>
+<tr><td>HP</td><td>IV 0–31</td><td>31 αν το χρειάζεται το build</td></tr><tr><td>Attack</td><td>IV 0–31</td><td>31 για physical attackers · χαμηλό για ειδικά builds όπου χρειάζεται</td></tr><tr><td>Defense</td><td>IV 0–31</td><td>31 για bulk</td></tr><tr><td>Sp. Atk</td><td>IV 0–31</td><td>31 για special attackers</td></tr><tr><td>Sp. Def</td><td>IV 0–31</td><td>31 για special bulk</td></tr><tr><td>Speed</td><td>IV 0–31</td><td>31 για τα περισσότερα competitive builds</td></tr>
+</tbody></table>
+<p class="muted">*Η περιγραφή αφορά τους βασικούς μηχανισμούς Gen III. Δεν υπάρχουν Destiny Knot ή Power Items στην κανονική FRLG/Emerald.</p>
+</section>
+
+<section id="items"><h2>04 · Items & Nature</h2>
+<table><thead><tr><th>Αντικείμενο</th><th>Vanilla FRLG / Emerald</th><th>Pokémon MMO · FireRed map</th></tr></thead><tbody>
+<tr><td>Everstone</td><td>Δεν έχει Nature inheritance effect στο FRLG· το Emerald έχει vanilla κανόνα Nature inheritance.</td><td>Υπάρχει · ₽15.000. Η ακριβής συμπεριφορά ακολουθεί τον κανόνα MMO.</td></tr>
+<tr><td>Power Weight</td><td>Δεν υπάρχει IV inheritance effect στη Gen III.</td><td>Κλειδώνει/μεταφέρει HP IV · ₽40.000.</td></tr>
+<tr><td>Power Bracer</td><td>Δεν υπάρχει IV inheritance effect στη Gen III.</td><td>Κλειδώνει/μεταφέρει Attack IV · ₽40.000.</td></tr>
+<tr><td>Power Belt</td><td>Δεν υπάρχει IV inheritance effect στη Gen III.</td><td>Κλειδώνει/μεταφέρει Defense IV · ₽40.000.</td></tr>
+<tr><td>Power Lens</td><td>Δεν υπάρχει IV inheritance effect στη Gen III.</td><td>Κλειδώνει/μεταφέρει Sp. Atk IV · ₽40.000.</td></tr>
+<tr><td>Power Band</td><td>Δεν υπάρχει IV inheritance effect στη Gen III.</td><td>Κλειδώνει/μεταφέρει Sp. Def IV · ₽40.000.</td></tr>
+<tr><td>Power Anklet</td><td>Δεν υπάρχει IV inheritance effect στη Gen III.</td><td>Κλειδώνει/μεταφέρει Speed IV · ₽40.000.</td></tr>
+<tr><td>Καπάκι / Bottle Cap</td><td>Δεν υπάρχει στη vanilla Gen III.</td><td>Δίνει ένα IV 31 που δεν κληρονομείται. Έως 2, μέχρι 4 τέλεια stats συνολικά· απαιτεί Lv. 50. 40 Hunter Seals και ₽75.000 για χρήση.</td></tr>
+<tr><td>Destiny Knot</td><td>Δεν υπάρχει στη vanilla Gen III.</td><td>Δεν έχει επιβεβαιωθεί η επίδρασή του στο MMO.</td></tr>
+</tbody></table>
+<div class="item-gallery" aria-label="Power items">
+  <div class="item-tile"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/power-weight.png" alt="Power Weight"><span><b>Power Weight</b><small>HP · ₽40.000</small></span></div>
+  <div class="item-tile"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/power-bracer.png" alt="Power Bracer"><span><b>Power Bracer</b><small>Attack · ₽40.000</small></span></div>
+  <div class="item-tile"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/power-belt.png" alt="Power Belt"><span><b>Power Belt</b><small>Defense · ₽40.000</small></span></div>
+  <div class="item-tile"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/power-lens.png" alt="Power Lens"><span><b>Power Lens</b><small>Sp. Atk · ₽40.000</small></span></div>
+  <div class="item-tile"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/power-band.png" alt="Power Band"><span><b>Power Band</b><small>Sp. Def · ₽40.000</small></span></div>
+  <div class="item-tile"><img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/power-anklet.png" alt="Power Anklet"><span><b>Power Anklet</b><small>Speed · ₽40.000</small></span></div>
+</div>
+<div class="callout"><b>Power Item σειρά stats:</b> Power Weight → HP · Power Bracer → Attack · Power Belt → Defense · Power Lens → Sp. Atk · Power Band → Sp. Def · Power Anklet → Speed. Κάθε item κοστίζει ₽40.000 στο Poké Mart.</div>
+<div class="callout"><b>Καπάκι:</b> η χρήση απαιτεί Lv. 50, κοστίζει ₽75.000 και 40 Hunter Seals. Έως 2 ανά Pokémon και μέχρι 4 τέλεια stats συνολικά. Στο Lab γράψε το φυσικό IV και πάτησε «Καπάκι» για το stat που έχει βελτιωθεί: μετρά ως 31 στη μάχη, αλλά δεν κληρονομείται. Αν ο φυσικός γονικός IV είναι 31, μην προσθέσεις Καπάκι.</div>
+<div class="callout"><b>Nature tip:</b> Vanilla Gen III: το Everstone μεταφέρει Nature μόνο με συγκεκριμένο κανόνα Emerald. Στο MMO έλεγξε τον κανόνα του Everstone μέσα στο παιχνίδι.</div>
+</section>
+
+<section id="moves"><h2>05 · Egg Moves & κληρονομικότητα</h2>
+<ul><li>Στη Generation III, τα Egg Moves περνούν από τον <b>πατέρα</b>, εφόσον το μωρό μπορεί να μάθει την κίνηση ως Egg Move.</li><li>TM/HM moves μπορούν να περάσουν όταν και οι δύο γονείς γνωρίζουν την αντίστοιχη κίνηση και το μωρό μπορεί να τη μάθει από TM/HM.</li><li>Level-up moves περνούν όταν και οι δύο γονείς γνωρίζουν κίνηση που το μωρό μαθαίνει με level-up.</li><li>Δεν κληρονομούνται Ability ή IVs με κάποιο ειδικό held item όπως στις νεότερες γενιές.</li></ul>
+<div class="callout">Στο MMO μπορεί να υπάρχουν custom κανόνες (π.χ. Egg Moves και από τους δύο γονείς). Αν το παιχνίδι αποκλίνει από Emerald, υπερισχύει το MMO ruleset.</div>
+</section>
+
+
+<section id="breeding-lab"><h2>08 · IV Breeding Lab & Pairing Optimizer</h2>
+<p>Καταχώρισε έως τέσσερα Pokémon που έχεις ήδη στην κατοχή σου. Ο calculator συγκρίνει IVs, ελέγχει συμβατότητα και προτείνει το ζευγάρι που καλύπτει τα περισσότερα 31άρια.</p>
+<div class="callout"><b>Μοντέλο υπολογισμού:</b> Στο MMO, το Egg παίρνει 3 IV από τους γονείς και τα υπόλοιπα 3 είναι ο μέσος όρος. Καταχώρισε το φυσικό IV και σημείωσε χωριστά τα stats με Καπάκι· το προσωρινό 31 δεν κληρονομείται. Power item περνά πάντα το φυσικό IV του stat που κλειδώνει.</div>
+<div id="breedingDataStatus" class="dex-status" aria-live="polite">Φόρτωση δεδομένων Pokémon και Egg Groups…</div><button id="retryBreedingData" class="action-btn" type="button" hidden>Ξαναφόρτωσε τα δεδομένα</button>
+<fieldset class="iv-goals"><legend>IVs που θέλεις να περάσουν (προτεραιότητα προτάσεων)</legend><div class="iv-goal-list">
+<label><input type="checkbox" data-goal-stat="0" checked>HP</label><label><input type="checkbox" data-goal-stat="1" checked>Attack</label><label><input type="checkbox" data-goal-stat="2" checked>Defense</label><label><input type="checkbox" data-goal-stat="3" checked>Sp. Atk</label><label><input type="checkbox" data-goal-stat="4" checked>Sp. Def</label><label><input type="checkbox" data-goal-stat="5" checked>Speed</label>
+</div><p class="muted">Οι προτάσεις συνδυάζουν συμβατά Egg Groups με τη μεγαλύτερη κάλυψη IV 31 στους γονείς που καταχώρισες. Τα 31 από καπάκι εξαιρούνται.</p></fieldset>
+<div class="breed-grid" id="parentEditors"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
+<button class="action-btn" id="runOptimizer">⚡ Βρες το καλύτερο pairing</button>
+<button class="action-btn" id="runCalculator">🧮 Υπολόγισε τους δύο επιλεγμένους parents</button>
+</div>
+<div id="optimizerResult" class="result" aria-live="polite">Συμπλήρωσε τουλάχιστον δύο Pokémon για να ξεκινήσεις.</div>
+<div class="card" style="margin-top:14px">
+<h3>Ανάλυση δύο γονέων</h3>
+<div class="controls"><div><label for="chosenA">Parent A</label><select id="chosenA"></select></div><div><label for="chosenB">Parent B</label><select id="chosenB"></select></div></div>
+<div id="ivAnalysis" class="result">Επίλεξε δύο καταχωρισμένους parents και πάτησε «Υπολόγισε».</div>
+</div>
+<details class="breeding-history-panel"><summary>Προσωρινό ιστορικό υπολογισμών συνεδρίας</summary><p class="muted">Οι τελευταίοι 25 υπολογισμοί μένουν αποθηκευμένοι μόνο στη συνεδρία αυτού του browser.</p><div id="breedingHistory" class="breeding-history"></div><button type="button" class="action-btn" id="clearBreedingHistory">Καθάρισε το ιστορικό</button></details>
+<div class="danger-panel">
+<strong>⚠ Τελική προειδοποίηση MMO — οι δύο γονείς χάνονται!</strong>
+<p>Πριν προχωρήσεις στο παιχνίδι, έλεγξε species, φύλο, Egg Group, IVs, Nature, Egg Moves και τυχόν held item. Το παρακάτω κουμπί είναι μόνο προσομοίωση/επιβεβαίωση checklist· δεν εκτελεί breeding μέσα στο MMO.</p>
+<label style="display:flex;gap:9px;align-items:flex-start;color:#ffe1e3"><input id="lossAck" type="checkbox" style="width:auto;margin-top:5px"> Καταλαβαίνω ότι και οι δύο γονείς θα καταναλωθούν και έχω ελέγξει τα στοιχεία τους.</label>
+<button class="action-btn" id="finalCheck" style="margin-top:12px" disabled>Επιβεβαίωση checklist πριν το breeding</button>
+<div id="finalCheckResult" aria-live="polite" class="muted" style="margin-top:8px"></div>
+</div>
+</section>
+
+<section id="planner"><h2>06 · Pairing checker</h2>
+<p>Επίλεξε δύο Egg Groups για να δεις αν το ζευγάρι είναι συμβατό χωρίς Ditto.</p>
+<div class="controls"><div><label for="g1">Γονέας A — Egg Group</label><select id="g1"></select></div><div><label for="g2">Γονέας B — Egg Group</label><select id="g2"></select></div></div>
+<div id="pairResult" class="result" aria-live="polite"></div>
+<p class="muted">Ο έλεγχος αυτός συγκρίνει Egg Groups. Δεν ελέγχει φύλο, Undiscovered status, ειδικές γραμμές ή custom MMO περιορισμούς.</p>
+</section>
+
+<section id="mmo-costs"><h2>09 · MMO Breeding Costs & Budget</h2>
+<p>Υπολόγισε το συνολικό κόστος breeding στο MMO. Το Poké Mart δείχνει ₽40.000 ανά Power Item και ₽15.000 ανά Everstone. Τα breeding fee και gender selection είναι ξεχωριστά κόστη και παραμένουν επεξεργάσιμα.</p>
+<div class="grid">
+<div class="card"><h3>Κόστη ανά breeding</h3>
+<label>Power Item (Pokéyen ₽)</label><input id="costIv" type="number" min="0" step="1" value="40000">
+<label>Breeding fee</label><input id="costBreed" type="number" min="0" step="1" value="15000">
+<label>Επιλογή φύλου</label><input id="costGender" type="number" min="0" step="1" value="35000">
+<label>Everstone — Nature (₽)</label><input id="costEverstone" type="number" min="0" step="1" value="15000">
+<div class="callout">Από το Poké Mart: κάθε Power Item ₽40.000 · Everstone ₽15.000. Τα υπόλοιπα κόστη είναι εκτιμήσεις που μπορείς να προσαρμόσεις.</div>
+</div>
+<div class="card"><h3>Υπολογισμός κόστους</h3>
+<label>Πόσα Power Items αγοράζεις;</label><input id="qtyIv" type="number" min="0" step="1" value="1">
+<label>Χρήση επιλογής φύλου;</label><select id="useGender"><option value="1">Ναι</option><option value="0">Όχι</option></select>
+<label>Χρήση Everstone;</label><select id="useEverstone"><option value="0">Όχι</option><option value="1">Ναι</option></select>
+<div id="costResult" class="result" aria-live="polite"></div>
+</div>
+</div>
+<div class="card" style="margin-top:12px"><h3>Πολλαπλά breeding attempts</h3>
+<label>Αριθμός breedings</label><input id="breedCount" type="number" min="1" step="1" value="1">
+<div id="totalCost" class="result"></div></div>
+</section>
+
+<section id="strategy"><h2>07 · MMO strategy — επειδή οι γονείς χάνονται</h2>
+<div class="grid">
+<div class="card"><h3>Πριν το confirm</h3><ul><li>Έλεγξε κοινό Egg Group και σωστό φύλο.</li><li>Επιβεβαίωσε ότι το Pokémon μπορεί να κάνει breed.</li><li>Σύγκρινε και τα 6 IVs και των δύο γονέων.</li><li>Διάλεξε ποιος γονέας έχει τη χρήσιμη Nature.</li><li>Βεβαιώσου ότι ο πατέρας έχει τα Egg Moves που χρειάζεσαι.</li></ul></div>
+<div class="card"><h3>Μην θυσιάζεις</h3><ul><li>Μην καις μοναδικό 31 IV parent για μικρή βελτίωση.</li><li>Μην χρησιμοποιείς δύο γονείς με άσχετα IVs χωρίς πλάνο.</li><li>Μην θεωρείς ότι 3 inherited IVs σημαίνουν 3 συγκεκριμένα 31άρια.</li><li>Μην υπολογίζεις σε δεύτερο Egg από το ίδιο ζευγάρι.</li></ul></div>
+<div class="card"><h3>Καλύτερη λογική</h3><p>Χτίσε πρώτα ένα μικρό “breeding pool” ανά Egg Group. Κράτα Pokémon με διαφορετικά 31 IVs, ώστε να μπορείς να διαλέγεις κάθε φορά το ζευγάρι που καλύπτει τα περισσότερα stats του επόμενου στόχου.</p></div>
+</div>
+</section>
+<footer>Οδηγός αναφοράς για vanilla Generation III mechanics. Το MMO μπορεί να έχει custom τροποποιήσεις σε IVs, Nature, Egg Moves, συμβατότητα ή κόστος breeding. Πηγές: Bulbapedia — Pokémon Breeding / Egg Groups · Gen3 Pokémon Guide.</footer>
+</main></div></div>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
