@@ -55,10 +55,15 @@ function writeDexCache(species){try{localStorage.setItem(dexCacheKey,JSON.string
 const eggGroupDisplay={'water1':'Water 1','water2':'Water 2','water3':'Water 3','plant':'Grass','humanshape':'Human-Like','ground':'Field','indeterminate':'Amorphous','no-eggs':'No Eggs Discovered'};
 function normalizedEggGroup(name){return eggGroupDisplay[name]||name.split('-').map(x=>x[0]?.toUpperCase()+x.slice(1)).join(' ')}
 function pokemonApiData(reference){return {id:reference.id,name:reference.name,versionGroup:reference.versionGroup,types:reference.types.map((name,i)=>({slot:i+1,type:{name}})),stats:Object.entries(reference.stats).map(([name,base_stat])=>({stat:{name},base_stat})),abilities:reference.abilities.map(a=>({ability:{name:a.name,url:`${API}/ability/${window.POKEMON_REFERENCE.abilities[a.name]?.id||a.name}/`},is_hidden:a.hidden,generation:a.generation})),moves:reference.moves.map(m=>({move:{name:m.name,url:`${API}/move/${m.name}/`},version_group_details:m.methods.map(method=>({version_group:{name:reference.versionGroup},move_learn_method:{name:method},level_learned_at:m.level||0}))}))}}
+const referenceEntry=id=>window.POKEMON_REFERENCE?.pokemon?.[id-1]||null;
+const bstOf=id=>{const p=referenceEntry(id);return p?Object.values(p.stats).reduce((a,b)=>a+b,0):0};
+const typesOf=id=>referenceEntry(id)?.types||[];
 function applyDexSpecies(species){
   dexState.species=species;
   const sel=$('dexGroup');sel.innerHTML='<option value="">Όλα τα Egg Groups</option>';
   eggGroupNames.forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;sel.append(o)});
+  const typeSel=$('dexType');
+  if(typeSel&&typeSel.options.length<=1)['Normal','Fire','Water','Electric','Grass','Ice','Fighting','Poison','Ground','Flying','Psychic','Bug','Rock','Ghost','Dragon','Dark','Steel'].forEach(t=>typeSel.add(new Option(t,t)));
   renderEggGroupExamples();renderDex();
   if(currentPage==='breeding'){normalizeParentPool();renderParentEditors();applyQueuedBreedingPokemon()}
   if(currentPage==='dex'&&!dexState.selected&&dexState.species.length)showDetail(dexState.species[0]);
@@ -97,12 +102,13 @@ async function loadDex(){
 }
 function renderDex(){
   const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('el').trim();
-  const q=normalize($('dexSearch').value),g=$('dexGroup').value;
-  const filtered=dexState.species.filter(s=>(!g||s.groups.includes(g))&&(!q||normalize(s.name).includes(q)||String(s.id).padStart(3,'0').includes(q)||String(s.id)===q||normalize(pretty(s.name)).includes(q)));
+  const q=normalize($('dexSearch').value),g=$('dexGroup').value,type=$('dexType')?.value||'',sort=$('dexSort')?.value||'dex';
+  let filtered=dexState.species.filter(s=>(!g||s.groups.includes(g))&&(!type||typesOf(s.id).some(t=>t.toLowerCase()===type.toLowerCase()))&&(!q||normalize(s.name).includes(q)||String(s.id).padStart(3,'0').includes(q)||String(s.id)===q||normalize(pretty(s.name)).includes(q)));
+  if(sort==='bst')filtered=filtered.slice().sort((a,b)=>bstOf(b.id)-bstOf(a.id)||a.id-b.id);
   const count=$('dexCount');if(count)count.textContent=`${filtered.length} Pokémon`;
   $('dexList').innerHTML=filtered.map(s=>`<button class="dex-card ${dexState.selected===s.id?'active':''}" data-id="${s.id}">
     <img loading="lazy" src="${artUrl(s.id)}" alt="${pretty(s.name)}" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png'">
-    <span><b>#${String(s.id).padStart(3,'0')} ${pretty(s.name)}</b><small>${s.id>386?'Gen IV · ':''}${s.groups.join(' · ')||'Unknown group'}</small></span></button>`).join('')||'<div class="muted">Δεν βρέθηκε Pokémon.</div>';
+    <span><b>#${String(s.id).padStart(3,'0')} ${pretty(s.name)}</b><small>${sort==='bst'?`BST ${bstOf(s.id)} · `:''}${s.id>386?'Gen IV · ':''}${s.groups.join(' · ')||'Unknown group'}</small></span></button>`).join('')||'<div class="muted">Δεν βρέθηκε Pokémon.</div>';
   $('dexList').querySelectorAll('[data-id]').forEach(btn=>btn.addEventListener('click',()=>showDetail(dexState.species.find(s=>s.id===Number(btn.dataset.id)),true)));
 }
 function renderEggGroupExamples(){
@@ -404,6 +410,8 @@ async function showDetail(s,scrollToDetail=false,selectedFormKey=''){
 }
 $('dexSearch').addEventListener('input',renderDex);
 $('dexGroup').addEventListener('change',()=>{renderDex();renderEggGroupExamples()});
+$('dexType')?.addEventListener('change',renderDex);
+$('dexSort')?.addEventListener('change',renderDex);
 $('dexSearch').addEventListener('search',renderDex);
 
 
@@ -472,6 +480,7 @@ function renderParentEditors(){
 	  <label>Level</label><input type="number" min="1" max="100" value="${p.level}" data-level="${i}" aria-label="Level Parent ${String.fromCharCode(65+i)}">
 	  <label>Power item στον γονέα</label><select data-power="${i}"><option value="-1" ${p.powerStat<0?'selected':''}>Κανένα</option>${statNames.map((st,j)=>`<option value="${j}" ${p.powerStat===j?'selected':''}>Power ${['Weight','Bracer','Belt','Lens','Band','Anklet'][j]} · ${st}</option>`).join('')}</select>
 	  <div class="iv-grid">${statNames.map((st,j)=>`<div class="iv-field"><label for="iv-${i}-${j}">${st}</label><input id="iv-${i}-${j}" type="number" min="0" max="31" step="1" value="${p.ivs[j]??''}" placeholder="?" data-iv="${i}" data-stat="${j}"><button type="button" class="cap-toggle-button" data-cap-toggle="${i}" data-stat="${j}" aria-pressed="${p.capped[j]}" ${!p.capped[j]&&!canMarkCap(p,j)?'disabled':''}>${p.capped[j]?'✓ Καπάκι':'＋ Καπάκι'}</button></div>`).join('')}</div>
+	  <label>Γρήγορη εισαγωγή IVs</label><div class="iv-paste-row"><input type="text" data-iv-paste="${i}" placeholder="31/31/x/31/31/31" aria-label="Επικόλληση IV string για Parent ${String.fromCharCode(65+i)}"><button type="button" class="secondary-btn" data-iv-paste-btn="${i}">Επικόλληση</button></div><small class="parent-choice-note" data-paste-note="${i}"></small>
     <p class="cap-status" data-cap-status="${i}"></p>
   </div>`).join('');
   root.querySelectorAll('[data-species]').forEach(el=>el.addEventListener('change',()=>{const index=+el.dataset.species;parentPool[index].id=el.value?+el.value:null;syncGenderControl(index);updateParentSelectors();saveParentPool();onParentDataChanged()}));
@@ -480,6 +489,17 @@ function renderParentEditors(){
 	  root.querySelectorAll('[data-level]').forEach(el=>el.addEventListener('change',()=>{parentPool[+el.dataset.level].level=Math.max(1,Math.min(100,Number(el.value)||1));refreshCapStatus(+el.dataset.level);saveParentPool();onParentDataChanged()}));
 	  root.querySelectorAll('[data-power]').forEach(el=>el.addEventListener('change',()=>{parentPool[+el.dataset.power].powerStat=Number(el.value);saveParentPool();onParentDataChanged()}));
   root.querySelectorAll('[data-iv]').forEach(el=>el.addEventListener('change',()=>{const raw=el.value.trim(),v=raw===''?null:Math.round(Math.max(0,Math.min(31,Number(raw)||0))),p=parentPool[+el.dataset.iv],stat=+el.dataset.stat;el.value=v??'';p.ivs[stat]=v;refreshCapStatus(+el.dataset.iv);saveParentPool();onParentDataChanged()}));
+  root.querySelectorAll('[data-iv-paste-btn]').forEach(el=>el.addEventListener('click',()=>{
+    const i=+el.dataset.ivPasteBtn,input=root.querySelector(`[data-iv-paste="${i}"]`),note=root.querySelector(`[data-paste-note="${i}"]`);
+    const tokens=input.value.replace(/\([^)]*\)/g,'').trim().split(/[\s/.,|·;:]+/).filter(Boolean);
+    if(tokens.length!==6){note.textContent=tokens.length?'Μη έγκυρο — θέλεις ακριβώς 6 τιμές στη σειρά HP/Atk/Def/SpA/SpD/Spe, π.χ. 31/31/x/31/31/31.':'Επικόλλησε ένα IV string πρώτα.';return}
+    const ivs=tokens.map(t=>/^[xχ?]+$/i.test(t)?null:Math.max(0,Math.min(31,Math.round(Number(t)))));
+    if(ivs.some(v=>Number.isNaN(v))){note.textContent='Μη έγκυρο — μόνο αριθμοί 0–31 ή x για άγνωστο.';return}
+    const p=parentPool[i];p.ivs=ivs.slice();
+    ivs.forEach((v,j)=>{const field=$(`iv-${i}-${j}`);if(field)field.value=v??''});
+    note.textContent='✓ Επικολλήθηκαν τα IVs.';
+    refreshCapStatus(i);saveParentPool();onParentDataChanged();
+  }));
 	  root.querySelectorAll('[data-cap-toggle]').forEach(el=>el.addEventListener('click',()=>{const i=+el.dataset.capToggle,stat=+el.dataset.stat,p=parentPool[i];if(p.capped[stat])p.capped[stat]=false;else if(canMarkCap(p,stat))p.capped[stat]=true;refreshCapStatus(i);saveParentPool();onParentDataChanged()}));
   parentPool.forEach((_,i)=>refreshCapStatus(i));
   updateParentSelectors();

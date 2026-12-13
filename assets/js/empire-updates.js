@@ -19,6 +19,9 @@
   const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('el');
   function renderArchive(data){
       const versions=data.versions||[];
+      const cmpVersion=(a,b)=>{const pa=a.split('.').map(Number),pb=b.split('.').map(Number);for(let i=0;i<Math.max(pa.length,pb.length);i++){if((pa[i]||0)!==(pb[i]||0))return (pa[i]||0)-(pb[i]||0)}return 0};
+      let seenVersion=null;try{seenVersion=localStorage.getItem('primal-seen-version')}catch{}
+      const freshCount=seenVersion?versions.filter(v=>cmpVersion(v.v,seenVersion)>0).length:0;
       function render(){
         const q=norm(search.value),fragment=document.createDocumentFragment();let matches=0;
         versions.forEach(release=>{
@@ -28,7 +31,7 @@
           matches+=filtered.length;
           const group=document.createElement('details');group.className='release-group';
           if(q)group.open=true;
-          const summary=document.createElement('summary');summary.textContent=`Έκδοση ${release.v}${release.d?` · ${release.d}`:''} · ${filtered.length} αλλαγές`;
+          const summary=document.createElement('summary');summary.textContent=`Έκδοση ${release.v}${release.d?` · ${release.d}`:''} · ${filtered.length} αλλαγές${seenVersion&&cmpVersion(release.v,seenVersion)>0?' · 🆕':''}`;
           group.append(summary);
           filtered.forEach(({answer,index})=>{
             const qa=document.createElement('details');qa.className='update-qa';
@@ -40,7 +43,8 @@
           fragment.append(group);
         });
         list.replaceChildren(fragment);
-        meta.textContent=`Τελευταία επίσημη έκδοση: ${data.latest} · ${versions.length} εκδόσεις · ${matches} σημειώσεις${q?' που ταιριάζουν':''}. Τοπικό αντίγραφο ενημερώσεων: ${data.retrieved}.`;
+        meta.textContent=`Τελευταία επίσημη έκδοση: ${data.latest} · ${versions.length} εκδόσεις · ${matches} σημειώσεις${q?' που ταιριάζουν':''}. Τοπικό αντίγραφο ενημερώσεων: ${data.retrieved}.${seenVersion&&freshCount?` 🆕 ${freshCount} νέ${freshCount===1?'η έκδοση':'ες εκδόσεις'} από την τελευταία επίσκεψή σου (${seenVersion}).`:''}`;
+        try{localStorage.setItem('primal-seen-version',data.latest)}catch{}
       }
       search.addEventListener('input',render);render();
   }

@@ -420,3 +420,6 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .ev-fill.full{background:linear-gradient(90deg,var(--green),#4fc98a)}
 @media(max-width:900px){.ev-stat-row{grid-template-columns:1fr 1fr;gap:7px}.ev-stat-name{grid-column:1/-1}.ev-stat-out{grid-column:1/-1}}
 @media(max-width:600px){.ev-controls{grid-template-columns:1fr}}
+.iv-paste-row{display:flex;gap:6px}
+.iv-paste-row input{flex:1;min-width:0}
+.iv-paste-row button{flex:0 0 auto;white-space:nowrap}

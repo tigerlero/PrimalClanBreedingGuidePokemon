@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tigerlero.github.io/PrimalClanBreedingGuidePokemon/sitemap.xml
