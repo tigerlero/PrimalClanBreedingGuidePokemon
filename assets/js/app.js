@@ -437,7 +437,7 @@ updateCosts();
 const statNames=['HP','Atk','Def','SpA','SpD','Spe'];
 const parentPool=Array.from({length:16},(_,i)=>({id:null,gender:i%2===0?'male':'female',level:50,powerStat:-1,ivs:[null,null,null,null,null,null],capped:[false,false,false,false,false,false],nature:false,ha:false}));
 try{const saved=JSON.parse(sessionStorage.getItem('primal-breeding-parents')||'null');if(Array.isArray(saved))saved.slice(0,16).forEach((p,i)=>{if(p){Object.assign(parentPool[i],p);if(Array.isArray(p.ivs)&&p.ivs.length===6&&p.ivs.every(v=>Number(v)===0)&&(!Array.isArray(p.capped)||!p.capped.some(Boolean)))parentPool[i].ivs=Array(6).fill(null)}})}catch{}
-if(!parentPool.some(p=>p.id!==null))try{const saved=JSON.parse(localStorage.getItem('primal-breeding-plan-parents')||'null');if(Array.isArray(saved))saved.slice(0,4).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)})}catch{}
+if(!parentPool.some(p=>p.id!==null))try{const saved=JSON.parse(localStorage.getItem('primal-breeding-plan-parents')||'null');if(Array.isArray(saved))saved.slice(0,parentPool.length).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)})}catch{}
 function saveParentPool(){try{sessionStorage.setItem('primal-breeding-parents',JSON.stringify(parentPool));localStorage.setItem('primal-breeding-plan-parents',JSON.stringify(parentPool))}catch{}}
 function parentLabel(p){const sp=dexState.species.find(x=>x.id===p.id);return sp?`#${String(sp.id).padStart(3,'0')} ${pretty(sp.name)}${p.nature?' · Ν':''}${p.ha?' · HA':''}`:'— μη επιλεγμένο —'}
 const genderLabels={male:'Αρσενικό',female:'Θηλυκό',none:'Genderless'};
@@ -543,7 +543,7 @@ function updateParentSelectors(){
   }
 }
 function applyQueuedBreedingPokemon(){
-  const query=new URLSearchParams(location.search),id=Number(query.get('add')),slot=Math.max(0,Math.min(3,Number(query.get('slot'))||0));
+  const query=new URLSearchParams(location.search),id=Number(query.get('add')),slot=Math.max(0,Math.min(parentPool.length-1,Number(query.get('slot'))||0));
   const target=dexState.species.find(s=>s.id===id);if(!id||!target||target.id>493||isNoEgg(target))return;
   try{const passed=JSON.parse(query.get('pool')||'null');if(Array.isArray(passed))passed.slice(0,16).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)})}catch{}
   parentPool[slot].id=id;normalizeParentPool();renderParentEditors();saveParentPool();

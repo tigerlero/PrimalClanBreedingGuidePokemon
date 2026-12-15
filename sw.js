@@ -1,4 +1,4 @@
-const CACHE='primal-order-v2';
+const CACHE='primal-order-v3';
 const CORE=[
   'index.html','ev-training.html','breeding-lab.html','egg-moves.html','guide.html','mmo-tools.html','pokedex.html','empire-trainers.html',
   'assets/css/style.css','assets/js/app.js','assets/js/egg-moves.js','assets/js/ev-training.js','assets/js/empire-updates.js','assets/js/pvp-builds.js',
@@ -21,8 +21,12 @@ self.addEventListener('fetch',event=>{
     }).catch(()=>caches.match(request).then(hit=>hit||caches.match('index.html'))));
     return;
   }
-  event.respondWith(caches.match(request).then(hit=>hit||fetch(request).then(response=>{
-    if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy))}
-    return response;
-  })));
+  // Same-origin assets: stale-while-revalidate — serve cached copy instantly, refresh in background.
+  event.respondWith(caches.match(request).then(hit=>{
+    const refresh=fetch(request).then(response=>{
+      if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy))}
+      return response;
+    }).catch(()=>null);
+    return hit||refresh.then(r=>r||fetch(request).catch(()=>new Response('',{status:504})));
+  }));
 });
