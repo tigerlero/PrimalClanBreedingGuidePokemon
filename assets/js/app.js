@@ -351,7 +351,9 @@ async function showDetail(s,scrollToDetail=false,selectedFormKey=''){
   if(!s)return;dexState.selected=s.id;renderDex();
   const formVariants=window.GEN4_FORM_REFERENCE?.forms?.[s.id]||[];
   const selectedForm=formVariants.find(form=>form.key===selectedFormKey)||formVariants.find(form=>form.default)||null;
-  const defaultBreedingSlot=Math.max(0,parentPool.findIndex(p=>p.id===null)<0?0:parentPool.findIndex(p=>p.id===null));
+  const freeSlot=parentPool.findIndex(p=>p.id===null);
+  const defaultBreedingSlot=freeSlot<0?0:freeSlot;
+  const poolFull=freeSlot<0;
   // The Pokédex covers all four generations, so show Gen IV compatibility too.
   const partners=!isNoEgg(s)?dexState.species.filter(p=>compatible(s,p)):[];
   const egg=isNoEgg(s);
@@ -360,7 +362,7 @@ async function showDetail(s,scrollToDetail=false,selectedFormKey=''){
     <h3>${pretty(s.name)}</h3>
     <div style="text-align:center;margin-bottom:12px">${s.groups.map(g=>`<span class="tag">${g}</span>`).join('')||'<span class="tag">No group data</span>'}</div>
     ${formVariants.length>1?`<div class="dex-form-picker"><label for="dexForm">Μορφή Pokémon · διαθέσιμες αναφορές Gen I–IV</label><select id="dexForm">${formVariants.map(form=>`<option value="${form.key}" ${form.key===selectedForm?.key?'selected':''}>${pretty(s.name)} · ${form.label}${form.battleOnly?' · μορφή μάχης':''}</option>`).join('')}</select><small>Η επιλογή ενημερώνει τύπους, base stats, abilities και τυχόν κινήσεις μορφής. Οι μορφές/αλλαγές στον MMO μπορεί να διαφέρουν· επιβεβαίωσέ τες στο παιχνίδι.</small></div>`:''}
-    <div class="dex-breeding-add" ${egg?'hidden':''}><label for="dexBreedingSlot">Προσθήκη στο Breeding Lab</label><div><select id="dexBreedingSlot">${parentPool.map((p,i)=>`<option value="${i}" ${i===defaultBreedingSlot?'selected':''}>Parent ${String.fromCharCode(65+i)}${p.id!==null?` · ${parentLabel(p)}`:' · κενό'}</option>`).join('')}</select><a class="action-btn" data-add-to-breeding href="breeding-lab.html?add=${s.id}&slot=${defaultBreedingSlot}">＋ Προσθήκη στο Lab</a></div></div>
+    <div class="dex-breeding-add" ${egg?'hidden':''}><label for="dexBreedingSlot">Προσθήκη στο Breeding Lab</label><div><select id="dexBreedingSlot">${parentPool.map((p,i)=>`<option value="${i}" ${i===defaultBreedingSlot?'selected':''} ${p.id!==null&&!poolFull?'disabled':''}>Parent ${String.fromCharCode(65+i)}${p.id!==null?` · ${parentLabel(p)}`:' · κενό'}</option>`).join('')}</select><a class="action-btn" data-add-to-breeding href="breeding-lab.html?add=${s.id}&slot=${defaultBreedingSlot}">＋ Προσθήκη στο Lab</a></div><small class="dex-slot-note muted">${poolFull?'Όλα τα 16 slots είναι γεμάτα — η προσθήκη θα αντικαταστήσει τον επιλεγμένο γονέα (ρoζ προειδοποίηση θα δείξει στο Lab).':`Αυτόματη επιλογή: πρώτο κενό slot (Parent ${String.fromCharCode(65+defaultBreedingSlot)}). Τα κατειλημμένα slots είναι ανενεργά.`}</small></div>
     ${egg?'':'<p class="dex-egg-link"><a href="egg-moves.html?pokemon='+s.id+'">Δες Egg Moves για PvP →</a></p>'}
     <div class="callout">${egg?'<b>Δεν μπορεί να αναπαραχθεί.</b> Ανήκει στο No Eggs Discovered.':`<b>Μπορεί να αναπαραχθεί.</b> Το Lab υπολογίζει συμβατούς γονείς από το National Dex 001–493. Η διαθεσιμότητα του συγκεκριμένου Pokémon στον MMO ελέγχεται στο in-game Dex.`}</div>
     <div class="dex-stats" id="dexStats"><div><b>—</b>Τύποι</div><div><b>—</b>Φύλο</div><div><b>—</b>Egg Groups</div></div>
@@ -371,7 +373,9 @@ async function showDetail(s,scrollToDetail=false,selectedFormKey=''){
     <p class="muted" style="margin-top:14px">MMO reminder: και οι δύο γονείς καταναλώνονται μετά το breeding. Επιβεβαίωσε IVs, Nature και Egg Moves πριν συνεχίσεις.</p>`;
   if(scrollToDetail)requestAnimationFrame(()=>$('dexDetail').scrollIntoView({behavior:'smooth',block:'start'}));
   const addSelect=$('dexBreedingSlot'),addLink=$('dexDetail').querySelector('[data-add-to-breeding]');
-  addSelect.addEventListener('change',()=>{addLink.href=`breeding-lab.html?add=${s.id}&slot=${addSelect.value}`});
+  const slotNote=$('dexDetail').querySelector('.dex-slot-note');
+  addSelect.addEventListener('change',()=>{addLink.href=`breeding-lab.html?add=${s.id}&slot=${addSelect.value}`;
+    if(slotNote&&poolFull)slotNote.textContent=`Προσοχή: θα αντικατασταθεί ο Parent ${String.fromCharCode(65+Number(addSelect.value))}${parentPool[Number(addSelect.value)].id!==null?` (${parentLabel(parentPool[Number(addSelect.value)])})`:''}. Έλεγξε IVs/Nature πριν συνεχίσεις — στο MMO οι γονείς χάνονται.`;});
   addLink.addEventListener('click',()=>{saveParentPool();try{const url=new URL(addLink.href);url.searchParams.set('pool',JSON.stringify(parentPool));addLink.href=url.href}catch{}});
   $('dexDetail').querySelectorAll('[data-parent]').forEach(btn=>btn.addEventListener('click',()=>showDetail(dexState.species.find(p=>p.id===Number(btn.dataset.parent)),true)));
   $('dexForm')?.addEventListener('change',event=>showDetail(s,false,event.target.value));
