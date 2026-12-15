@@ -446,3 +446,16 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .parent-flags label{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer}
 .parent-flags input{width:14px;min-height:14px;height:14px;accent-color:var(--gold);margin:0}
 @media print{.sidebar,.mobile-menu-btn,.mobile-backdrop,.plan-tree-zoom{display:none!important}.main-area{margin:0!important;width:100%!important}body{background:#fff!important;color:#000!important}.hero{background:#fff!important;border-color:#999!important}.hero h1,.hero p,.kicker,.card,.breeding-plan-step,p,.muted,td,th,.plan-consumption{color:#000!important;background:#fff!important}.card,.breeding-plan-step,.plan-tree-canvas{border-color:#999!important;background:#fff!important}.callout,.warning{background:#fff!important;color:#000!important}button{display:none!important}}
+/* Plan: step number chip, state borders, result tiles */
+.plan-step-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.plan-step-head b{flex:1;min-width:0}
+.plan-step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#1a3b52,#12253c);color:var(--cyan);font-weight:850;font-size:13px;border:1px solid #2a5a72;flex:0 0 auto}
+.breeding-plan-step{border-left:4px solid #263754}
+.breeding-plan-step.infeasible{border-left-color:var(--pink)}
+.breeding-plan-step.done{border-left-color:var(--green)}
+.plan-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin:10px 0}
+.plan-result-tile{background:linear-gradient(160deg,#142036,#0e1830);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.plan-result-tile small{color:var(--muted);font-size:11.5px}
+.plan-result-tile b{color:var(--gold);font-size:19px;font-weight:850}
+.plan-result-tile b.num{color:var(--cyan)}
+#planResult h3{margin-top:0}
