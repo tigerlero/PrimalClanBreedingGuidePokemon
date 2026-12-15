@@ -685,6 +685,8 @@ function ensurePlanExtras(){
   if(!tree){tree=document.createElement('div');tree.id='breedingPlanTree';tools.after(tree)}
   let result=$('planResult');
   if(!result){result=document.createElement('div');result.id='planResult';result.className='card';result.style.display='none';tree.after(result)}
+  let charts=$('planCharts');
+  if(!charts){charts=document.createElement('div');charts.id='planCharts';charts.className='card';charts.style.display='none';result.after(charts)}
   if(!tree.querySelector('.plan-tree-controls')){
     const ctl=document.createElement('div');ctl.className='plan-tree-controls';
     ctl.innerHTML='<h3>Δέντρο αναπαραγωγής</h3><div class="plan-tree-zoom"><button type="button" class="secondary-btn" id="treeZoomOut" aria-label="Zoom out">−</button><button type="button" class="secondary-btn" id="treeZoomReset">100%</button><button type="button" class="secondary-btn" id="treeZoomIn" aria-label="Zoom in">+</button></div>';
@@ -798,11 +800,36 @@ function renderPlanResult(){
     +'<div class="plan-result-tile"><small>Αναμενόμενο συνολικό κόστος</small><b class="num">'+(attempts?Math.round(attempts*onePass).toLocaleString('el-GR')+' ₽':'—')+'</b><small>συμπεριλαμβάνει fees, items και επιλογή φύλου</small></div>'
     +'</div>'+(infeasible?'<div class="callout" style="border-color:#6e2a4a">⚠ '+infeasible+' βήμα'+(infeasible===1?'':'τα')+' δεν '+(infeasible===1?'είναι':'είναι')+' εφικτά με το τρέχον απόθεμα — ο κανόνας «χάνονται και οι δύο γονείς» απαιτεί νέα πιασίματα ή αυγά από προηγούμενα βήματα.</div>':'');
 }
+function renderPlanCharts(){
+  const holder=$('planCharts');if(!holder)return;
+  if(!breedingPlanSteps.length){holder.style.display='none';holder.innerHTML='';return}
+  holder.style.display='';
+  const checks=planInventory();
+  const known=breedingPlanSteps.every(s=>s.probability!==null&&s.probability>0);
+  const product=known?breedingPlanSteps.reduce((a,s)=>a*s.probability,1):null;
+  let donut;
+  if(product===null){
+    donut='<div class="chart-tile"><svg viewBox="0 0 120 120" width="128" height="128" role="img"><circle cx="60" cy="60" r="48" fill="none" stroke="#263754" stroke-width="12"/><text x="60" y="58" text-anchor="middle" fill="#9aabc7" font-size="13" font-weight="700">—</text><text x="60" y="74" text-anchor="middle" fill="#9aabc7" font-size="8">δεν υπολογίζεται</text></svg><b>Πιθανότητα κύκλου</b><small>θέλει πλήρη φυσικά IV και χωρίς Power item σε όλα τα βήματα</small></div>';
+  }else{
+    const pct=Math.min(1,product),C=2*Math.PI*48;
+    const color=pct>0.1?'#8ce5b0':pct>0.01?'#ffd27a':'#ff8eb6';
+    donut='<div class="chart-tile"><svg viewBox="0 0 120 120" width="128" height="128" role="img"><circle cx="60" cy="60" r="48" fill="none" stroke="#263754" stroke-width="12"/><circle cx="60" cy="60" r="48" fill="none" stroke="'+color+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(pct*C).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .5s ease"/><text x="60" y="57" text-anchor="middle" fill="#edf3ff" font-size="14.5" font-weight="850">'+(pct*100).toLocaleString('el-GR',{maximumFractionDigits:2})+'%</text><text x="60" y="74" text-anchor="middle" fill="#9aabc7" font-size="8">επιτυχία ανά κύκλο</text></svg><b>Πιθανότητα κύκλου</b><small>'+breedingPlanSteps.length+' βήματα × πιθανότητες βημάτων</small></div>';
+  }
+  const costs=breedingPlanSteps.map(s=>Number(s.perAttempt)||0);
+  const maxCost=Math.max.apply(null,costs.concat([1]));
+  const costBars='<div class="chart-tile chart-costs"><b>Κόστος ανά βήμα</b>'+breedingPlanSteps.map((s,i)=>{
+    const w=Math.max(4,costs[i]/maxCost*100);
+    return '<div class="chart-bar-row"><small>Β'+(i+1)+'</small><div class="chart-bar"><div class="chart-bar-fill'+(checks[i].feasible?'':' bad')+'" style="width:'+w+'%" title="'+costs[i].toLocaleString('el-GR')+' ₽"></div></div><small>'+costs[i].toLocaleString('el-GR')+' ₽</small></div>';
+  }).join('')+'<small class="muted">κύκλος: '+costs.reduce((a,b)=>a+b,0).toLocaleString('el-GR')+' ₽ · ροζ = βήμα με μη διαθέσιμους γονείς</small></div>';
+  const goalSet=[...new Set(breedingPlanSteps.flatMap(s=>s.goals))];
+  const matrix=goalSet.length?'<div class="chart-tile chart-matrix"><b>Ποιο βήμα δουλεύει ποιον στόχο</b><table>'+goalSet.map(g=>'<tr><td>'+escapeHtml(g)+'</td>'+breedingPlanSteps.map((s,i)=>{const on=s.goals.includes(g);return '<td><span class="matrix-dot '+(on?(s.done?'done':'on'):'off')+'" title="Βήμα '+(i+1)+': '+(on?'δουλεύει τον στόχο':'άσχετο')+(s.done?' · τελείωσε':'')+'"></span></td>'}).join('')+'</tr>').join('')+'</table><small class="muted">Γραμμή = στόχος · στήλη = βήμα (Β1…)</small></div>':'';
+  holder.innerHTML='<h3>📊 Ζωντανά γραφήματα</h3><div class="plan-charts">'+donut+costBars+matrix+'</div>';
+}
 function renderBreedingPlan(){
   const root=$('breedingPlanSteps'),summary=$('breedingPlanSummary');if(!root||!summary)return;
   ensurePlanExtras();
   root.replaceChildren();
-  if(!breedingPlanSteps.length){summary.textContent='Δεν έχεις προσθέσει βήματα.';renderPlanTree();return}
+  if(!breedingPlanSteps.length){summary.textContent='Δεν έχεις προσθέσει βήματα.';renderPlanTree();renderPlanCharts();return}
   let product=1,expectedCost=0,allKnown=true,onePassCost=breedingPlanSteps.reduce((sum,step)=>sum+Number(step.perAttempt||0),0);
   const validation=planInventory();
   let infeasible=0,doneCount=0;
@@ -837,6 +864,7 @@ function renderBreedingPlan(){
   summary.textContent=(allKnown?('Πιθανότητα να πετύχουν με την πρώτη και τα '+breedingPlanSteps.length+' βήματα: '+(product*100).toLocaleString('el-GR',{maximumFractionDigits:2})+'% · Κόστος για 1 προσπάθεια ανά βήμα: '+Math.round(onePassCost).toLocaleString('el-GR')+' ₽ · Αναμενόμενο κόστος μέχρι επιτυχία: '+(Number.isFinite(expectedCost)?Math.round(expectedCost).toLocaleString('el-GR'):'— (μη εφικτός στόχος)')+' ₽ · '):('Πιθανότητα και κόστος επανάληψης εμφανίζονται μερικώς όταν κάποιο βήμα δεν έχει διαθέσιμη εκτίμηση. Κόστος για 1 προσπάθεια ανά βήμα: '+Math.round(onePassCost).toLocaleString('el-GR')+' ₽ · '))+progressNote+consumptionNote;
   renderPlanTree();
   renderPlanResult();
+  renderPlanCharts();
 }
 function addCurrentBreedingStep(){
   if(dexState.species.length<493){$('planTransferStatus').textContent='Περίμενε να φορτωθούν τα δεδομένα Pokédex πριν προσθέσεις βήμα.';return}
@@ -897,6 +925,7 @@ function runCalculator(record=true){
 function refreshBreedingResults(){
   if($('optimizerResult')?.querySelector('.tag'))runOptimizer(false);
   else if($('ivAnalysis')?.textContent.includes('Συμβατό Egg Group'))runCalculator(false);
+  if(currentPage==='breeding')renderBreedingPlan();
 }
 function onParentDataChanged(){
   const ack=$('lossAck'),button=$('finalCheck'),result=$('finalCheckResult');

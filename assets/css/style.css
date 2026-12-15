@@ -475,3 +475,22 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .lab-stage-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#1e4a5f,#12253c);color:var(--cyan);font-weight:900;font-size:21px;border:1px solid #2a5a72;flex:0 0 auto;box-shadow:0 4px 14px #02060d88}
 .lab-stage .iv-goals{margin:4px 0}
 @media(max-width:600px){.lab-stage{padding:13px}.lab-stage-num{width:36px;height:36px;font-size:17px;border-radius:12px}}
+/* Live plan charts */
+.plan-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.chart-tile{background:linear-gradient(160deg,#142036,#0e1830);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.chart-tile b{color:var(--txt);font-size:14px}
+.chart-tile small{color:var(--muted);font-size:11.5px}
+.chart-tile svg{margin:2px auto}
+.chart-costs{align-items:stretch}
+.chart-bar-row{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center}
+.chart-bar-row small{color:var(--muted)}
+.chart-bar{height:12px;background:#0d1626;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.chart-bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),#3fb9c4);border-radius:7px;transition:width .4s ease}
+.chart-bar-fill.bad{background:linear-gradient(90deg,var(--pink),#c76a8d)}
+.chart-matrix{align-items:stretch}
+.chart-matrix table{width:100%;font-size:12.5px}
+.chart-matrix td{padding:5px 7px;text-align:center;border-bottom:none}
+.chart-matrix td:first-child{text-align:left;color:var(--txt);font-weight:700}
+.matrix-dot{display:inline-block;width:13px;height:13px;border-radius:4px;background:#0d1626;border:1px solid var(--line)}
+.matrix-dot.on{background:var(--cyan);border-color:#3fb9c4;box-shadow:0 0 8px #69e0e866}
+.matrix-dot.done{background:var(--green);border-color:#4fc98a}
