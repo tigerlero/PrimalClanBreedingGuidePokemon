@@ -161,7 +161,7 @@
 
 
 <section id="breeding-lab"><h2>08 · IV Breeding Lab & Pairing Optimizer</h2>
-<p>Καταχώρισε έως τέσσερα Pokémon που έχεις ήδη στην κατοχή σου. Ο calculator συγκρίνει IVs, ελέγχει συμβατότητα και προτείνει το ζευγάρι που καλύπτει τα περισσότερα 31άρια.</p>
+<p>Καταχώρισε έως 16 Pokémon που έχεις ήδη στην κατοχή σου (Α–Π). Ο calculator συγκρίνει IVs, ελέγχει συμβατότητα και προτείνει το ζευγάρι που καλύπτει τα περισσότερα 31άρια.</p>
 <div class="callout"><b>Κανόνες MMO · source of truth:</b> Η τρέχουσα επίσημη οδηγία και η πιο πρόσφατη σχετική ενημέρωση υπερισχύουν. Τρεις τιμές IV περνούν από τους γονείς και οι υπόλοιπες είναι ο μέσος όρος τους (οδηγός MMO). Τα Power Items περνούν πάντα το αντίστοιχο IV (v0.37.17), το breeding fee είναι ₽15.000 (v0.36.64) και τα Καπάκια δεν κληρονομούνται. Το Lab ξεχωρίζει αυτούς τους κανόνες από τις υποθέσεις πιθανότητας παρακάτω. Δεδομένα κανόνων: v0.37.26.</div>
 <div class="plan-tools card"><div><h3>Αποθήκευση breeding πλάνου</h3><p class="muted">Κρατά γονείς, στόχους, κόστος και βήματα σε αρχείο JSON για επαναφορά και offline χρήση.</p></div><div class="plan-actions"><button type="button" class="action-btn" id="exportBreedingPlan">Εξαγωγή πλάνου</button><label class="action-btn file-import-label" for="importBreedingPlan">Εισαγωγή πλάνου</label><input id="importBreedingPlan" type="file" accept="application/json,.json" hidden></div><small id="planTransferStatus" class="muted" aria-live="polite"></small></div>
 <div id="breedingDataStatus" class="dex-status" aria-live="polite">Φόρτωση δεδομένων Pokémon και Egg Groups…</div><button id="retryBreedingData" class="action-btn" type="button" hidden>Ξαναφόρτωσε τα δεδομένα</button>

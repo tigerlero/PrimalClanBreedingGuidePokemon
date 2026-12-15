@@ -459,3 +459,6 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .plan-result-tile b{color:var(--gold);font-size:19px;font-weight:850}
 .plan-result-tile b.num{color:var(--cyan)}
 #planResult h3{margin-top:0}
+.plan-tree-node:hover rect{filter:brightness(1.18)}
+.breeding-plan-step.flash{box-shadow:0 0 0 3px var(--cyan);transition:box-shadow .3s}
+.breed-grid .parent-editor{min-height:0}

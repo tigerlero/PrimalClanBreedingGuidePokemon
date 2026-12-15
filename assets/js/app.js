@@ -435,8 +435,8 @@ updateCosts();
 
 // IV Breeding Lab: local candidate pool, four editable parents.
 const statNames=['HP','Atk','Def','SpA','SpD','Spe'];
-const parentPool=Array.from({length:4},(_,i)=>({id:null,gender:i%2===0?'male':'female',level:50,powerStat:-1,ivs:[null,null,null,null,null,null],capped:[false,false,false,false,false,false],nature:false,ha:false}));
-try{const saved=JSON.parse(sessionStorage.getItem('primal-breeding-parents')||'null');if(Array.isArray(saved))saved.slice(0,4).forEach((p,i)=>{if(p){Object.assign(parentPool[i],p);if(Array.isArray(p.ivs)&&p.ivs.length===6&&p.ivs.every(v=>Number(v)===0)&&(!Array.isArray(p.capped)||!p.capped.some(Boolean)))parentPool[i].ivs=Array(6).fill(null)}})}catch{}
+const parentPool=Array.from({length:16},(_,i)=>({id:null,gender:i%2===0?'male':'female',level:50,powerStat:-1,ivs:[null,null,null,null,null,null],capped:[false,false,false,false,false,false],nature:false,ha:false}));
+try{const saved=JSON.parse(sessionStorage.getItem('primal-breeding-parents')||'null');if(Array.isArray(saved))saved.slice(0,16).forEach((p,i)=>{if(p){Object.assign(parentPool[i],p);if(Array.isArray(p.ivs)&&p.ivs.length===6&&p.ivs.every(v=>Number(v)===0)&&(!Array.isArray(p.capped)||!p.capped.some(Boolean)))parentPool[i].ivs=Array(6).fill(null)}})}catch{}
 if(!parentPool.some(p=>p.id!==null))try{const saved=JSON.parse(localStorage.getItem('primal-breeding-plan-parents')||'null');if(Array.isArray(saved))saved.slice(0,4).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)})}catch{}
 function saveParentPool(){try{sessionStorage.setItem('primal-breeding-parents',JSON.stringify(parentPool));localStorage.setItem('primal-breeding-plan-parents',JSON.stringify(parentPool))}catch{}}
 function parentLabel(p){const sp=dexState.species.find(x=>x.id===p.id);return sp?`#${String(sp.id).padStart(3,'0')} ${pretty(sp.name)}${p.nature?' · Ν':''}${p.ha?' · HA':''}`:'— μη επιλεγμένο —'}
@@ -545,7 +545,7 @@ function updateParentSelectors(){
 function applyQueuedBreedingPokemon(){
   const query=new URLSearchParams(location.search),id=Number(query.get('add')),slot=Math.max(0,Math.min(3,Number(query.get('slot'))||0));
   const target=dexState.species.find(s=>s.id===id);if(!id||!target||target.id>493||isNoEgg(target))return;
-  try{const passed=JSON.parse(query.get('pool')||'null');if(Array.isArray(passed))passed.slice(0,4).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)})}catch{}
+  try{const passed=JSON.parse(query.get('pool')||'null');if(Array.isArray(passed))passed.slice(0,16).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)})}catch{}
   parentPool[slot].id=id;normalizeParentPool();renderParentEditors();saveParentPool();
   const editor=$(`parent-editor-${slot}`);editor?.scrollIntoView({behavior:'smooth',block:'center'});
   try{history.replaceState(null,'',location.pathname)}catch{}
@@ -724,7 +724,7 @@ function importPlanFromHash(){
   try{
     const data=JSON.parse(decodeURIComponent(escape(atob(match[1].replace(/-/g,'+').replace(/_/g,'/')))));
     if(Array.isArray(data?.s))breedingPlanSteps=sanitizeBreedingSteps(data.s);
-    if(Array.isArray(data?.p)){data.p.slice(0,4).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)});normalizeParentPool()}
+    if(Array.isArray(data?.p)){data.p.slice(0,16).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)});normalizeParentPool()}
     saveBreedingPlanSteps();saveParentPool();
   }catch{}
   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
@@ -743,7 +743,7 @@ function renderPlanTree(){
   const node=(x,y,o)=>{
     const skins={stock:['#1b2942','#263754','#69e0e8'],egg:['#241f10','#7a6420','#ffd27a'],missing:['#2a1420','#6e2a4a','#ff8eb6'],done:['#13251b','#2e6e4a','#8ce5b0'],final:['#0e2530','#2a7a86','#69e0e8']};
     const [fill,stroke,accent]=skins[o.kind]||skins.stock;
-    let html=`<g><rect x="${x}" y="${y}" rx="14" width="216" height="82" fill="${fill}" stroke="${o.missing?'#6e2a4a':stroke}" stroke-width="1.6" ${o.dashed?'stroke-dasharray="6 4"':''}/><rect x="${x}" y="${y}" rx="14" width="7" height="82" fill="${accent}"/>`;
+    let html=`<g class="plan-tree-node" data-step="${o.stepIndex??''}" style="cursor:pointer"><title>${o.tip||''}</title><rect x="${x}" y="${y}" rx="14" width="216" height="82" fill="${fill}" stroke="${o.missing?'#6e2a4a':stroke}" stroke-width="1.6" ${o.dashed?'stroke-dasharray="6 4"':''}/><rect x="${x}" y="${y}" rx="14" width="7" height="82" fill="${accent}"/>`;
     html+=`<text x="${x+16}" y="${y+24}" fill="#edf3ff" font-size="13.5" font-weight="700">${o.title}</text>`;
     if(o.chips)html+=`<text x="${x+16}" y="${y+45}" font-size="11">${o.chips}</text>`;
     html+=`<text x="${x+16}" y="${o.chips?y+66:y+45}" fill="${accent}" font-size="11.5" font-weight="600">${o.sub}</text></g>`;
@@ -755,22 +755,29 @@ function renderPlanTree(){
     const labelOf=pd=>pd&&pd.id?('#'+String(pd.id).padStart(3,'0')+' '+pretty(String(dexState.species.find(x=>x.id===pd.id)?.name||''))+' '+genderSymbol(pd.gender)):'—';
     const chipsText=pd=>{const names=pd.ivs.map((v,j)=>v===31?statNames[j]:null).filter(Boolean);return names.length?'<tspan fill="#8ce5b0" font-weight="700">'+names.join(' ')+'</tspan>':'<tspan fill="#5d6f8c">χωρίς επιβεβαιωμένα 31</tspan>'};
     const sub1Of=pd=>[pd.nature?'Φύση ✓':'',pd.ha?'HA ✓':'',pd.powerStat>=0?'Power '+statNames[pd.powerStat]:''].filter(Boolean).join(' · ')||'—';
+    const ivTip=pd=>pd&&pd.id?pd.ivs.map((v,j)=>v===31?'31':v===null?'x':String(v)).join('/')+(pd.level?' · Lv '+pd.level:''):'—';
     const kindOf=s=>s.status==='egg'?'egg':s.status==='missing'?'missing':'stock';
     const sub2Of=s=>s.status==='egg'?('αυγό από Βήμα '+(s.from+1)+' →'):s.status==='stock'?'από το απόθεμά σου':s.status==='missing'?'ΜΗ ΔΙΑΘΕΣΙΜΟΣ — πιάσε/παράγαγε πρώτα':'—';
-    node(20,y,{title:escapeHtml(labelOf(pa)),chips:chipsText(pa),sub:escapeHtml(sub1Of(pa)+' — '+sub2Of(check.ca)),kind:kindOf(check.ca),dashed:check.ca.status==='egg',missing:check.ca.status==='missing'});
+    node(20,y,{stepIndex:i,tip:'IVs: '+ivTip(pa),title:escapeHtml(labelOf(pa)),chips:chipsText(pa),sub:escapeHtml(sub1Of(pa)+' — '+sub2Of(check.ca)),kind:kindOf(check.ca),dashed:check.ca.status==='egg',missing:check.ca.status==='missing'});
     parts.push('<text x="240" y="'+(y+48)+'" fill="#9aabc7" font-size="17" font-weight="700">+</text>');
-    node(262,y,{title:escapeHtml(labelOf(pb)),chips:chipsText(pb),sub:escapeHtml(sub1Of(pb)+' — '+sub2Of(check.cb)),kind:kindOf(check.cb),dashed:check.cb.status==='egg',missing:check.cb.status==='missing'});
+    node(262,y,{stepIndex:i,tip:'IVs: '+ivTip(pb),title:escapeHtml(labelOf(pb)),chips:chipsText(pb),sub:escapeHtml(sub1Of(pb)+' — '+sub2Of(check.cb)),kind:kindOf(check.cb),dashed:check.cb.status==='egg',missing:check.cb.status==='missing'});
     parts.push('<text x="482" y="'+(y+48)+'" fill="#69e0e8" font-size="18" font-weight="700">→</text>');
     const isFinal=i===breedingPlanSteps.length-1;
     const eggLabel=(isFinal?'🎯 ':'🥚 ')+escapeHtml(labelOf({id:check.motherId,gender:'none'}));
     const eggSub='Βήμα '+(i+1)+' · '+(step.probability===null?'—':(step.probability*100).toLocaleString('el-GR',{maximumFractionDigits:2})+'% ανά αυγό')+' · '+Number(step.perAttempt).toLocaleString('el-GR')+' ₽'+(step.done?' · ✅':'');
-    node(504,y,{title:eggLabel,chips:'',sub:escapeHtml(eggSub)+(check.feasible?'':' · ⚠ ΜΗ ΕΦΙΚΤΟ'),kind:isFinal?'final':(step.done?'done':'stock'),dashed:!check.feasible,missing:!check.feasible});
+    node(504,y,{stepIndex:i,tip:'Στόχοι: '+(step.goals.join(', ')||'—'),title:eggLabel,chips:'',sub:escapeHtml(eggSub)+(check.feasible?'':' · ⚠ ΜΗ ΕΦΙΚΤΟ'),kind:isFinal?'final':(step.done?'done':'stock'),dashed:!check.feasible,missing:!check.feasible});
     if(check.ca.status==='egg')edges.push('<path d="M 504 '+(PAD+check.ca.from*ROW+41)+' C 520 '+(PAD+check.ca.from*ROW+41)+', 4 '+(y+41)+', 20 '+(y+41)+'" fill="none" stroke="#ffd27a" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.75" marker-end="url(#treeArrow)"/>');
     if(check.cb.status==='egg')edges.push('<path d="M 504 '+(PAD+check.cb.from*ROW+41)+' C 520 '+(PAD+check.cb.from*ROW+41)+', 246 '+(y+41)+', 262 '+(y+41)+'" fill="none" stroke="#ffd27a" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.75" marker-end="url(#treeArrow)"/>');
   });
   parts.push(...edges);
   parts.push('<g><rect x="20" y="'+(H-LEG+18)+'" width="700" height="24" rx="8" fill="transparent"/><text x="20" y="'+(H-LEG+35)+'" font-size="11.5"><tspan fill="#69e0e8">■</tspan><tspan fill="#9aabc7"> απόθεμα   </tspan><tspan fill="#ffd27a">■</tspan><tspan fill="#9aabc7"> αυγό από προηγούμενο βήμα   </tspan><tspan fill="#ff8eb6">■</tspan><tspan fill="#9aabc7"> μη διαθέσιμος γονέας   </tspan><tspan fill="#8ce5b0">■</tspan><tspan fill="#9aabc7"> ολοκληρωμένο   </tspan><tspan fill="#69e0e8">🎯</tspan><tspan fill="#9aabc7"> τελικό Pokémon</tspan></text></g>');
   canvas.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+Math.round(W*planTreeZoom)+'" height="'+Math.round(H*planTreeZoom)+'" style="display:block;max-width:none">'+parts.join('')+'</svg>';
+  canvas.querySelectorAll('.plan-tree-node[data-step]').forEach(g=>{
+    g.addEventListener('click',()=>{
+      const card=document.getElementById('plan-step-'+g.dataset.step);
+      if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1200)}
+    });
+  });
 }
 function renderPlanResult(){
   const holder=$('planResult');if(!holder)return;
@@ -785,7 +792,7 @@ function renderPlanResult(){
   const attempts=product&&product>0?1/product:null;
   const infeasible=checks.filter(c=>!c.feasible).length;
   holder.innerHTML='<h3>🎯 Τελικό αποτέλεσμα</h3><div class="plan-result-grid">'
-    +'<div class="plan-result-tile"><small>Τελικό Pokémon</small><b>'+escapeHtml(species)+'</b><small>'+(breedingPlanSteps.length)+' βήματα · '+(checks.filter(c=>c.feasible).length)+' εφικτό/ά τώρα</small></div>'
+    +'<div class="plan-result-tile"><small>Τελικό Pokémon</small><b>'+escapeHtml(species)+'</b><small>'+(breedingPlanSteps.length)+' βήματα · '+(checks.filter(c=>c.feasible).length)+(checks.filter(c=>c.feasible).length===1?' εφικτό τώρα':' εφικτά τώρα')+'</small></div>'
     +'<div class="plan-result-tile"><small>Πιθανότητα ταυτόχρονης επιτυχίας</small><b class="num">'+(product===null?'—':(product*100).toLocaleString('el-GR',{maximumFractionDigits:3})+'%')+'</b><small>'+(known?'αν όλα τα βήματα γίνουν ένα-ένα':'χρειάζονται πλήρη στοιχεία IV σε όλα τα βήματα')+'</small></div>'
     +'<div class="plan-result-tile"><small>Μέσος όρος attempts κύκλου</small><b class="num">'+(attempts?attempts.toLocaleString('el-GR',{maximumFractionDigits:1}):'—')+'</b><small>προσπάθειες για το τέλος</small></div>'
     +'<div class="plan-result-tile"><small>Αναμενόμενο συνολικό κόστος</small><b class="num">'+(attempts?Math.round(attempts*onePass).toLocaleString('el-GR')+' ₽':'—')+'</b><small>συμπεριλαμβάνει fees, items και επιλογή φύλου</small></div>'
@@ -800,7 +807,7 @@ function renderBreedingPlan(){
   const validation=planInventory();
   let infeasible=0,doneCount=0;
   breedingPlanSteps.forEach((step,index)=>{
-    const card=document.createElement('article');card.className='breeding-plan-step';if(step.done){card.classList.add('done');doneCount++}
+    const card=document.createElement('article');card.id='plan-step-'+index;card.className='breeding-plan-step';if(step.done){card.classList.add('done');doneCount++}
     const check=validation[index];if(check&&!check.feasible&&!step.done){card.classList.add('infeasible');infeasible++}
     const head=document.createElement('div');head.className='plan-step-head';
     const doneWrap=document.createElement('label');doneWrap.className='plan-done-toggle';
@@ -826,7 +833,7 @@ function renderBreedingPlan(){
     root.append(card);
   });
   const progressNote='Πρόοδος: '+doneCount+'/'+breedingPlanSteps.length+' βήματα τελειωμένα · ';
-  const consumptionNote='Κανόνας MMO: κάθε σύζευξη καταναλώνει και τους δύο γονείς'+(infeasible?(' — ⚠ '+infeasible+' βήμα'+(infeasible===1?'':'τα')+' δεν είναι εφικτά με το τρέχον απόθεμα (οι 4 γονείς του pool + τα αυγά από προηγούμενα βήματα). Αναδιοργάνωσε τη σειρά ή πιάσε περισσότερους γονείς.'):' — τα βήματα ελέγχθηκαν με σειρά και απόθεμα.');
+  const consumptionNote='Κανόνας MMO: κάθε σύζευξη καταναλώνει και τους δύο γονείς'+(infeasible?(' — ⚠ '+infeasible+' βήμα'+(infeasible===1?'':'τα')+' δεν είναι εφικτά με το τρέχον απόθεμα (οι 16 γονείς του pool + τα αυγά από προηγούμενα βήματα). Αναδιοργάνωσε τη σειρά ή πιάσε περισσότερους γονείς.'):' — τα βήματα ελέγχθηκαν με σειρά και απόθεμα.');
   summary.textContent=(allKnown?('Πιθανότητα να πετύχουν με την πρώτη και τα '+breedingPlanSteps.length+' βήματα: '+(product*100).toLocaleString('el-GR',{maximumFractionDigits:2})+'% · Κόστος για 1 προσπάθεια ανά βήμα: '+Math.round(onePassCost).toLocaleString('el-GR')+' ₽ · Αναμενόμενο κόστος μέχρι επιτυχία: '+(Number.isFinite(expectedCost)?Math.round(expectedCost).toLocaleString('el-GR'):'— (μη εφικτός στόχος)')+' ₽ · '):('Πιθανότητα και κόστος επανάληψης εμφανίζονται μερικώς όταν κάποιο βήμα δεν έχει διαθέσιμη εκτίμηση. Κόστος για 1 προσπάθεια ανά βήμα: '+Math.round(onePassCost).toLocaleString('el-GR')+' ₽ · '))+progressNote+consumptionNote;
   renderPlanTree();
   renderPlanResult();
@@ -835,7 +842,7 @@ function addCurrentBreedingStep(){
   if(dexState.species.length<493){$('planTransferStatus').textContent='Περίμενε να φορτωθούν τα δεδομένα Pokédex πριν προσθέσεις βήμα.';return}
   const ia=Number($('chosenA').value),ib=Number($('chosenB').value),a=parentPool[ia],b=parentPool[ib];
   if(!a||!b||a.id===null||b.id===null||!canBreedPair(a,b)){$('planTransferStatus').textContent='Επίλεξε έγκυρο συμβατό ζευγάρι πριν προσθέσεις βήμα.';return}
-  const goals=[...document.querySelectorAll('[data-goal-stat]:checked')].map(el=>Number(el.dataset.goalStat)),probability=estimateTargetProbability(a,b,goals),snapshot=p=>({id:p.id,gender:p.gender,ivs:[...p.ivs],capped:[...p.capped],powerStat:p.powerStat,nature:!!p.nature,ha:!!p.ha});
+  const goals=[...document.querySelectorAll('[data-goal-stat]:checked')].map(el=>Number(el.dataset.goalStat)),probability=estimateTargetProbability(a,b,goals),snapshot=p=>({id:p.id,gender:p.gender,level:p.level,ivs:[...p.ivs],capped:[...p.capped],powerStat:p.powerStat,nature:!!p.nature,ha:!!p.ha});
   breedingPlanSteps.push({parents:[parentLabel(a),parentLabel(b)],parentData:[snapshot(a),snapshot(b)],goals:goals.map(i=>statNames[i]),probability,perAttempt:planCostPerAttempt(a,b),model:probability===null?'Ελλιπή στοιχεία ή Power Item — χωρίς εκτίμηση':'3 τυχαία διαφορετικά IV · επιλογή γονέα 50/50 · μη επιβεβαιωμένο MMO'});
   breedingPlanSteps=breedingPlanSteps.slice(-40);saveBreedingPlanSteps();renderBreedingPlan();$('planTransferStatus').textContent='Το βήμα προστέθηκε και αποθηκεύτηκε σε αυτόν τον browser.';
 }
