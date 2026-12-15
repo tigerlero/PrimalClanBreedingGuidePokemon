@@ -351,7 +351,7 @@ async function showDetail(s,scrollToDetail=false,selectedFormKey=''){
   if(!s)return;dexState.selected=s.id;renderDex();
   const formVariants=window.GEN4_FORM_REFERENCE?.forms?.[s.id]||[];
   const selectedForm=formVariants.find(form=>form.key===selectedFormKey)||formVariants.find(form=>form.default)||null;
-  const defaultBreedingSlot=Math.max(0,parentPool.findIndex(p=>p.id===null));
+  const defaultBreedingSlot=Math.max(0,parentPool.findIndex(p=>p.id===null)<0?0:parentPool.findIndex(p=>p.id===null));
   // The Pokédex covers all four generations, so show Gen IV compatibility too.
   const partners=!isNoEgg(s)?dexState.species.filter(p=>compatible(s,p)):[];
   const egg=isNoEgg(s);
@@ -543,11 +543,19 @@ function updateParentSelectors(){
   }
 }
 function applyQueuedBreedingPokemon(){
-  const query=new URLSearchParams(location.search),id=Number(query.get('add')),slot=Math.max(0,Math.min(parentPool.length-1,Number(query.get('slot'))||0));
-  const target=dexState.species.find(s=>s.id===id);if(!id||!target||target.id>493||isNoEgg(target))return;
+  const query=new URLSearchParams(location.search),id=Number(query.get('add'));
+  if(!id)return;
+  const target=dexState.species.find(s=>s.id===id);if(!target||target.id>493||isNoEgg(target))return;
+  const asked=query.get('slot');
+  let slot=asked===null||asked===''?parentPool.findIndex(p=>p.id===null):Number(asked);
+  if(!Number.isInteger(slot)||slot<0)slot=parentPool.findIndex(p=>p.id===null);
+  slot=Math.max(0,Math.min(parentPool.length-1,slot));
   try{const passed=JSON.parse(query.get('pool')||'null');if(Array.isArray(passed))passed.slice(0,16).forEach((p,i)=>{if(p)Object.assign(parentPool[i],p)})}catch{}
+  const wasOccupied=parentPool[slot].id!==null;
   parentPool[slot].id=id;normalizeParentPool();renderParentEditors();saveParentPool();
-  const editor=$(`parent-editor-${slot}`);editor?.scrollIntoView({behavior:'smooth',block:'center'});
+  const editor=$(`parent-editor-${slot}`);
+  if(editor&&wasOccupied){const warn=document.createElement('p');warn.className='parent-choice-note';warn.style.color='#ff8eb6';warn.textContent=`⚠ Το slot ήταν κατειλημμένο (όλα τα ${parentPool.length} γεμάτα;) — αντικαταστάθηκε. Έλεγξε ότι δεν χάνεις χρήσιμο γονέα πριν το breeding στο MMO.`;editor.prepend(warn);warn.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>warn.remove(),8000)}
+  else editor?.scrollIntoView({behavior:'smooth',block:'center'});
   try{history.replaceState(null,'',location.pathname)}catch{}
 }
 function canBreedPair(a,b){
