@@ -445,7 +445,7 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .parent-flags{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 2px}
 .parent-flags label{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer}
 .parent-flags input{width:14px;min-height:14px;height:14px;accent-color:var(--gold);margin:0}
-@media print{.sidebar,.mobile-menu-btn,.mobile-backdrop,.plan-tree-zoom{display:none!important}.main-area{margin:0!important;width:100%!important}body{background:#fff!important;color:#000!important}.hero{background:#fff!important;border-color:#999!important}.hero h1,.hero p,.kicker,.card,.breeding-plan-step,p,.muted,td,th,.plan-consumption{color:#000!important;background:#fff!important}.card,.breeding-plan-step,.plan-tree-canvas{border-color:#999!important;background:#fff!important}.callout,.warning{background:#fff!important;color:#000!important}button{display:none!important}}
+@media print{.sidebar,.mobile-menu-btn,.mobile-backdrop,.plan-tree-zoom,.lab-nav,.lab-wizard-bar,.lab-stepper{display:none!important}.main-area{margin:0!important;width:100%!important}body{background:#fff!important;color:#000!important}.hero{background:#fff!important;border-color:#999!important}.hero h1,.hero p,.kicker,.card,.breeding-plan-step,p,.muted,td,th,.plan-consumption{color:#000!important;background:#fff!important}.card,.breeding-plan-step,.plan-tree-canvas{border-color:#999!important;background:#fff!important}.callout,.warning{background:#fff!important;color:#000!important}button{display:none!important}}
 /* Plan: step number chip, state borders, result tiles */
 .plan-step-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
 .plan-step-head b{flex:1;min-width:0}
@@ -494,3 +494,18 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .matrix-dot{display:inline-block;width:13px;height:13px;border-radius:4px;background:#0d1626;border:1px solid var(--line)}
 .matrix-dot.on{background:var(--cyan);border-color:#3fb9c4;box-shadow:0 0 8px #69e0e866}
 .matrix-dot.done{background:var(--green);border-color:#4fc98a}
+/* Lab wizard: prev/next + mobile sticky bar */
+.lab-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:13px;border-top:1px dashed var(--line)}
+.lab-nav .action-btn{flex:0 1 auto;padding:9px 16px;font-size:13.5px}
+.lab-nav-pos{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lab-wizard-bar{display:none}
+.lab-step-chip.active{border-color:var(--cyan);background:#12253c;box-shadow:0 3px 12px #06131f88}
+.lab-step-chip.active b{background:var(--cyan);color:#06131f;border-color:var(--cyan)}
+@media(max-width:900px){
+  .lab-wizard-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px calc(9px + env(safe-area-inset-bottom));background:#0b1425ee;backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .lab-wizard-bar .wiz-btn{width:44px;height:44px;border-radius:13px;background:#12253c;border:1px solid #2a5a72;color:var(--cyan);font-size:21px;font-weight:800;cursor:pointer}
+  .lab-wizard-bar .wiz-btn:disabled{opacity:.35}
+  #labWizardPos{color:var(--txt);font-weight:800;font-size:13.5px;text-align:center;flex:1}
+  #labWizardPos small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+  body.has-wizard .main-area{padding-bottom:84px}
+}

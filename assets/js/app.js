@@ -965,6 +965,7 @@ menuBackdrop?.addEventListener('click',()=>setMobileMenu(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMobileMenu(false)});
 const currentPage=document.body.dataset.page;
 if(currentPage==='breeding'){importPlanFromHash();renderBreedingHistory();}
+setupLabWizard();
 document.querySelectorAll('.side-nav a[data-page]').forEach(link=>{
   if(link.dataset.page===currentPage){link.classList.add('active');const group=link.closest('.nav-group');if(group)group.open=true;}
   link.addEventListener('click',()=>setMobileMenu(false));
@@ -972,3 +973,40 @@ document.querySelectorAll('.side-nav a[data-page]').forEach(link=>{
 document.addEventListener('click',e=>{if(e.target.closest('.mobile-menu-btn')||e.target.closest('#sidebar'))return;if(sideBar?.classList.contains('open'))setMobileMenu(false)});
 // Initialize only after every const/let dependency above has been initialized.
 if(currentPage==='dex'||currentPage==='breeding')loadDex();
+function setupLabWizard(){
+  if(document.body.dataset.page!=='breeding'||!$('labStepper'))return;
+  const stages=[...document.querySelectorAll('.lab-stage')];
+  if(!stages.length)return;
+  const chips=[...$('labStepper').querySelectorAll('.lab-step-chip')];
+  stages.forEach((stage,i)=>{
+    const nav=document.createElement('div');nav.className='lab-nav';
+    const prev=document.createElement('button');prev.type='button';prev.className='action-btn secondary-btn';prev.textContent='← Πίσω';
+    const pos=document.createElement('span');pos.className='lab-nav-pos muted';pos.textContent=(i+1)+' / '+stages.length;
+    const next=document.createElement('button');next.type='button';next.className='action-btn';next.textContent=i===stages.length-1?'Πήγαινε στο Checklist ✅':'Επόμενο →';
+    prev.disabled=i===0;next.disabled=i===stages.length-1;
+    prev.addEventListener('click',()=>stages[i-1].scrollIntoView({behavior:'smooth',block:'start'}));
+    next.addEventListener('click',()=>stages[i+1].scrollIntoView({behavior:'smooth',block:'start'}));
+    nav.append(prev,pos,next);stage.append(nav);
+  });
+  const bar=document.createElement('div');bar.className='lab-wizard-bar';bar.id='labWizardBar';
+  const bp=document.createElement('button');bp.type='button';bp.className='wiz-btn';bp.textContent='‹';bp.setAttribute('aria-label','Προηγούμενο βήμα');
+  const label=document.createElement('span');label.id='labWizardPos';
+  const bn=document.createElement('button');bn.type='button';bn.className='wiz-btn';bn.textContent='›';bn.setAttribute('aria-label','Επόμενο βήμα');
+  bar.append(bp,label,bn);document.body.append(bar);
+  let current=0;
+  const setCurrent=i=>{
+    current=Math.max(0,Math.min(stages.length-1,i));
+    const name=chips[current].querySelector('span').textContent;
+    label.innerHTML=(current+1)+' / '+stages.length+' · <small>'+name+'</small>';
+    chips.forEach((c,j)=>c.classList.toggle('active',j===current));
+    bp.disabled=current===0;bn.disabled=current===stages.length-1;
+  };
+  const go=d=>{const t=Math.max(0,Math.min(stages.length-1,current+d));setCurrent(t);stages[t].scrollIntoView({behavior:'smooth',block:'start'})};
+  bp.addEventListener('click',()=>go(-1));bn.addEventListener('click',()=>go(1));
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){const idx=stages.indexOf(e.target);if(idx>=0)setCurrent(idx)}});
+  },{rootMargin:'-25% 0px -60% 0px'});
+  stages.forEach(s=>io.observe(s));
+  setCurrent(0);
+  document.body.classList.add('has-wizard');
+}
