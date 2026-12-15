@@ -15,6 +15,11 @@ A static multi-page Pokémon Generation III/IV breeding and PvP reference design
 - `data/gen4-forms.js` — offline form reference for 12 species and 75 Gen I–IV form entries; later forms are excluded
 - `data/pvp-reference.js` — offline Gen IV PvP roster and type chart
 
+## Editing the six twin pages (single-source build)
+`index.html`, `breeding-lab.html`, `guide.html`, `pokedex.html`, `mmo-tools.html` and `404.html` share one `<body>`; CSS `data-page` shows only the sections each page needs. They are generated from **`templates/page.template.html`** (the single source of truth) via `templates/pages.json` (per-page title, description, body[data-page], extra scripts).
+
+To change shared content: edit `templates/page.template.html`, then run `node scripts/build.js` — it regenerates all six pages and fails loudly if a referenced script is missing or a placeholder is left unresolved. Never edit the six HTML files directly; your changes would be overwritten by the next build.
+
 ## Run locally
 Open `index.html` in a browser. Pokémon, ability, evolution, move and update references are bundled locally for offline use, including Greek and English ability/move descriptions. Greek text is machine translated. Artwork still loads from remote sprite URLs.
 

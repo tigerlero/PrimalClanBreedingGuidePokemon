@@ -1,0 +1,44 @@
+[
+  {
+    "file": "index.html",
+    "page": "home",
+    "title": "Primal Order Clan — Breeding HQ",
+    "desc": "Primal Order Clan Generation III Pokémon breeding compendium and MMO tools.",
+    "scripts": []
+  },
+  {
+    "file": "breeding-lab.html",
+    "page": "breeding",
+    "title": "Breeding Lab — Primal Order Clan",
+    "desc": "Primal Order Clan Generation III Pokémon breeding compendium and MMO tools.",
+    "scripts": ["data/pokemon-reference-gen1-4.js"]
+  },
+  {
+    "file": "guide.html",
+    "page": "guide",
+    "title": "Breeding Knowledge Base — Primal Order Clan",
+    "desc": "Primal Order Clan Generation III Pokémon breeding compendium and MMO tools.",
+    "scripts": []
+  },
+  {
+    "file": "pokedex.html",
+    "page": "dex",
+    "title": "Pokédex 001–493 — Primal Order Clan",
+    "desc": "Primal Order Clan Generation I–IV Pokémon breeding compendium and MMO tools.",
+    "scripts": ["data/pvp-reference.js", "data/pokemon-reference-gen1-4.js", "data/gen4-forms.js", "assets/js/pvp-builds.js"]
+  },
+  {
+    "file": "mmo-tools.html",
+    "page": "mmo",
+    "title": "MMO Tools — Primal Order Clan",
+    "desc": "Primal Order Clan Generation III Pokémon breeding compendium and MMO tools.",
+    "scripts": []
+  },
+  {
+    "file": "404.html",
+    "page": "home",
+    "title": "Primal Order Clan — Breeding HQ",
+    "desc": "Primal Order Clan Generation III Pokémon breeding compendium and MMO tools.",
+    "scripts": []
+  }
+]
