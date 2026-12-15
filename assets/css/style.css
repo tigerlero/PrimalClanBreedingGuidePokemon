@@ -462,3 +462,16 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .plan-tree-node:hover rect{filter:brightness(1.18)}
 .breeding-plan-step.flash{box-shadow:0 0 0 3px var(--cyan);transition:box-shadow .3s}
 .breed-grid .parent-editor{min-height:0}
+/* Breeding Lab: friendly guided flow */
+.lab-lead{font-size:16.5px;max-width:780px}
+.lab-stepper{display:flex;gap:8px;overflow-x:auto;padding:14px 2px;position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--bg) 82%,transparent);scroll-margin-top:0}
+.lab-step-chip{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 15px 8px 9px;color:var(--txt);text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;transition:transform .15s,border-color .15s;scroll-margin-top:60px}
+.lab-step-chip b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#12253c;border:1px solid #2a5a72;color:var(--cyan);font-size:12px}
+.lab-step-chip:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.lab-stage{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0;scroll-margin-top:66px}
+.lab-stage-head{display:flex;gap:13px;align-items:center;margin-bottom:13px}
+.lab-stage-head h3{margin:0;color:var(--txt);font-size:19px}
+.lab-stage-head p{margin:2px 0 0}
+.lab-stage-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#1e4a5f,#12253c);color:var(--cyan);font-weight:900;font-size:21px;border:1px solid #2a5a72;flex:0 0 auto;box-shadow:0 4px 14px #02060d88}
+.lab-stage .iv-goals{margin:4px 0}
+@media(max-width:600px){.lab-stage{padding:13px}.lab-stage-num{width:36px;height:36px;font-size:17px;border-radius:12px}}
