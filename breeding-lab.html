@@ -242,7 +242,7 @@
 </div>
 <div class="lab-stage" id="lab-step4">
 <div class="lab-stage-head"><span class="lab-stage-num">4</span><div><h3>Φτιάξε το πλάνο σου 🧩</h3><p class="muted">Πρόσθεσε το ζευγάρι ως βήμα και τσέκαρε ό,τι ολοκλήρωσες. Το δέντρο πιο κάτω δείχνει τη ροή των αυγών — και σου φωνάζει όταν ένα βήμα τρώει γονείς που δεν υπάρχουν πια.</p></div></div>
-<div class="card breeding-plan-card" style="margin-top:14px"><h3>Πολυβηματικό πλάνο</h3><p class="muted">Πρόσθεσε το τρέχον συμβατό pairing ως βήμα. Μετά το breeding, καταχώρισε τα πραγματικά IV του αυγού στους γονείς και πρόσθεσε το επόμενο βήμα. Οι πιθανότητες είναι εκτίμηση βάσει του μοντέλου που περιγράφεται παρακάτω.</p><div class="plan-assumptions">Εκτίμηση μόνο όταν είναι γνωστά και τα 12 φυσικά IV και δεν χρησιμοποιείται Power Item: θεωρεί 3 διαφορετικά stats τυχαία από τα 6 και ισότιμη επιλογή γονέα για κάθε κληρονομούμενο stat. Δεν έχει επιβεβαιωθεί ως πλήρης MMO μηχανισμός. Καπάκια δεν προσμετρώνται. Με Power Item ή άγνωστο IV δεν εμφανίζεται πιθανότητα. Οι γονείς καταναλώνονται: το αναμενόμενο κόστος επανάληψης υποθέτει ότι έχεις διαθέσιμα ισοδύναμα ζευγάρια για κάθε προσπάθεια· δεν περιλαμβάνει το κόστος δημιουργίας ή εύρεσης αυτών των γονέων.</div><div class="plan-actions"><button type="button" class="action-btn" id="addBreedingStep">Πρόσθεσε τρέχον pairing</button><button type="button" class="action-btn secondary-btn" id="clearBreedingPlan">Καθάρισε βήματα</button></div><div id="breedingPlanSummary" class="result" aria-live="polite">Δεν έχεις προσθέσει βήματα.</div><div id="breedingPlanSteps" class="breeding-plan-steps"></div></div>
+<div class="card breeding-plan-card" style="margin-top:14px"><h3>Πολυβηματικό πλάνο</h3><p class="muted">Πρόσθεσε το τρέχον συμβατό pairing ως βήμα. Μετά το breeding, καταχώρισε τα πραγματικά IV του αυγού στους γονείς και πρόσθεσε το επόμενο βήμα. Οι πιθανότητες είναι εκτίμηση βάσει του μοντέλου που περιγράφεται παρακάτω.</p><div class="plan-assumptions">Εκτίμηση μόνο όταν είναι γνωστά και τα 12 φυσικά IV και δεν χρησιμοποιείται Power Item: θεωρεί 3 διαφορετικά stats τυχαία από τα 6 και ισότιμη επιλογή γονέα για κάθε κληρονομούμενο stat. Δεν έχει επιβεβαιωθεί ως πλήρης MMO μηχανισμός. Καπάκια δεν προσμετρώνται. Με Power Item ή άγνωστο IV δεν εμφανίζεται πιθανότητα. Οι γονείς καταναλώνονται: το αναμενόμενο κόστος επανάληψης υποθέτει ότι έχεις διαθέσιμα ισοδύναμα ζευγάρια για κάθε προσπάθεια· δεν περιλαμβάνει το κόστος δημιουργίας ή εύρεσης αυτών των γονέων.</div><div class="plan-actions"><button type="button" class="action-btn" id="addBreedingStep">Πρόσθεσε τρέχον pairing</button><button type="button" class="action-btn secondary-btn" id="clearBreedingPlan">Καθάρισε βήματα</button></div><div id="breedingPlanSummary" class="result" aria-live="polite">Δεν έχεις προσθέσει βήματα.</div><div id="planProgressBar" class="plan-progress" hidden></div><div id="breedingPlanSteps" class="breeding-plan-steps"></div></div>
 </div>
 <div class="lab-stage" id="lab-step5">
 <div class="lab-stage-head"><span class="lab-stage-num">5</span><div><h3>Τελικός έλεγχος ⚠️</h3><p class="muted">Το MMO θα φάει και τους δύο γονείς — μαζί με τα held items τους. Τσέκαρε τα πάντα πριν πατήσεις το κουμπί.</p></div></div>
@@ -255,6 +255,24 @@
 </div>
 </div>
 <div class="plan-tools card"><div><h3>Αποθήκευση breeding πλάνου</h3><p class="muted">Κρατά γονείς, στόχους, κόστος και βήματα σε αρχείο JSON για επαναφορά και offline χρήση.</p></div><div class="plan-actions"><button type="button" class="action-btn" id="exportBreedingPlan">Εξαγωγή πλάνου</button><label class="action-btn file-import-label" for="importBreedingPlan">Εισαγωγή πλάνου</label><input id="importBreedingPlan" type="file" accept="application/json,.json" hidden></div><small id="planTransferStatus" class="muted" aria-live="polite"></small></div>
+<section class="card" id="vs-official" style="margin-top:18px">
+<h3>🆚 Επίσημος Σχεδιαστής αναπαραγωγής (0.37.42) — πώς βγαίνουμε</h3>
+<p class="muted">Το παιχνίδι απέκτησε <a href="https://empiretrainers.com/tools/breeding" target="_blank" rel="noopener">επίσημο εργαλείο</a> στα Εργαλεία του site. Του δώσαμε προσομοίωση αλγόριθμου: memoized bitmask solver (≤8 δικά σου Pokémon, φύλο/nature/HA ως στόχοι, κόστος με gender-ratio ανά είδος, share URL, zoomable δέντρο, shopping list, EL/EN). Ανταγωνιστική σύγκριση:</p>
+<table><thead><tr><th>Χαρακτηριστικό</th><th>Επίσημο</th><th>Breeding Lab</th></tr></thead><tbody>
+<tr><td>Αναζήτηση βέλτιστης αλυσίδας</td><td>✅ Καλύτερο — πλήρης memoized solver σε bitmask καταστάσεις</td><td>🟡 Backtracking πάνω σε όλες τις αλυσίδες του pool (φθηνότερη από κάθε start)</td></tr>
+<tr><td>Gender ratio ανά είδος (87.5♂ starters κ.λπ.)</td><td>✅ Το γνωρίζει</td><td>🟡 Flat ₽12.000 + προειδοποίηση όταν το είδος είναι στρεβλό (πίνακας κάτω)</td></tr>
+<tr><td>Nature &amp; Hidden Ability ως στόχοι πλάνου</td><td>✅ Ναι</td><td>🟡 Nature/HA φαίνονται στους parents, δεν είναι στόχοι engine</td></tr>
+<tr><td>Monte Carlo (10.000 δοκιμές, median/p90/histogram)</td><td>❌</td><td>✅ <b>Μόνο εμείς</b> — δουλεύει και με Power items όπου η αναλυτική επιστρέφει null</td></tr>
+<tr><td>Ζωντανά γραφήματα (donut, μπάρες κόστους, μήτρα στόχων)</td><td>❌</td><td>✅ <b>Μόνο εμείς</b></td></tr>
+<tr><td>Clan Parent Registry: κωδικοί PPOOL, QR, ημερολόγιο δανεισμών</td><td>❌</td><td>✅ <b>Μόνο εμείς</b> — κοινόχρηστο pool μεταξύ clan mates</td></tr>
+<tr><td>Ενημέρωση «οι 2 γονείς χάνονται» ανά βήμα</td><td>🟡 Γενική</td><td>✅ Ανά βήμα: ποιος καταναλώνεται, από πού ήρθε, ⚠ αν μη εφικτό</td></tr>
+<tr><td>Δέντρο πλάνου</td><td>✅ Με zoom</td><td>🟡 Απλό δέντρο + καταναλώσεις</td></tr>
+<tr><td>Shopping list βασικών stock</td><td>✅</td><td>🟡 Καταναλώσεις/απόθεμα ανά βήμα</td></tr>
+<tr><td>Γλώσσες</td><td>✅ EL/EN</td><td>🇬🇷 EL</td></tr>
+<tr><td>Συνδυασμός με EV, shiny 6×, PvP coverage, events</td><td>❌</td><td>✅ <b>Μόνο εμείς</b> — ένα compendium</td></tr>
+</tbody></table>
+<div class="callout">Verdict: το επίσημο κερδίζει στο <b>βάθος του solver</b> (πλήρης αναζήτηση + gender ratios). Το Lab κερδίζει σε <b>πάσα εφαρμογή</b> (Monte Carlo, γραφήματα, Clan Registry, όλο το υπόλοιπο playbook). Ιδανικό combo: βάλε τα βασικά στο επίσημο, σύρε τον κόσμο σου εδώ για κοινό clan planning.</div>
+</section>
 <details class="breeding-history-panel"><summary>Προσωρινό ιστορικό υπολογισμών συνεδρίας</summary><p class="muted">Οι τελευταίοι 25 υπολογισμοί μένουν αποθηκευμένοι μόνο στη συνεδρία αυτού του browser.</p><div id="breedingHistory" class="breeding-history"></div><button type="button" class="action-btn" id="clearBreedingHistory">Καθάρισε το ιστορικό</button></details>
 </section>
 

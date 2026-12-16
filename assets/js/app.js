@@ -844,7 +844,7 @@ function renderBreedingPlan(){
   const root=$('breedingPlanSteps'),summary=$('breedingPlanSummary');if(!root||!summary)return;
   ensurePlanExtras();
   root.replaceChildren();
-  if(!breedingPlanSteps.length){summary.textContent='Δεν έχεις προσθέσει βήματα.';renderPlanTree();renderPlanCharts();return}
+  if(!breedingPlanSteps.length){summary.textContent='Δεν έχεις προσθέσει βήματα.';renderPlanTree();renderPlanCharts();return}const pb=$('planProgressBar');if(pb){pb.style.display='none'}
   let product=1,expectedCost=0,allKnown=true,onePassCost=breedingPlanSteps.reduce((sum,step)=>sum+Number(step.perAttempt||0),0);
   const validation=planInventory();
   let infeasible=0,doneCount=0;
@@ -865,6 +865,13 @@ function renderBreedingPlan(){
     else if(step.probability===0){estimate.textContent='Πιθανότητα στόχου: 0% με αυτά τα δεδομένα.';product=0;expectedCost=Infinity}
     else{estimate.textContent='Εκτίμηση ανά αυγό: '+(step.probability*100).toLocaleString('el-GR',{maximumFractionDigits:2})+'% · κατά μέσο όρο '+(1/step.probability).toLocaleString('el-GR',{maximumFractionDigits:1})+' attempts · αναμενόμενο κόστος '+(step.perAttempt/step.probability).toLocaleString('el-GR',{maximumFractionDigits:0})+' ₽';product*=step.probability;expectedCost+=step.perAttempt/step.probability}
     card.append(head,details,estimate);
+    const skews=[step.parentData&&step.parentData[0],step.parentData&&step.parentData[1]].map(p=>p&&speciesSkew(p.id)).filter(Boolean);
+    if(skews.length){
+      const skewNote=document.createElement('p');skewNote.className='plan-consumption';
+      const desc=r=>r==='87.5M'?'87.5% αρσενικό':r==='100M'?'100% αρσενικό':r==='100F'?'100% θηλυκό':r==='D-only'?' genderless — μόνο Ditto':'τραβηγμένο ratio';
+      skewNote.innerHTML='⚖ Ποσοστό φύλου είδους: <b>'+[...new Set(skews)].map(desc).join(' · ')+'</b> — σε στρεβλό ratio η «επιλογή φύλου» στο παιχνίδι κοστίζει συνήθως περισσότερο από το flat ₽12.000 που υποθέτουμε (κάνει η ίδια η αλυσίδα λιγότερο φθηνή απ’ ό,τι γράφει εδώ). Το επίσημο εργαλείο το υπολογίζει ακριβώς.';
+      card.append(skewNote);
+    }
     if(check){
       const srcText=s=>s.status==='stock'?'από το απόθεμά σου':s.status==='egg'?('αυγό από Βήμα '+(s.from+1)):'— ΔΕΝ είναι διαθέσιμος';
       const eggLabel=check.motherId?('αυγό '+parentLabel({id:check.motherId})+' (είδος μητέρας)'):'αυγό';
@@ -875,6 +882,12 @@ function renderBreedingPlan(){
     root.append(card);
   });
   const progressNote='Πρόοδος: '+doneCount+'/'+breedingPlanSteps.length+' βήματα τελειωμένα · ';
+  const barHost=$('planProgressBar');
+  if(barHost){
+    const frac=doneCount/breedingPlanSteps.length;
+    barHost.style.display='';
+    barHost.innerHTML='<div class="prog-head"><b>Πρόοδος πλάνου</b><span>'+doneCount+' / '+breedingPlanSteps.length+' βήματα</span></div><div class="prog-track"><div class="prog-fill'+(frac>=1?' full':'')+'" style="width:'+(frac*100).toFixed(1)+'%"></div></div>'+(frac>=1?'<small class="muted">🎉 Πλάνο ολοκληρωμένο — το Pokémon είναι έτοιμο!</small>':'');
+  }
   const consumptionNote='Κανόνας MMO: κάθε σύζευξη καταναλώνει και τους δύο γονείς'+(infeasible?(' — ⚠ '+infeasible+' βήμα'+(infeasible===1?'':'τα')+' δεν είναι εφικτά με το τρέχον απόθεμα (οι 16 γονείς του pool + τα αυγά από προηγούμενα βήματα). Αναδιοργάνωσε τη σειρά ή πιάσε περισσότερους γονείς.'):' — τα βήματα ελέγχθηκαν με σειρά και απόθεμα.');
   summary.textContent=(allKnown?('Πιθανότητα να πετύχουν με την πρώτη και τα '+breedingPlanSteps.length+' βήματα: '+(product*100).toLocaleString('el-GR',{maximumFractionDigits:2})+'% · Κόστος για 1 προσπάθεια ανά βήμα: '+Math.round(onePassCost).toLocaleString('el-GR')+' ₽ · Αναμενόμενο κόστος μέχρι επιτυχία: '+(Number.isFinite(expectedCost)?Math.round(expectedCost).toLocaleString('el-GR'):'— (μη εφικτός στόχος)')+' ₽ · '):('Πιθανότητα και κόστος επανάληψης εμφανίζονται μερικώς όταν κάποιο βήμα δεν έχει διαθέσιμη εκτίμηση. Κόστος για 1 προσπάθεια ανά βήμα: '+Math.round(onePassCost).toLocaleString('el-GR')+' ₽ · '))+progressNote+consumptionNote;
   renderPlanTree();
@@ -1419,11 +1432,14 @@ function buildAutoPlan(){
     return {steps,total:steps.reduce((a,st)=>a+(1/(st.probability||1))*st.perAttempt,0)};
   };
   const starts=avail.slice().sort((a,b)=>cover(b).length-cover(a).length);
-  let result=null;
+  let result=null,worst=null,chainCount=0;
   for(const st of starts){
     if(!cover(st).length)continue;
     const r=tryChain(st);
-    if(r&&(!result||r.total<result.total)){result=r}
+    if(!r)continue;
+    chainCount++;
+    if(!result||r.total<result.total)result=r;
+    if(!worst||r.total>worst.total)worst=r;
   }
   if(!result){
     const uncovered=goals.filter(j=>!avail.some(p=>p.ivs[j]===31));
@@ -1433,7 +1449,22 @@ function buildAutoPlan(){
   if(!result.steps.length){status.innerHTML='✅ Το <b>'+poolEsc(parentLabel(avail.find(p=>cover(p).length===goals.length)||avail[0]))+'</b> καλύπτει ήδη όλους τους στόχους — δεν χρειάζεται breeding!';return}
   breedingPlanSteps.push(...result.steps);
   breedingPlanSteps=breedingPlanSteps.slice(-40);saveBreedingPlanSteps();renderBreedingPlan();
-  status.innerHTML='✅ Auto-πλάνο: <b>'+result.steps.length+' βήματα</b> ('+goals.map(j=>statNames[j]).join(', ')+') — επιλεγμένο ως το φθηνότερο από όλες τις αλυσίδες του pool. Δες το στο στάδιο 4.';
+  const spread=worst&&worst.total>result.total?(' · Σύγκριση σεναρίων: η φθηνότερη από <b>'+chainCount+'</b> αλυσίδες κόστισε ~'+Math.round(result.total).toLocaleString('el-GR')+' ₽ αναμενόμενα, η χειρότερη ~'+Math.round(worst.total).toLocaleString('el-GR')+' ₽ (+'+Math.round((worst.total/result.total-1)*100).toLocaleString('el-GR',{maximumFractionDigits:0})+'%) — όπως στο επίσημο εργαλείο, η επιλογή start παίζει ρόλο.'):'';
+  status.innerHTML='✅ Auto-πλάνο: <b>'+result.steps.length+' βήματα</b> ('+goals.map(j=>statNames[j]).join(', ')+') — επιλεγμένο ως το φθηνότερο από όλες τις αλυσίδες του pool.'+spread+' Δες το στο στάδιο 4.';
 }
+
+/* Gender-ratio awareness — η γνώση που «κλέψαμε» από τον επίσημο Σχεδιαστή (0.37.42):
+   το παιχνίδι ξέρει το φυλετικό ratio του είδους και το κόστος επιλογής φύλου
+   ποικίλλει. Flat ₽12.000 είναι εκτίμηση για 50/50· σε στρεβλά ratios το πραγματικό
+   κόστος είναι συνήθως υψηλότερο. */
+const GENDER_SKEW={ '87.5M':['Chikorita','Bayleef','Meganium','Cyndaquil','Quilava','Typhlosion','Totodile','Croconaw','Feraligatr','Treecko','Grovyle','Sceptile','Torchic','Combusken','Blaziken','Mudkip','Marshtomp','Swampert','Turtwig','Grotle','Torterra','Chimchar','Monferno','Infernape','Piplup','Prinplup','Empoleon','Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Riolu','Lucario','Omanyte','Omastar','Kabuto','Kabutops','Aerodactyl','Lileep','Cradily','Anorith','Armaldo','Cranidos','Rampardos','Shieldon','Bastiodon','Relicanth','Bagon','Shelgon','Salamence','Gible','Gabite','Garchomp'],
+  '87.5M':['Combee'],
+  '100M':['Tauros','Hitmonlee','Hitmonchan','Hitmontop','Volbeat','Mothim','Gallade','Froslass?','Braviary?'],
+  '100F':['Miltank','Kangaskhan','Illumise','Wormadam','Froslass','Vespiquen','Chansey','Blissey','Cresselia'],
+  'D-only':['Magnemite','Magneton','Magnezone','Voltorb','Electrode','Porygon','Porygon2','Porygon-Z','Staryu','Starmie','Bronzor','Bronzong','Baltoy','Claydol','Lunatone','Solrock','Beldum','Metang','Metagross','Castform','Shedinja','Golurk','Golett','Rotom','Unown','Carbink?','Phione','Manaphy'] };
+const SKEW_BY_ID={};
+(()=>{const byName={};(window.POKEMON_REFERENCE&&window.POKEMON_REFERENCE.pokemon||[]).forEach(p=>byName[p.name]=p.id);
+for(const [ratio,names] of Object.entries(GENDER_SKEW))for(const n of names){if(n.endsWith('?'))continue;const id=byName[n.toLowerCase()];if(id)SKEW_BY_ID[id]=ratio}})();
+const speciesSkew=id=>SKEW_BY_ID[id]||null;
 
 /* ---------- Profile backup / restore ---------- */

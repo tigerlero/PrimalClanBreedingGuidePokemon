@@ -609,3 +609,10 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .gs-item-g{flex:none;font-size:10px;color:var(--muted);background:#1a2438;border-radius:20px;padding:3px 9px}
 .gs-empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
 .gs-foot{padding:8px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;text-align:center}
+/* Plan progress bar (stolen from official planner 0.37.42) */
+.plan-progress{margin:10px 0}
+.prog-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px}
+.prog-head span{color:var(--muted);font-size:13px}
+.prog-track{height:10px;background:#0d1626;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#2e6f5e,#8ce5b0);border-radius:20px;transition:width .4s ease}
+.prog-fill.full{background:linear-gradient(90deg,#8ce5b0,#ffe08a)}
