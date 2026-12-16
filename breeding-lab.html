@@ -186,6 +186,30 @@
 <div class="lab-stage" id="lab-step2">
 <div class="lab-stage-head"><span class="lab-stage-num">2</span><div><h3>Τι έχω ήδη; 🎒</h3><p class="muted">Καταχώρισε έως 16 Pokémon (Α–Π) που έχεις πιάσει — με IVs, φύλο, Power item, φύση, HA. Ό,τι αφήσεις κενό, το πλάνο θα σου λέει να το πιάσεις μόνο του. Έχεις ήδη αυγά ή ενδιάμεσα; Πρόσθεσέ τα κατευθείαν ως γονείς.</p></div></div>
 <div class="breed-grid" id="parentEditors"></div>
+<div class="card clan-registry" id="clanRegistry">
+  <h3>👥 Clan Parent Registry</h3>
+  <p class="muted">Στείλε το pool σου στους clan mates και φόρτωσε το δικό τους — κωδικός ~80 χαρακτήρων ή σύνδεσμος. Κάθε «Τελείωσε» σε βήμα πλάνου γράφει αυτόματα στο ημερολόγιο ποιοι γονείς καταναλώθηκαν, για να μη διεκδικείτε το ίδιο Pokémon.</p>
+  <div class="registry-actions">
+    <button type="button" class="action-btn" id="poolShareBtn">📤 Κοινοποίηση pool μου</button>
+    <button type="button" class="action-btn secondary-btn" id="poolCopyLinkBtn">🔗 Αντιγραφή συνδέσμου pool</button>
+  </div>
+  <textarea id="poolCodeOut" rows="3" hidden readonly></textarea>
+  <div class="registry-import">
+    <label for="poolCodeIn">Φόρτωμα pool από clan mate</label>
+    <div class="registry-import-row"><input id="poolCodeIn" type="text" placeholder="Κωδικός pool ή σύνδεσμος με #pool=…" autocomplete="off"><button type="button" class="action-btn" id="poolImportBtn">Φόρτωση</button></div>
+    <small class="muted" id="poolImportNote"></small>
+  </div>
+  <h4>📜 Ημερολόγιο δανεισμού</h4>
+  <label for="myTrainerName" class="muted">Το όνομά σου (για αυτόματες καταγραφές):</label>
+  <input id="myTrainerName" type="text" placeholder="π.χ. Tigerlero" maxlength="40" autocomplete="off">
+  <div id="poolJournal"></div>
+  <form id="journalForm" class="journal-form">
+    <input id="journalWho" type="text" placeholder="Ποιος;" maxlength="40" required>
+    <select id="journalAction"><option value="lend">δανείστηκε</option><option value="consume">κατανάλωσε (breeding)</option><option value="return">επέστρεψε</option></select>
+    <input id="journalWhat" type="text" placeholder="Ποιον γονέα; (π.χ. Wingull ♂ 31 Spe)" maxlength="80" required>
+    <button type="submit" class="action-btn">Καταγραφή</button>
+  </form>
+</div>
 </div>
 <div class="lab-stage" id="lab-step3">
 <div class="lab-stage-head"><span class="lab-stage-num">3</span><div><h3>Βρες το καλύτερο ζευγάρι ⚡</h3><p class="muted">Ένα κλικ: ο optimizer δοκιμάζει όλους τους συνδυασμούς του pool και προτείνει το ζευγάρι που καλύπτει τους περισσότερους στόχους.</p></div></div>

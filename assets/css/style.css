@@ -530,3 +530,18 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .mc-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
 .mc-bar{width:100%;max-width:56px;background:linear-gradient(180deg,var(--cyan),#2a7c96);border-radius:6px 6px 2px 2px;transition:height .3s ease}
 .mc-col small{color:var(--muted);font-size:10.5px;white-space:nowrap}
+/* Clan Parent Registry */
+.clan-registry{margin-top:16px}
+.clan-registry h3{margin-top:0}
+.registry-actions{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+#poolCodeOut{width:100%;margin-top:8px;background:#0d1626;border:1px solid var(--line);border-radius:9px;color:var(--cyan);font:12.5px ui-monospace,monospace;padding:9px;resize:vertical}
+.registry-import{margin:12px 0}
+.registry-import label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.registry-import-row{display:flex;gap:8px}
+.registry-import-row input{flex:1}
+#myTrainerName{max-width:280px;margin:5px 0 12px}
+.journal-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:7px;font-size:13.5px}
+.journal-list li{background:#0d1626;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.journal-form{display:grid;grid-template-columns:120px auto 1fr auto;gap:8px;align-items:center;margin-top:10px}
+.journal-form input,.journal-form select{padding:8px 10px;background:#0d1626;border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:13.5px}
+@media(max-width:700px){.journal-form{grid-template-columns:1fr 1fr}.journal-form input#journalWhat{grid-column:1/-1}}

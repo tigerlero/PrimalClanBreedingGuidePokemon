@@ -835,7 +835,7 @@ function renderBreedingPlan(){
     const head=document.createElement('div');head.className='plan-step-head';
     const doneWrap=document.createElement('label');doneWrap.className='plan-done-toggle';
     const doneBox=document.createElement('input');doneBox.type='checkbox';doneBox.checked=!!step.done;
-    doneBox.addEventListener('change',()=>{breedingPlanSteps[index].done=doneBox.checked;saveBreedingPlanSteps();renderBreedingPlan()});
+    doneBox.addEventListener('change',()=>{breedingPlanSteps[index].done=doneBox.checked;saveBreedingPlanSteps();if(doneBox.checked)poolJournalAdd(localStorage.getItem('primal-my-trainer')||'—','consume',breedingPlanSteps[index].parents.join(' × '));renderBreedingPlan()});
     doneWrap.append(doneBox,document.createTextNode('Τελείωσε'));
     const title=document.createElement('b');title.textContent='Βήμα '+(index+1)+' · '+step.parents[0]+' + '+step.parents[1];
     const remove=document.createElement('button');remove.type='button';remove.className='action-btn secondary-btn';remove.textContent='Αφαίρεση';remove.setAttribute('aria-label','Αφαίρεση βήματος '+(index+1));remove.addEventListener('click',()=>{breedingPlanSteps.splice(index,1);saveBreedingPlanSteps();renderBreedingPlan()});
@@ -963,6 +963,7 @@ const currentPage=document.body.dataset.page;
 if(currentPage==='breeding'){importPlanFromHash();renderBreedingHistory();}
 setupLabWizard();
 initInstallApp();
+initPoolRegistry();
 document.querySelectorAll('.side-nav a[data-page]').forEach(link=>{
   if(link.dataset.page===currentPage){link.classList.add('active');const group=link.closest('.nav-group');if(group)group.open=true;}
   link.addEventListener('click',()=>setMobileMenu(false));
@@ -1094,3 +1095,141 @@ function runMonteCarlo(){
     +tiles+hist
     +'<p class="muted">Πιθανότητα επιτυχίας ανά κύκλο: ~'+(pAttempt*100).toFixed(1)+'% · στο 10% της τύχης τα καταφέρνεις σε '+luck+' κύκλους ('+(luck*perAttempt).toLocaleString('el-GR')+' ₽). Κόστος/κύκλος: '+perAttempt.toLocaleString('el-GR')+' ₽. Η κατανομή δείχνει πόσο «λαχτάρα» έχει το breeding — τα p90/p95 σου λένε πόσα να έχεις έτοιμα.</p>';
 }
+
+/* ---------- Clan Parent Registry ---------- */
+const GENDER_BITS={male:0,female:1,none:2,unknown:3};
+const GENDER_NAMES={male:'male',female:'female',none:'none',unknown:'none'};
+function poolJournalLoad(){try{const j=JSON.parse(localStorage.getItem('primal-clan-journal')||'[]');return Array.isArray(j)?j.slice(-200):[]}catch{return[]}}
+function poolJournalSave(j){try{localStorage.setItem('primal-clan-journal',JSON.stringify(j.slice(-200)))}catch{}}
+function poolJournalAdd(who,action,what,quiet){
+  if(!who&&!what)return;
+  const j=poolJournalLoad();
+  j.push({t:new Date().toISOString(),who:String(who||'—').slice(0,40),action:String(action).slice(0,20),what:String(what||'').slice(0,80)});
+  poolJournalSave(j);renderPoolJournal();
+}
+function renderPoolJournal(){
+  const root=$('poolJournal');if(!root)return;
+  const j=poolJournalLoad();
+  if(!j.length){root.innerHTML='<p class="muted">Κανένα γεγονός ακόμα. Τσέκαρε «Τελείωσε» σε βήμα πλάνου ή γράψε χειροκίνητα.</p>';return}
+  root.innerHTML='<ul class="journal-list">'+j.slice(-12).reverse().map(e=>{
+    const when=new Date(e.t).toLocaleString('el-GR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const act={lend:'δανείστηκε το',consume:'κατανάλωσε το',return:'επέστρεψε το',import:'φόρτωσε pool από clan mate',export:'μοιράστηκε το pool του'}[e.action]||e.action;
+    return '<li><b>'+poolEsc(e.who)+'</b> <span class="muted">'+act+'</span> '+poolEsc(e.what)+' <small class="muted">'+when+'</small></li>';
+  }).join('')+'</ul>';
+}
+function encodePool(pool){
+  const bytes=[];let acc=0,nbits=0;
+  const put=(val,len)=>{acc=(acc<<len)|val;nbits+=len;while(nbits>=8){nbits-=8;bytes.push((acc>>nbits)&255)}acc&=(1<<nbits)-1};
+  for(const p of pool){
+    if(!p||!p.id){put(0,1);continue}
+    put(1,1);
+    put(p.id,9);
+    put(GENDER_BITS[p.gender]!==undefined?GENDER_BITS[p.gender]:2,2);
+    put(Math.max(1,Math.min(100,Number(p.level)||50))-1,7);
+    for(let j=0;j<6;j++)put(p.ivs[j]===31?1:0,1);
+    put(p.powerStat>=0&&p.powerStat<=5?p.powerStat:7,3);
+    put(p.nature?1:0,1);
+    put(p.ha?1:0,1);
+  }
+  if(nbits>0){acc<<=(8-nbits);bytes.push(acc&255)}
+  let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
+  return 'PPOOL1-'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodePool(code){
+  if(typeof code!=='string')return null;
+  code=code.trim();
+  const hash=code.match(/#pool=([A-Za-z0-9_-]+)/);
+  if(hash)code=hash[1];
+  const m=code.match(/PPOOL1-([A-Za-z0-9_-]+)/);
+  if(!m)return null;
+  let bin;
+  try{bin=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))}catch{return null}
+  const bytes=[...bin].map(c=>c.charCodeAt(0));
+  let pos=0;
+  const read=len=>{
+    let val=0;
+    for(let i=0;i<len;i++){
+      const byte=bytes[pos>>3];
+      if(byte===undefined)return null;
+      const bit=(byte>>(7-(pos&7)))&1;
+      val=(val<<1)|bit;pos++;
+    }
+    return val;
+  };
+  const genders=['male','female','none','none'];
+  const out=[];
+  for(let i=0;i<16;i++){
+    const present=read(1);
+    if(present===null)return null;
+    if(!present){out.push({id:null,gender:'none',level:50,ivs:[null,null,null,null,null,null],capped:[false,false,false,false,false,false],powerStat:-1,nature:false,ha:false});continue}
+    const id=read(9);
+    const gender=read(2);
+    const level=read(7);
+    const ivs=[];for(let j=0;j<6;j++)ivs.push(read(1)===1?31:null);
+    const power=read(3);
+    const nature=read(1)===1;
+    const ha=read(1)===1;
+    if(id===null||gender===null||level===null||power===null)return null;
+    out.push({id,gender:genders[gender],level:level+1,ivs,capped:[false,false,false,false,false,false],powerStat:power===7?-1:power,nature,ha});
+  }
+  return out;
+}
+function applyImportedPool(imported,mode){
+  if(!Array.isArray(imported))return 0;
+  let count=0;
+  for(let i=0;i<parentPool.length&&i<imported.length;i++){
+    const src=imported[i];if(!src)continue;
+    if(mode==='merge'&&parentPool[i].id!==null)continue;
+    Object.assign(parentPool[i],{id:src.id,gender:src.gender,level:src.level,ivs:src.ivs.slice(),capped:[false,false,false,false,false,false],powerStat:src.powerStat,nature:src.nature,ha:src.ha});
+    count++;
+  }
+  normalizeParentPool();renderParentEditors();saveParentPool();
+  return count;
+}
+function initPoolRegistry(){
+  if(document.body.dataset.page!=='breeding'||!$('clanRegistry'))return;
+  const myName=$('myTrainerName');
+  if(myName){myName.value=localStorage.getItem('primal-my-trainer')||'';myName.addEventListener('input',()=>{try{localStorage.setItem('primal-my-trainer',myName.value.trim().slice(0,40))}catch{}})}
+  $('journalForm')?.addEventListener('submit',e=>{
+    e.preventDefault();
+    poolJournalAdd($('journalWho').value,$('journalAction').value,$('journalWhat').value);
+    $('journalWho').value='';$('journalWhat').value='';
+  });
+  $('poolShareBtn').addEventListener('click',()=>{
+    const code=encodePool(parentPool);
+    const out=$('poolCodeOut');out.value=code;out.hidden=false;out.select();
+    let copied='';
+    try{copied=code;navigator.clipboard?.writeText(code).catch(()=>{})}catch{}
+    poolJournalAdd('—','export','pool (16 slots)');
+    $('poolImportNote').textContent='Κωδικός αντιγράφηκε στο clipboard — στείλτε τον στο Discord. Φοράει και ως σύνδεσμος πιο κάτω.';
+  });
+  $('poolCopyLinkBtn').addEventListener('click',()=>{
+    const url=location.origin+location.pathname+'#pool='+encodeURIComponent(encodePool(parentPool));
+    try{navigator.clipboard?.writeText(url).catch(()=>{})}catch{}
+    $('poolCodeOut').hidden=false;$('poolCodeOut').value=url;
+    $('poolImportNote').textContent='Ο σύνδεσμος αντιγράφηκε — ανοίγοντάς τον φορτώνει αυτόματα το pool.';
+  });
+  const doImport=()=>{
+    const raw=$('poolCodeIn').value;
+    const imported=decodePool(raw);
+    if(!imported){$('poolImportNote').textContent='Μη έγκυρος κωδικός — ζήτα νέο αντίγραφο.';return}
+    const occupied=imported.filter(p=>p.id!==null).length;
+    if(!occupied){$('poolImportNote').textContent='Ο κωδικός περιέχει κενό pool.';return}
+    const mergeMode=confirm('Pool με '+occupied+' Pokémon.\n\nOK = Συμπλήρωση κενών slots (ασφαλές)\nCancel = Αντικατάσταση όλων των 16');
+    if(mergeMode){
+      applyImportedPool(imported,'merge');
+      poolJournalAdd('—','import',occupied+' Pokémon (merge σε κενά)');
+      $('poolImportNote').textContent='Φορτώθηκαν '+occupied+' Pokémon σε κενά slots.';
+    }else if(confirm('Σίγουρα; Οι τρέχοντες 16 γονείς σου θα χαθούν.')){
+      applyImportedPool(imported,'replace');
+      poolJournalAdd('—','import',occupied+' Pokémon (πλήρης αντικατάσταση)');
+      $('poolImportNote').textContent='Το pool αντικαταστάθηκε.';
+    }
+  };
+  $('poolImportBtn').addEventListener('click',doImport);
+  renderPoolJournal();
+  // deep link #pool=
+  const match=location.hash.match(/#pool=([A-Za-z0-9_-]+)/);
+  if(match){const imported=decodePool(match[1]);if(imported){const occupied=imported.filter(p=>p.id!==null).length;applyImportedPool(imported,'merge');poolJournalAdd('—','import',occupied+' Pokémon από σύνδεσμο');history.replaceState(null,'',location.pathname+location.search)}}
+}
+function poolEsc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
