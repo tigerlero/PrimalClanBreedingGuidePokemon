@@ -1443,6 +1443,18 @@ function initEventReminders(){
   });
   checkEventAlerts();
   setInterval(checkEventAlerts,20000);
+  // Try live schedule refresh (works only if the official site adds CORS headers; bundled data is the fallback)
+  setTimeout(()=>{
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),4000);
+    fetch('https://empiretrainers.com/wiki/data/daily.json',{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+      if(!d||!Array.isArray(d.base))return;
+      const tx=d.tx||{},t=i=>(tx[String(i)]||{}).el||'?';
+      const KL={boss:'Route Boss',dexp:'Διπλό EXP',bug:'Διαγωνισμός Εντόμων',fish:'Διαγωνισμός Ψαρέματος',lms:'Last Man Standing',kop:'Ο Βασιλιάς του Plateau',rare:'Πιάσε τα Starters!',tour:'Τουρνουά PvP'};
+      window.EVENT_SCHEDULE={tz:'Ελλάδα',note:(d.note||{}).el||'',days:d.base.map(day=>({dow:day.dow,ev:(day.ev||[]).map(ev=>({k:ev.k,label:KL[ev.k]||ev.k,s:ev.s,e:ev.e||'',name:t(ev.n),where:t(ev.w),reg:ev.reg||''}))}))};
+      if($('todayNextEvents'))renderTodayNextEvents();
+      checkEventAlerts();
+    }).catch(()=>{}).finally(()=>clearTimeout(to));
+  },2500);
 }
 /* ---------- Desktop install banner (PC) ---------- */
 function initDesktopBanner(){
