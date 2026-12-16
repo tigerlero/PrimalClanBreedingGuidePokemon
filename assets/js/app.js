@@ -461,11 +461,9 @@ function normalizeParentPool(){
     p.level=Math.max(1,Math.min(100,Number(p.level)||50));
     p.powerStat=Number.isInteger(Number(p.powerStat))&&Number(p.powerStat)>=0&&Number(p.powerStat)<=5?Number(p.powerStat):-1;
     p.nature=!!p.nature;p.ha=!!p.ha;
-    const storedIvs=Array.isArray(p.ivs)?p.ivs:[],storedCaps=Array.isArray(p.capped)?p.capped:[];
-    p.ivs=Array.from({length:6},(_,j)=>{if(storedIvs[j]===null||storedIvs[j]===undefined||storedIvs[j]==='')return null;const value=Number(storedIvs[j]);return Number.isFinite(value)?Math.round(Math.max(0,Math.min(31,value))):null});
-    p.capped=Array.from({length:6},(_,j)=>storedCaps[j]===true);
-    for(const j of p.capped.map((value,index)=>value?index:-1).filter(index=>index>=0).slice(2))p.capped[j]=false;
-    while(p.ivs.filter((value,j)=>value===31||p.capped[j]).length>4){const j=p.capped.lastIndexOf(true);if(j<0)break;p.capped[j]=false}
+    const storedIvs=Array.isArray(p.ivs)?p.ivs:[];
+    p.ivs=Array.from({length:6},(_,j)=>Number(storedIvs[j])===31?31:null);
+    p.capped=[false,false,false,false,false,false];
     const allowed=availableBreedingGenders(p.id);if(!allowed.includes(p.gender))p.gender=allowed[0];
   }
   saveParentPool();
@@ -484,45 +482,29 @@ function renderParentEditors(){
 	  <label>Φύλο</label><select data-gender="${i}">${availableBreedingGenders(p.id).map(g=>`<option value="${g}" ${p.gender===g?'selected':''}>${genderLabels[g]}</option>`).join('')}</select>
 	  <label>Level</label><input type="number" min="1" max="100" value="${p.level}" data-level="${i}" aria-label="Level Parent ${String.fromCharCode(65+i)}">
 	  <label>Power item στον γονέα</label><select data-power="${i}"><option value="-1" ${p.powerStat<0?'selected':''}>Κανένα</option>${statNames.map((st,j)=>`<option value="${j}" ${p.powerStat===j?'selected':''}>Power ${['Weight','Bracer','Belt','Lens','Band','Anklet'][j]} · ${st}</option>`).join('')}</select>
-	  <div class="iv-grid">${statNames.map((st,j)=>`<div class="iv-field"><label for="iv-${i}-${j}">${st}</label><input id="iv-${i}-${j}" type="number" min="0" max="31" step="1" value="${p.ivs[j]??''}" placeholder="?" data-iv="${i}" data-stat="${j}"><button type="button" class="cap-toggle-button" data-cap-toggle="${i}" data-stat="${j}" aria-pressed="${p.capped[j]}" ${!p.capped[j]&&!canMarkCap(p,j)?'disabled':''}>${p.capped[j]?'✓ Καπάκι':'＋ Καπάκι'}</button></div>`).join('')}</div>
+	  <div class="iv-grid">${statNames.map((st,j)=>`<div class="iv-field iv-chip-field"><span class="iv-chip-label">${st}</span><button type="button" class="iv31-chip${p.ivs[j]===31?' on':''}" data-iv31="${i}" data-stat="${j}" aria-pressed="${p.ivs[j]===31}" title="${st}: πάτα για 31 / δεν με νοιάζει">${p.ivs[j]===31?'31 ✓':'31'}</button></div>`).join('')}</div>
 	  <label>Γρήγορη εισαγωγή IVs</label><div class="iv-paste-row"><input type="text" data-iv-paste="${i}" placeholder="31/31/x/31/31/31" aria-label="Επικόλληση IV string για Parent ${String.fromCharCode(65+i)}"><button type="button" class="secondary-btn" data-iv-paste-btn="${i}">Επικόλληση</button></div><small class="parent-choice-note" data-paste-note="${i}"></small><div class="parent-flags"><label><input type="checkbox" data-nature-toggle="${i}" ${p.nature?'checked':''}> Φύση που θέλω</label><label><input type="checkbox" data-ha-toggle="${i}" ${p.ha?'checked':''}> Hidden Ability</label></div>
-    <p class="cap-status" data-cap-status="${i}"></p>
   </div>`).join('');
   root.querySelectorAll('[data-species]').forEach(el=>el.addEventListener('change',()=>{const index=+el.dataset.species;parentPool[index].id=el.value?+el.value:null;syncGenderControl(index);updateParentSelectors();saveParentPool();onParentDataChanged()}));
   root.querySelectorAll('[data-species-search]').forEach(el=>el.addEventListener('input',updateParentSelectors));
 	  root.querySelectorAll('[data-gender]').forEach(el=>el.addEventListener('change',()=>{parentPool[+el.dataset.gender].gender=el.value;updateParentSelectors();saveParentPool();onParentDataChanged()}));
-	  root.querySelectorAll('[data-level]').forEach(el=>el.addEventListener('change',()=>{parentPool[+el.dataset.level].level=Math.max(1,Math.min(100,Number(el.value)||1));refreshCapStatus(+el.dataset.level);saveParentPool();onParentDataChanged()}));
+	  root.querySelectorAll('[data-level]').forEach(el=>el.addEventListener('change',()=>{parentPool[+el.dataset.level].level=Math.max(1,Math.min(100,Number(el.value)||1));saveParentPool();onParentDataChanged()}));
 	  root.querySelectorAll('[data-power]').forEach(el=>el.addEventListener('change',()=>{parentPool[+el.dataset.power].powerStat=Number(el.value);saveParentPool();onParentDataChanged()}));
-  root.querySelectorAll('[data-iv]').forEach(el=>el.addEventListener('change',()=>{const raw=el.value.trim(),v=raw===''?null:Math.round(Math.max(0,Math.min(31,Number(raw)||0))),p=parentPool[+el.dataset.iv],stat=+el.dataset.stat;el.value=v??'';p.ivs[stat]=v;refreshCapStatus(+el.dataset.iv);saveParentPool();onParentDataChanged()}));
+  root.querySelectorAll('[data-iv31]').forEach(el=>el.addEventListener('click',()=>{const p=parentPool[+el.dataset.iv31],stat=+el.dataset.stat;const on=p.ivs[stat]!==31;p.ivs[stat]=on?31:null;el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on));el.textContent=on?'31 ✓':'31';saveParentPool();onParentDataChanged()}));
   root.querySelectorAll('[data-iv-paste-btn]').forEach(el=>el.addEventListener('click',()=>{
     const i=+el.dataset.ivPasteBtn,input=root.querySelector(`[data-iv-paste="${i}"]`),note=root.querySelector(`[data-paste-note="${i}"]`);
     const tokens=input.value.replace(/\([^)]*\)/g,'').trim().split(/[\s/.,|·;:]+/).filter(Boolean);
     if(tokens.length!==6){note.textContent=tokens.length?'Μη έγκυρο — θέλεις ακριβώς 6 τιμές στη σειρά HP/Atk/Def/SpA/SpD/Spe, π.χ. 31/31/x/31/31/31.':'Επικόλλησε ένα IV string πρώτα.';return}
-    const ivs=tokens.map(t=>/^[xχ?]+$/i.test(t)?null:Math.max(0,Math.min(31,Math.round(Number(t)))));
-    if(ivs.some(v=>Number.isNaN(v))){note.textContent='Μη έγκυρο — μόνο αριθμοί 0–31 ή x για άγνωστο.';return}
+    const ivs=tokens.map(t=>{if(/^[xχ?]+$/i.test(t))return null;const n=Number(t);return n===31?31:null});
+    if(ivs.some(v=>Number.isNaN(v))){note.textContent='Μη έγκυρο — μόνο 31 ή x (δεν με νοιάζει). Ό,τι άλλο αγνοείται.';return}
     const p=parentPool[i];p.ivs=ivs.slice();
-    ivs.forEach((v,j)=>{const field=$(`iv-${i}-${j}`);if(field)field.value=v??''});
+    ivs.forEach((v,j)=>{const chip=root.querySelector(`[data-iv31="${i}"][data-stat="${j}"]`);if(chip){chip.classList.toggle('on',v===31);chip.setAttribute('aria-pressed',String(v===31));chip.textContent=v===31?'31 ✓':'31'}});
     note.textContent='✓ Επικολλήθηκαν τα IVs.';
-    refreshCapStatus(i);saveParentPool();onParentDataChanged();
+    saveParentPool();onParentDataChanged();
   }));
   root.querySelectorAll('[data-nature-toggle]').forEach(el=>el.addEventListener('change',()=>{const p=parentPool[+el.dataset.natureToggle];p.nature=el.checked;saveParentPool();onParentDataChanged()}));
   root.querySelectorAll('[data-ha-toggle]').forEach(el=>el.addEventListener('change',()=>{const p=parentPool[+el.dataset.haToggle];p.ha=el.checked;saveParentPool();onParentDataChanged()}));
-	  root.querySelectorAll('[data-cap-toggle]').forEach(el=>el.addEventListener('click',()=>{const i=+el.dataset.capToggle,stat=+el.dataset.stat,p=parentPool[i];if(p.capped[stat])p.capped[stat]=false;else if(canMarkCap(p,stat))p.capped[stat]=true;refreshCapStatus(i);saveParentPool();onParentDataChanged()}));
-  parentPool.forEach((_,i)=>refreshCapStatus(i));
   updateParentSelectors();
-}
-function canMarkCap(p,stat){
-	  if(p.capped[stat])return true;
-	  if(!p.id||p.level<50)return false;
-	  if(p.ivs[stat]===31)return false;
-	  const caps=p.capped.filter(Boolean).length+1;
-	  const perfect=p.ivs.filter((v,j)=>v===31||p.capped[j]||j===stat).length;
-	  return caps<=2&&perfect<=4;
-}
-function refreshCapStatus(i){
-	  const p=parentPool[i],root=$('parentEditors'),caps=p.capped.filter(Boolean).length,total=p.ivs.filter((v,j)=>v===31||p.capped[j]).length,known=p.ivs.filter(v=>v!==null).length;
-	  const status=root.querySelector(`[data-cap-status="${i}"]`);if(status)status.textContent=`${known}/6 φυσικά IV γνωστά · ${total}/4 τέλεια · ${caps}/2 Καπάκια · χρήση από Lv. 50`;
-	  root.querySelectorAll(`[data-cap-toggle="${i}"]`).forEach(el=>{const stat=+el.dataset.stat;el.disabled=!p.capped[stat]&&!canMarkCap(p,stat);el.setAttribute('aria-pressed',String(p.capped[stat]));el.textContent=p.capped[stat]?'✓ Καπάκι':'＋ Καπάκι'});
 }
 function updateParentSelectors(){
   const editor=$('parentEditors');
@@ -629,7 +611,7 @@ let breedingPlanSteps=[];
 try{breedingPlanSteps=sanitizeBreedingSteps(JSON.parse(localStorage.getItem('primal-breeding-plan-steps')||'[]'))}catch{}
 function saveBreedingPlanSteps(){try{localStorage.setItem('primal-breeding-plan-steps',JSON.stringify(breedingPlanSteps))}catch{}}
 function estimateTargetProbability(a,b,goals){
-  if(a.powerStat>=0||b.powerStat>=0||a.ivs.some(v=>v===null)||b.ivs.some(v=>v===null))return null;
+  if(a.powerStat>=0||b.powerStat>=0)return null;
   if(!goals.length)return 1;
   let successful=0;
   for(let mask=0;mask<64;mask++){
