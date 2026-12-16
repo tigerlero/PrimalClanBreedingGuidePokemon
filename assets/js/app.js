@@ -932,6 +932,7 @@ function onParentDataChanged(){
   refreshBreedingResults();
 }
 $('runOptimizer').addEventListener('click',runOptimizer);
+$('autoPlanBtn')?.addEventListener('click',buildAutoPlan);
 $('runCalculator').addEventListener('click',runCalculator);
 ['costIv','costBreed','costGender','costEverstone','useGender','useEverstone','breedCount'].forEach(id=>$(id)?.addEventListener('input',()=>{if($('optimizerResult')?.querySelector('.tag'))runOptimizer(false);else if($('ivAnalysis')?.textContent.includes('Συμβατό Egg Group'))runCalculator(false)}));
 $('clearBreedingHistory')?.addEventListener('click',()=>{memoryBreedingHistory=[];try{sessionStorage.removeItem('primal-breeding-history')}catch{}renderBreedingHistory()});
@@ -1445,3 +1446,71 @@ function initDesktopBanner(){
   setTimeout(()=>{if(!document.getElementById('desktopBanner')&&window.matchMedia('(min-width: 901px)').matches&&!window.matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)show()},20000);
 }
 function showInstallInstructions(){openInstallModal(false)}
+function buildAutoPlan(){
+  const status=$('autoPlanStatus');
+  if(dexState.species.length<493){status.textContent='Περίμενε να φορτώσουν τα δεδομένα Pokédex.';return}
+  const goals=[...document.querySelectorAll('[data-goal-stat]:checked')].map(el=>Number(el.dataset.goalStat));
+  if(!goals.length){status.textContent='Διάλεξε τουλάχιστον έναν στόχο-IV στο στάδιο 1.';return}
+  const avail=parentPool.map((p,i)=>({...p,index:i})).filter(p=>p.id!==null);
+  if(avail.length<2){status.textContent='Θέλει τουλάχιστον 2 Pokémon στο pool (στάδιο 2).';return}
+  const snap=p=>({id:p.id,gender:p.gender,level:p.level,ivs:[...p.ivs],capped:[...p.capped],powerStat:p.powerStat,nature:!!p.nature,ha:!!p.ha});
+  const cover=p=>goals.filter(j=>p.ivs[j]===31);
+  const flip=g=>g==='male'?'female':'male';
+  const tryChain=startObj=>{
+    let work={...startObj},accumulated=cover(startObj).slice();
+    const used=new Set([startObj.index]);
+    const steps=[];
+    const missing=()=>goals.filter(j=>!accumulated.includes(j));
+    let guard=0;
+    while(missing().length&&guard++<8){
+      const need=missing();
+      let best=null;
+      for(const cand of avail){
+        if(used.has(cand.index))continue;
+        let cand2=cand,genderFee=0;
+        if(!canBreedPair(work,cand)){
+          const wM=canBreedPair({...work,gender:'male'},{...cand,gender:'female'});
+          const wF=canBreedPair({...work,gender:'female'},{...cand,gender:'male'});
+          if(wM){cand2={...cand,gender:'female'};genderFee=12000}
+          else if(wF){cand2={...cand,gender:'male'};genderFee=12000}
+          else continue;
+        }
+        const newStats=need.filter(j=>cand2.ivs[j]===31);
+        if(!newStats.length)continue;
+        const allStats=[...accumulated,...newStats];
+        for(const powerMode of [0,1]){
+          const donor={...cand2,powerStat:powerMode?newStats[0]:-1};
+          const p=estimateTargetProbability({...work,powerStat:-1},donor,allStats);
+          if(!p||p<=0)continue;
+          const cost=planCostPerAttempt({...work,powerStat:-1},donor);
+          const score=(1/p)*cost+(powerMode?40000:0)+genderFee;
+          if(!best||score<best.score)best={cand,donor,newStats,allStats,p,cost,score,powerMode,genderFee};
+        }
+      }
+      if(!best)return null;
+      const workLabel=steps.length?parentLabel(work)+' (ενδιάμεσο αυγό)':parentLabel(work);
+      steps.push({parents:[workLabel,parentLabel(best.donor)],parentData:[snap(work),snap(best.donor)],goals:best.newStats.map(j=>statNames[j]),probability:best.p,perAttempt:best.cost,model:'Auto-plan · '+(best.powerMode?'Power item στο '+statNames[best.newStats[0]]:'χωρίς Power item')+(best.genderFee?' · αγορά φύλου ₽12.000':'')});
+      used.add(best.cand.index);
+      const eggSpecies=work.id===132?best.cand.id:work.id;
+      work={...work,id:eggSpecies,gender:flip(best.donor.gender),powerStat:-1,ivs:work.ivs.map((v,j)=>best.allStats.includes(j)?31:v)};
+      accumulated=best.allStats.slice();
+    }
+    return {steps,total:steps.reduce((a,st)=>a+(1/(st.probability||1))*st.perAttempt,0)};
+  };
+  const starts=avail.slice().sort((a,b)=>cover(b).length-cover(a).length);
+  let result=null;
+  for(const st of starts){
+    if(!cover(st).length)continue;
+    const r=tryChain(st);
+    if(r&&(!result||r.total<result.total)){result=r}
+  }
+  if(!result){
+    const uncovered=goals.filter(j=>!avail.some(p=>p.ivs[j]===31));
+    if(uncovered.length){status.innerHTML='⚠️ Κανένα Pokémon στο pool δεν έχει 31 σε <b>'+uncovered.map(j=>statNames[j]).join(', ')+'</b> — ο μέσος όρος (avg 31+0=15) δεν δίνει ποτέ 31. Πιάσε/δάνεισέ το (Clan Registry, στάδιο 2).';return}
+    status.innerHTML='⚠️ Δεν βρέθηκε αλυσίδα με τους τρέχοντες γονείς: κάθε βήμα κληρονομεί μόνο 3 IVs, και ο μέσος όρος σκοτώνει όσα δεν κληρονομούνται (avg 31+0=15). Χρειάζεσαι επιπλέον γονέα με 31 στους στόχους (π.χ. δεύτερο Ditto) ή Power items — δοκίμασε και χειροκίνητα βήματα στο στάδιο 4.';return;
+  }
+  if(!result.steps.length){status.innerHTML='✅ Το <b>'+poolEsc(parentLabel(avail.find(p=>cover(p).length===goals.length)||avail[0]))+'</b> καλύπτει ήδη όλους τους στόχους — δεν χρειάζεται breeding!';return}
+  breedingPlanSteps.push(...result.steps);
+  breedingPlanSteps=breedingPlanSteps.slice(-40);saveBreedingPlanSteps();renderBreedingPlan();
+  status.innerHTML='✅ Auto-πλάνο: <b>'+result.steps.length+' βήματα</b> ('+goals.map(j=>statNames[j]).join(', ')+') — επιλεγμένο ως το φθηνότερο από όλες τις αλυσίδες του pool. Δες το στο στάδιο 4.';
+}
