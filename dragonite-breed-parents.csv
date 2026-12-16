@@ -1,0 +1,15 @@
+Βήμα,Κωδικός,Είδος,Φύλο,Nature,IVs (31),Held item,Τιμή item,Καταναλώνεται;,Ρόλος / Από πού,Κόστος απόκτησης (εκτίμηση)
+0,P0,Dratini,Οποιοδήποτε,Adamant,κανένα υποχρεωτικό,Everstone,15000,ΝΑΙ (στο Γ1),"Η «μητέρα» της γραμμής — μαθαίνει Dragon Dance από τον Egg Move Teacher (250000)","άγριο / Market / GTS / clan — ~0-50000"
+1,P1,Ditto,Genderless,Οποιοδήποτε,31 Atk,Power Bracer,40000,ΝΑΙ (στο Γ1),Κλειδώνει το Atk με Power item (κανόνας 0.37.17),"άγριο σπάνιο / Market / clan Registry — βρες 31 Atk"
+1,C1,Dratini (παιδί Γ1),Οποιοδήποτε,Adamant,31 Atk + τύχη,Everstone,15000,ΝΑΙ (στο Γ2),Παράγεται από Γ1 — κράτα το παιδί με τα περισσότερα 31,αυγό Γ1 (70000/αυγό · median 2-3 attempts)
+2,P2,Ditto,Genderless,Οποιοδήποτε,31 HP,Power Weight,40000,ΝΑΙ (στο Γ2),Κλειδώνει το HP,άγριο / Market / clan Registry
+2,C2,Dratini (παιδί Γ2),Οποιοδήποτε,Adamant,31 Atk + 31 HP,Everstone,15000,ΝΑΙ (στο Γ3),Παράγεται από Γ2,αυγό Γ2 (70000/αυγό)
+3,P3,Ditto,Genderless,Οποιοδήποτε,31 Spe,Power Anklet,40000,ΝΑΙ (στο Γ3),Κλειδώνει το Spe,άγριο / Market / clan Registry
+3,C3,Dratini (παιδί Γ3),Οποιοδήποτε,Adamant,31 Atk + 31 HP + 31 Spe,Everstone,15000,ΝΑΙ (στο Γ4),Παράγεται από Γ3,αυγό Γ3 (70000/αυγό)
+4,P4,Ditto,Genderless,Οποιοδήποτε,31 Def,Power Belt,40000,ΝΑΙ (στο Γ4),Κλειδώνει το Def,άγριο / Market / clan Registry
+4,C4,Dratini (παιδί Γ4),Οποιοδήποτε,Adamant,31 Atk/HP/Spe/Def,Everstone,15000,ΝΑΙ (στο Γ5),Παράγεται από Γ4,αυγό Γ4 (70000/αυγό)
+5,P5,Ditto,Genderless,Οποιοδήποτε,31 SpD,Power Band,40000,ΝΑΙ (στο Γ5),Κλειδώνει το SpD,άγριο / Market / clan Registry
+5,C5,Dratini (παιδί Γ5),Οποιοδήποτε,Adamant,5x31 (SpA trash),Everstone,15000,ΝΑΙ (στο Γ6),Παράγεται από Γ5 — έτοιμο 5x31!,αυγό Γ5 (70000/αυγό)
+6,P6,Ditto ΤΕΛΕΙΟ,Genderless,Οποιοδήποτε,6x31,Power Lens,40000,ΝΑΙ (στο Γ6),Το αστέρι — κάνει τη Γ6 100% εγγυημένη (avg 31+31=31 παντού),clan Registry δάνειο ή Market (πολύτιμο!)
+6,C6,Dratini ΤΕΛΙΚΗ,Οποιοδήποτε,Adamant,6x31 + Dragon Dance,—,0,ΟΧΙ — αυτό είναι το βραβείο 🎯,Παράγεται από Γ6 ντετερμινιστικά (1 attempt),Train to lv55 → ΤΕΛΕΙΟ DRAGONITE
+,,Dragonite,—,Adamant,6x31,—,0,—,Ability: Inner Focus · Moves: Dragon Dance / Dragon Claw / Earthquake / Extreme Speed,EVs: 252 Atk / 252 Spe / 4 HP
