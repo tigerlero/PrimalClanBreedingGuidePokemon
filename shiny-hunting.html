@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Shiny hunting για το Project Empire: υπολογιστής πιθανοτήτων (6× different trainers, Shiny Charm), tracker μετρητή και πλήρης οδηγός.">
+<title>Shiny Hunting — Primal Order Clan</title>
+<meta property="og:title" content="Shiny Hunting — Primal Order Clan">
+<meta property="og:description" content="Shiny hunting για το Project Empire: υπολογιστής πιθανοτήτων (6× different trainers, Shiny Charm), tracker μετρητή και πλήρης οδηγός.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Primal Order Clan">
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body data-page="shiny">
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Άνοιγμα μενού">☰</button>
+<div class="site-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand-lockup" href="index.html" style="text-decoration:none;color:inherit"><div class="brand-mark">PO</div><div><strong>PRIMAL ORDER</strong><small>CLAN FIELD MANUAL</small></div></a>
+  <nav class="side-nav" aria-label="Κύρια πλοήγηση">
+    <a href="index.html" data-page="home"><span class="nav-icon">⌂</span><span>Αρχική</span></a>
+    <a href="pokedex.html" data-page="dex"><span class="nav-icon">⌕</span><span>Pokédex 001–493</span></a>
+    <a href="ev-training.html" data-page="ev"><span class="nav-icon">⚡</span><span>EV Training</span></a>
+    <a href="shiny-hunting.html" data-page="shiny"><span class="nav-icon">🌟</span><span>Shiny Hunting</span></a>
+    <details class="nav-group" data-nav-page="breeding"><summary><span class="nav-icon">⚗</span><span>Αναπαραγωγή</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="breeding-lab.html" data-page="breeding"><span>Εργαστήριο IV</span></a>
+      <a href="breeding-lab.html#planner" data-page="breeding"><span>Συνδυασμός Γονέων</span></a>
+    </div></details>
+    <details class="nav-group" data-nav-page="guide"><summary><span class="nav-icon">◈</span><span>Οδηγός &amp; Γνώση</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="guide.html#basics" data-page="guide"><span>Βασικοί Κανόνες</span></a>
+      <a href="guide.html#groups" data-page="guide"><span>Ομάδες Αυγών</span></a>
+      <a href="guide.html#ivs" data-page="guide"><span>Κληρονόμηση IV</span></a>
+      <a href="guide.html#items" data-page="guide"><span>Αντικείμενα Αναπαραγωγής</span></a>
+      <a href="guide.html#moves" data-page="guide"><span>Κινήσεις Αυγών</span></a>
+      <a href="egg-moves.html" data-page="egg-moves"><span>Κινήσεις Αυγών PvP</span></a>
+      <a href="empire-trainers.html" data-page="rules"><span>Κανόνες MMO</span></a>
+    </div></details>
+    <details class="nav-group" data-nav-page="mmo"><summary><span class="nav-icon">⚔</span><span>Εργαλεία MMO</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
+      <a href="mmo-tools.html#strategy" data-page="mmo"><span>Στρατηγική MMO</span></a>
+      <a href="mmo-tools.html#mmo-costs" data-page="mmo"><span>Υπολογισμός Κόστους</span></a>
+    </div></details>
+  </nav>
+  <button type="button" class="install-app-btn" id="installAppBtn" hidden>📲 Εγκατάσταση εφαρμογής</button>
+  <button type="button" class="install-app-btn" id="notifBellBtn" hidden>🔔 Ειδοποιήσεις events: κλικ για άδεια</button>
+  <button type="button" class="install-app-btn" id="backupExportBtn">💾 Backup δεδομένων μου</button>
+  <button type="button" class="install-app-btn" id="backupImportBtn" hidden>↩️ Επαναφορά από backup</button>
+  <input type="file" id="backupFileInput" accept=".json,application/json" hidden>
+  <div class="sidebar-bottom"><span class="status-dot"></span> ΧΑΡΤΗΣ MMO <small>FIRERED · HEARTGOLD ΑΡΓΟΤΕΡΑ</small></div>
+</aside>
+<div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+
+<div class="main-area">
+<main class="wrap">
+<header class="hero">
+  <div class="kicker">PRIMAL ORDER CLAN · MMO FIELD MANUAL</div>
+  <h1>🌟 SHINY<br>HUNTING</h1>
+  <p>Οι πιθανότητες, ο υπολογιστής και ο tracker για το κυνήγι γυαλιστερών στο <b>Project Empire</b>. Χωρίς chains — με clan strategy, Shiny Charm και υπομονή.</p>
+  <div class="hero-tags"><span class="tag">GEN III/IV MECHANICS</span><span class="tag">BY PRIMAL ORDER CLAN</span></div>
+</header>
+
+<section class="card" id="shiny-odds">
+  <h2>🧮 Υπολογιστής πιθανοτήτων</h2>
+  <p class="muted">Η επίσημη οδηγία επιβεβαιώνει το <b>×6 με διαφορετικούς trainers</b>. Η βάση 1/8192 είναι το Gen III/IV standard (υπόθεση — το παιχνίδι δεν την δημοσιεύει). Ο παράγοντας Shiny Charm δεν δημοσιεύεται πλέον επίσημα — ρύθμισέ τον μόνος σου.</p>
+  <div class="shiny-controls">
+    <label><input type="checkbox" id="diffTrainers" checked> Διαφορετικοί trainers (breeding) — <b>×6</b> <span class="tag">ΕΠΙΣΗΜΟ</span></label>
+    <label>Shiny Charm παράγοντας: <input type="number" id="charmMult" min="1" max="10" step="0.5" value="3"> × <span class="tag">ΜΗ ΕΠΙΣΗΜΟ</span></label>
+    <label><input type="checkbox" id="useCharm"> Χρησιμοποιώ Shiny Charm τώρα</label>
+  </div>
+  <div class="shiny-odds-display"><b id="shinyOddsOut">1 / 8192</b><small>πιθανότητα ανά αυγό / συνάντηση</small></div>
+</section>
+
+<section class="card" id="shiny-probability">
+  <h2>📊 Πότε θα δω το πρώτο shiny;</h2>
+  <p>Δώσε πόσες προσπάθειες έχεις κάνει (αυγά που εκόλαψες ή συναντήσεις) — βλέπεις την πιθανότητα να έχεις τουλάχιστον ένα:</p>
+  <div class="shiny-tracker-row">
+    <label>Προσπάθειες: <input type="number" id="attemptCount" min="0" step="1" value="500"></label>
+    <b id="shinyProbOut" class="shiny-big-prob"></b>
+  </div>
+  <table id="shinyProbTable"><thead><tr><th>Πιθανότητα ≥1 shiny</th><th>Απαιτούμενες προσπάθειες</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="card" id="shiny-tracker">
+  <h2>🎯 Tracker hunt</h2>
+  <p class="muted">Κράτα μετρητή εδώ — συγχρονίζε τον με τον in-game shiny μετρητή (αυτός κάνει reset στις 00:00 ώρα Ελλάδας, ο δικός σου όχι).</p>
+  <div class="shiny-tracker-row">
+    <button type="button" class="action-btn" data-hatch="1">+1</button>
+    <button type="button" class="action-btn" data-hatch="10">+10</button>
+    <button type="button" class="action-btn" data-hatch="50">+50</button>
+    <input type="number" id="huntTotal" min="0" step="1" placeholder="σύνολο">
+    <button type="button" class="secondary-btn" id="huntReset">Reset</button>
+  </div>
+  <div class="plan-stat-tiles" id="shinyTrackerTiles"></div>
+  <p class="muted" id="shinyTrackerNote"></p>
+</section>
+
+<section class="card" id="shiny-guide">
+  <h2>📖 Οδηγός — τι ισχύει στο Project Empire</h2>
+  <table><thead><tr><th>Κανόνας</th><th>Λεπτομέρειες</th></tr></thead><tbody>
+    <tr><td><b>6× different trainers</b></td><td>Δύο Pokémon από <b>διαφορετικούς trainers</b> σε breeding = 6 φορές μεγαλύτερη πιθανότητα (επίσημος οδηγός). <b>Clan strategy:</b> αντάλλαξε parents μέσω του Clan Parent Registry (κωδικός/QR στο Breeding Lab) — και τα αυγά σου γίνονται 6× shiny farm.</td></tr>
+    <tr><td><b>Χωρίς chains</b></td><td>Το παιχνίδι δηλώνει «shiny τόσο σπάνια όσο πρέπει, χωρίς chain» (0.30.84). Κάθε προσπάθεια είναι ανεξάρτητη — ο μετρητής δεν «σε πλησιάζει», απλώς μετράει.</td></tr>
+    <tr><td><b>Shiny Charm</b></td><td>Αγοράζεται από το Κατάστημα PvP (μαζί με Rare Candy, 0.36.4). Δίνει «μεγαλύτερη πιθανότητα για 1 ώρα», μαζεύεις έως 2 ώρες (0.30.93). Ισχύει παντού — και σε στατικές μάχες (0.30.89). Το προνόμιο shiny του clan προστίθεται στο Charm. Το ακριβές ποσοστό αφαιρέθηκε από τις επίσημες σημειώσεις — μη το θεωρείς δεδομένο.</td></tr>
+    <tr><td><b>Ημερήσιος μετρητής</b></td><td>Ο in-game shiny μετρητής της μέρας (και οι Safari clan μάχες) αλλάζουν στις <b>00:00 ώρα Ελλάδας</b> (0.30.57).</td></tr>
+    <tr><td><b>Ορδές</b></td><td>Οι ορδές (Sweet Scent / Honey σε συγκεκριμένα σημεία) <b>μπορούν να έχουν shiny</b> (0.30.84) — πολλές προσπάθειες ταυτόχρονα.</td></tr>
+    <tr><td><b>Αυγά δώρου</b></td><td>Τα αυγά δώρου (π.χ. Togepi) έχουν κανονικές πιθανότητες, όχι καλύτερες (0.30.79).</td></tr>
+    <tr><td><b>Θρυλικά</b></td><td>Τα legendary island Pokémon είναι <b>ΠΟΤΕ shiny</b> — μία συνάντηση ανά event. Μη σπαταλάς Shiny Charm εκεί.</td></tr>
+    <tr><td><b>Χειρότερο combo</b></td><td>Shiny <b>6× IV τέλειο</b>: breeding με different trainers (6× shiny) + 31 IVs και τα δύο. Το Breeding Lab + αυτός ο οδηγός μαζί = το endgame hunt.</td></tr>
+  </tbody></table>
+  <div class="callout">Συνδυασμός: φτιάξε το 6×IV πλάνο στο Breeding Lab → αντάλλαξε parents με clan mate (QR) → όλες οι εκκολάψεις σου στα 6× shiny odds ενώ κυνηγάς IVs. Δύο πουλιά με μια σφαλιάρα.</div>
+</section>
+
+<footer>Οδηγός για το Project Empire MMO. Πηγές: επίσημος οδηγός + update notes (0.30.51–0.37.46). Οι τιμές με «ΜΗ ΕΠΙΣΗΜΟ» tag είναι παραδοχές — η τρέχουσα επίσημη οδηγία υπερισχύει.</footer>
+</main></div></div>
+<script src="data/event-schedule.js" defer></script>
+<script src="assets/vendor/qrcode.js" defer></script>
+<script src="data/pokemon-reference-gen1-4.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/shiny-hunting.js" defer></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

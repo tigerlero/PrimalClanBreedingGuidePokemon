@@ -23,6 +23,7 @@
   <a href="index.html" data-page="home"><span class="nav-icon">⌂</span><span>Αρχική</span></a>
   <a href="pokedex.html" data-page="dex"><span class="nav-icon">⌕</span><span>Pokédex 001–493</span></a>
     <a href="ev-training.html" data-page="ev"><span class="nav-icon">⚡</span><span>EV Training</span></a>
+    <a href="shiny-hunting.html" data-page="shiny"><span class="nav-icon">🌟</span><span>Shiny Hunting</span></a>
   <details class="nav-group" data-nav-page="breeding"><summary><span class="nav-icon">⚗</span><span>Αναπαραγωγή</span><span class="nav-chevron">⌄</span></summary><div class="nav-submenu">
     <a href="breeding-lab.html" data-page="breeding"><span>Εργαστήριο IV</span></a>
     <a href="breeding-lab.html#planner" data-page="breeding"><span>Συνδυασμός Γονέων</span></a>
@@ -40,6 +41,11 @@
     <a href="mmo-tools.html#mmo-costs" data-page="mmo"><span>Υπολογισμός Κόστους</span></a>
   </div></details>
 </nav>
+  <button type="button" class="install-app-btn" id="installAppBtn" hidden>📲 Εγκατάσταση εφαρμογής</button>
+  <button type="button" class="install-app-btn" id="notifBellBtn" hidden>🔔 Ειδοποιήσεις events: κλικ για άδεια</button>
+  <button type="button" class="install-app-btn" id="backupExportBtn">💾 Backup δεδομένων μου</button>
+  <button type="button" class="install-app-btn" id="backupImportBtn" hidden>↩️ Επαναφορά από backup</button>
+  <input type="file" id="backupFileInput" accept=".json,application/json" hidden>
   <div class="sidebar-bottom"><span class="status-dot"></span> ΧΑΡΤΗΣ MMO <small>FIRERED · HEARTGOLD ΑΡΓΟΤΕΡΑ</small></div>
 </aside>
 <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>

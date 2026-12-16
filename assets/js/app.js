@@ -1,8 +1,8 @@
 
 const groups=['Monster','Water 1','Bug','Flying','Field','Fairy','Grass','Human-Like','Water 3','Mineral','Amorphous','Water 2','Ditto','Dragon','Undiscovered'];
 const a=document.getElementById('g1'),b=document.getElementById('g2');
-for(const g of groups){a.add(new Option(g,g));b.add(new Option(g,g))}
-a.value='Monster';b.value='Dragon';
+if(a&&b){for(const g of groups){a.add(new Option(g,g));b.add(new Option(g,g))}
+a.value='Monster';b.value='Dragon';}
 function check(){const x=a.value,y=b.value;let msg;
 if(x==='Undiscovered'||y==='Undiscovered')msg='<strong>Μη συμβατό.</strong> Το Undiscovered δεν κάνει breed.';
 else if(x==='Ditto'&&y==='Ditto')msg='<strong>Μη συμβατό.</strong> Ditto + Ditto δεν παράγει Egg.';
@@ -10,7 +10,7 @@ else if(x==='Ditto'||y==='Ditto')msg='<strong>Πιθανότατα συμβατ�
 else if(x===y)msg='<strong>Συμβατό.</strong> Οι γονείς μοιράζονται το Egg Group '+x+'.';
 else msg='<strong>Μη συμβατό.</strong> Δεν υπάρχει κοινό Egg Group.';
 document.getElementById('pairResult').innerHTML=msg}
-a.addEventListener('change',check);b.addEventListener('change',check);check();
+if(a&&b){a.addEventListener('change',check);b.addEventListener('change',check);check()}
 
 // National Dex 001–493. The breeding calculator supports all four generations.
 // Species and group membership are loaded from PokéAPI; Gen VIII group changes
