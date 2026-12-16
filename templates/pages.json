@@ -11,7 +11,7 @@
     "page": "breeding",
     "title": "Breeding Lab — Primal Order Clan",
     "desc": "Primal Order Clan Generation III Pokémon breeding compendium and MMO tools.",
-    "scripts": ["data/pokemon-reference-gen1-4.js"]
+    "scripts": ["data/pokemon-reference-gen1-4.js", "assets/vendor/qrcode.js"]
   },
   {
     "file": "guide.html",

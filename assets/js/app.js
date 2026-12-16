@@ -1234,6 +1234,25 @@ function initPoolRegistry(){
     }
   };
   $('poolImportBtn').addEventListener('click',doImport);
+  $('poolQrBtn')?.addEventListener('click',()=>{
+    document.getElementById('poolQrModal')?.remove();
+    if(!window.qrcode){showEventToast('📱 QR','Το QR module φορτώνει… δοκίμασε ξανά σε μια στιγμή.');return}
+    const url=location.origin+location.pathname+'#pool='+encodeURIComponent(encodePool(parentPool));
+    const qr=window.qrcode(0,'M');qr.addData(url);qr.make();
+    const n=qr.getModuleCount(),cell=6,pad=4*cell;
+    const m=document.createElement('div');m.id='poolQrModal';m.className='install-modal-backdrop';
+    m.innerHTML='<div class="install-modal" style="text-align:center" role="dialog" aria-label="QR pool"><button type="button" class="install-close" aria-label="Κλείσιμο">×</button><h3>📱 Σκάναρε για το pool</h3><p class="muted">Η κάμερα του clan mate το πιάνει απευθείας — ανοίγει το Lab με φορτωμένο το pool σου.</p></div>';
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=n*cell+pad*2;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#0b1220';
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect(pad+c*cell,pad+r*cell,cell,cell);
+    canvas.style.cssText='width:240px;height:240px;image-rendering:pixelated;background:#fff;border-radius:10px;margin:10px auto';
+    m.querySelector('.install-modal').insertBefore(canvas,m.querySelector('p'));
+    m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('install-close'))m.remove()});
+    document.body.append(m);
+  });
   renderPoolJournal();
   // deep link #pool=
   const match=location.hash.match(/#pool=([A-Za-z0-9_-]+)/);
