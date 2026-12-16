@@ -67,6 +67,7 @@ function applyDexSpecies(species){
   renderEggGroupExamples();renderDex();
   if(currentPage==='breeding'){normalizeParentPool();renderParentEditors();applyQueuedBreedingPokemon()}
   if(currentPage==='dex'&&!dexState.selected&&dexState.species.length)showDetail(dexState.species[0]);
+  if(currentPage==='dex')renderPvpTeamPanel();
 }
 async function loadDex(){
   const bundled=window.POKEMON_REFERENCE?.pokemon;
@@ -362,7 +363,7 @@ async function showDetail(s,scrollToDetail=false,selectedFormKey=''){
     <h3>${pretty(s.name)}</h3>
     <div style="text-align:center;margin-bottom:12px">${s.groups.map(g=>`<span class="tag">${g}</span>`).join('')||'<span class="tag">No group data</span>'}</div>
     ${formVariants.length>1?`<div class="dex-form-picker"><label for="dexForm">Μορφή Pokémon · διαθέσιμες αναφορές Gen I–IV</label><select id="dexForm">${formVariants.map(form=>`<option value="${form.key}" ${form.key===selectedForm?.key?'selected':''}>${pretty(s.name)} · ${form.label}${form.battleOnly?' · μορφή μάχης':''}</option>`).join('')}</select><small>Η επιλογή ενημερώνει τύπους, base stats, abilities και τυχόν κινήσεις μορφής. Οι μορφές/αλλαγές στον MMO μπορεί να διαφέρουν· επιβεβαίωσέ τες στο παιχνίδι.</small></div>`:''}
-    <div class="dex-breeding-add" ${egg?'hidden':''}><label for="dexBreedingSlot">Προσθήκη στο Breeding Lab</label><div><select id="dexBreedingSlot">${parentPool.map((p,i)=>`<option value="${i}" ${i===defaultBreedingSlot?'selected':''} ${p.id!==null&&!poolFull?'disabled':''}>Parent ${String.fromCharCode(65+i)}${p.id!==null?` · ${parentLabel(p)}`:' · κενό'}</option>`).join('')}</select><a class="action-btn" data-add-to-breeding href="breeding-lab.html?add=${s.id}&slot=${defaultBreedingSlot}">＋ Προσθήκη στο Lab</a></div><small class="dex-slot-note muted">${poolFull?'Όλα τα 16 slots είναι γεμάτα — η προσθήκη θα αντικαταστήσει τον επιλεγμένο γονέα (ρoζ προειδοποίηση θα δείξει στο Lab).':`Αυτόματη επιλογή: πρώτο κενό slot (Parent ${String.fromCharCode(65+defaultBreedingSlot)}). Τα κατειλημμένα slots είναι ανενεργά.`}</small></div>
+    <div class="dex-breeding-add" ${egg?'hidden':''}><label for="dexBreedingSlot">Προσθήκη στο Breeding Lab</label><div><select id="dexBreedingSlot">${parentPool.map((p,i)=>`<option value="${i}" ${i===defaultBreedingSlot?'selected':''} ${p.id!==null&&!poolFull?'disabled':''}>Parent ${String.fromCharCode(65+i)}${p.id!==null?` · ${parentLabel(p)}`:' · κενό'}</option>`).join('')}</select><a class="action-btn" data-add-to-breeding href="breeding-lab.html?add=${s.id}&slot=${defaultBreedingSlot}">＋ Προσθήκη στο Lab</a></div><button type="button" class="action-btn secondary-btn" data-add-to-team="${s.id}" ${egg?'hidden':''}>🛡️ Προσθήκη στην ομάδα</button><small class="dex-slot-note muted">${poolFull?'Όλα τα 16 slots είναι γεμάτα — η προσθήκη θα αντικαταστήσει τον επιλεγμένο γονέα (ρoζ προειδοποίηση θα δείξει στο Lab).':`Αυτόματη επιλογή: πρώτο κενό slot (Parent ${String.fromCharCode(65+defaultBreedingSlot)}). Τα κατειλημμένα slots είναι ανενεργά.`}</small></div>
     ${egg?'':'<p class="dex-egg-link"><a href="egg-moves.html?pokemon='+s.id+'">Δες Egg Moves για PvP →</a></p>'}
     <div class="callout">${egg?'<b>Δεν μπορεί να αναπαραχθεί.</b> Ανήκει στο No Eggs Discovered.':`<b>Μπορεί να αναπαραχθεί.</b> Το Lab υπολογίζει συμβατούς γονείς από το National Dex 001–493. Η διαθεσιμότητα του συγκεκριμένου Pokémon στον MMO ελέγχεται στο in-game Dex.`}</div>
     <div class="dex-stats" id="dexStats"><div><b>—</b>Τύποι</div><div><b>—</b>Φύλο</div><div><b>—</b>Egg Groups</div></div>
@@ -377,6 +378,7 @@ async function showDetail(s,scrollToDetail=false,selectedFormKey=''){
   addSelect.addEventListener('change',()=>{addLink.href=`breeding-lab.html?add=${s.id}&slot=${addSelect.value}`;
     if(slotNote&&poolFull)slotNote.textContent=`Προσοχή: θα αντικατασταθεί ο Parent ${String.fromCharCode(65+Number(addSelect.value))}${parentPool[Number(addSelect.value)].id!==null?` (${parentLabel(parentPool[Number(addSelect.value)])})`:''}. Έλεγξε IVs/Nature πριν συνεχίσεις — στο MMO οι γονείς χάνονται.`;});
   addLink.addEventListener('click',()=>{saveParentPool();try{const url=new URL(addLink.href);url.searchParams.set('pool',JSON.stringify(parentPool));addLink.href=url.href}catch{}});
+  $('dexDetail').querySelectorAll('[data-add-to-team]').forEach(btn=>btn.addEventListener('click',()=>addToPvpTeam(Number(btn.dataset.addToTeam))));
   $('dexDetail').querySelectorAll('[data-parent]').forEach(btn=>btn.addEventListener('click',()=>showDetail(dexState.species.find(p=>p.id===Number(btn.dataset.parent)),true)));
   $('dexForm')?.addEventListener('change',event=>showDetail(s,false,event.target.value));
   try{
@@ -1233,3 +1235,86 @@ function initPoolRegistry(){
   if(match){const imported=decodePool(match[1]);if(imported){const occupied=imported.filter(p=>p.id!==null).length;applyImportedPool(imported,'merge');poolJournalAdd('—','import',occupied+' Pokémon από σύνδεσμο');history.replaceState(null,'',location.pathname+location.search)}}
 }
 function poolEsc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ---------- PvP Team Builder ---------- */
+function PVP_TEAM_SIZE(){return 6}
+function pvpTeamLoad(){try{const t=JSON.parse(localStorage.getItem('primal-pvp-team')||'[]');return Array.isArray(t)?t.slice(0,PVP_TEAM_SIZE()):[]}catch{return[]}}
+function pvpTeamSave(team){try{localStorage.setItem('primal-pvp-team',JSON.stringify(team))}catch{}}
+function typeMultiplier(attackType,defTypes){
+  const row=window.PVP_REFERENCE?.typeChart?.[attackType];if(!row)return 1;
+  let m=1;
+  for(const d of defTypes){
+    if(row.none.includes(d))m*=0;
+    else if(row.half.includes(d))m*=0.5;
+    else if(row.double.includes(d))m*=2;
+  }
+  return m;
+}
+function addToPvpTeam(id){
+  const team=pvpTeamLoad();
+  if(team.includes(id)){renderPvpTeamPanel();return}
+  const slot=team.findIndex(x=>!x);
+  if(slot<0){if($('pvpTeamPanel')){$('pvpTeamPanel').scrollIntoView({behavior:'smooth',block:'center'})}return}
+  team[slot]=id;pvpTeamSave(team);renderPvpTeamPanel();
+  const panel=$('pvpTeamPanel');
+  if(panel)panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function pvpTeamAnalysis(team){
+  const R=window.PVP_REFERENCE,chart=R?.typeChart||{};
+  const members=team.filter(x=>x).map(id=>R.roster[id-1]).filter(Boolean);
+  const attackTypes=Object.keys(chart);
+  // offensive: for each defending type D, threatened if some member has a STAB type T with 2x on D
+  const threatened=new Set();
+  for(const A of attackTypes)for(const m of members)for(const T of m.types){
+    const row=chart[T];
+    if(row&&(row.double.includes(A)))threatened.add(A);
+  }
+  // defensive: attack types hitting >=2 members at 2x+
+  const hotspots=[],gaps=[];
+  for(const A of attackTypes){
+    const weak=members.filter(m=>typeMultiplier(A,m.types)>=2).length;
+    if(weak>=3)hotspots.push({type:A,count:weak});
+    if(!threatened.has(A))gaps.push(A);
+  }
+  return {members,threatenedCount:threatened.size,attackTypes:attackTypes.length,hotspots,gaps};
+}
+function renderPvpTeamPanel(){
+  const panel=$('pvpTeamPanel');if(!panel||document.body.dataset.page!=='dex')return;
+  if(!window.PVP_REFERENCE?.typeChart){panel.innerHTML='<h3>🛡️ Η ομάδα μου</h3><p class="muted">Τα PvP δεδομένα φορτώνουν…</p>';return}
+  const team=pvpTeamLoad();
+  const an=pvpTeamAnalysis(team);
+  const R=window.PVP_REFERENCE;
+  const typeNameG={normal:'Κανονικός',fire:'Φωτιά',water:'Νερό',electric:'Ηλεκτρικό',grass:'Χόρτο',ice:'Πάγος',fighting:'Μαχητική',poison:'Δηλητήριο',ground:'Έδαφος',flying:'Πτήση',psychic:'Ψυχικής',bug:'Έντομο',rock:'Βράχος',ghost:'Φαντάσματος',dragon:'Δράκος',dark:'Σκοταδιού',steel:'Ατσάλι',fairy:'Νεράιδας'};
+  const slots=Array.from({length:PVP_TEAM_SIZE()},(_,i)=>{
+    const id=team[i];
+    if(!id)return '<div class="team-slot empty"><small>κενή θέση</small><small class="muted">πρόσθεσέ από το detail</small></div>';
+    const m=R.roster[id-1];
+    return `<div class="team-slot"><b>#${String(id).padStart(3,'0')} ${pretty(m.name)}</b><div>${m.types.map(t=>`<span class="tag">${typeNameG[t]||t}</span>`).join('')}</div><button type="button" class="team-remove" data-team-remove="${i}" aria-label="Αφαίρεση">×</button></div>`;
+  }).join('');
+  const covPct=Math.round(an.threatenedCount/an.attackTypes*100);
+  const hot=an.hotspots.length?an.hotspots.map(h=>`<span class="tag">${typeNameG[h.type]||h.type} ×${h.count}</span>`).join(' '):'<span class="muted">κανένα — καλή αμυντική ισορροπία ✅</span>';
+  const gaps=an.gaps.length?an.gaps.map(g=>typeNameG[g]||g).join(' · '):'—';
+  panel.innerHTML=`<h3>🛡️ Η ομάδα μου <small class="muted">(${an.members.length}/6 — πρόσθεσε από το detail κάθε Pokémon)</small></h3>
+    <div class="team-grid">${slots}</div>
+    ${an.members.length?`<div class="team-coverage">
+      <div class="team-cov-row"><span>Επιθετική κάλυψη</span><div class="chart-bar"><div class="chart-bar-fill" style="width:${covPct}%"></div></div><span>${an.threatenedCount}/${an.attackTypes} τύπους απειλείς 2×</span></div>
+      <p><b>Αδύναμα σημεία (3+ μέλη ευάλωτα):</b> ${hot}</p>
+      <p><b>Κενά κάλυψης (κανένα μέλος δεν απειλεί 2×):</b> ${gaps}</p>
+    </div>`:''}
+    <div class="registry-actions"><button type="button" class="action-btn" id="teamExportBtn" ${an.members.length?'':'disabled'}>📋 Αντιγραφή για Discord</button><button type="button" class="action-btn secondary-btn" id="teamClearBtn" ${an.members.length?'':''}>Καθαρισμός</button></div>`;
+  panel.querySelectorAll('[data-team-remove]').forEach(btn=>btn.addEventListener('click',()=>{const t2=pvpTeamLoad();t2[+btn.dataset.teamRemove]=null;pvpTeamSave(t2);renderPvpTeamPanel()}));
+  $('teamExportBtn')?.addEventListener('click',()=>{
+    const lines=['🛡️ **Η ομάδα μου — Primal Order**',''];
+    team.forEach((id,i)=>{if(!id)return;const m=R.roster[id-1];lines.push((i+1)+'. **'+pretty(m.name)+'** ('+m.types.join(' / ')+')')});
+    lines.push('');
+    lines.push('Επιθετική κάλυψη: '+an.threatenedCount+'/'+an.attackTypes+' τύπους (2×)');
+    if(an.hotspots.length)lines.push('⚠️ Αδύναμα σημεία: '+an.hotspots.map(h=>(typeNameG[h.type]||h.type)+' ('+h.count+' μέλη)').join(', '));
+    if(an.gaps.length)lines.push('🚫 Χωρίς 2× απειλή: '+an.gaps.map(g=>typeNameG[g]||g).join(', '));
+    lines.push('');
+    lines.push('_Φτιαγμένο με το Breeding Compendium του clan_');
+    try{navigator.clipboard?.writeText(lines.join('\n')).catch(()=>{})}catch{}
+    $('teamExportBtn').textContent='✓ Αντιγράφηκε';
+    setTimeout(()=>{const b=$('teamExportBtn');if(b)b.textContent='📋 Αντιγραφή για Discord'},2000);
+  });
+  $('teamClearBtn')?.addEventListener('click',()=>{if(confirm('Καθαρισμός όλης της ομάδας;')){pvpTeamSave(Array(PVP_TEAM_SIZE()).fill(null));renderPvpTeamPanel()}});
+}
