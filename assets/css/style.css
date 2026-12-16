@@ -509,3 +509,12 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
   #labWizardPos small{display:block;font-weight:600;color:var(--muted);font-size:11px}
   body.has-wizard .main-area{padding-bottom:84px}
 }
+/* Install app button + modal */
+.install-app-btn{display:block;width:calc(100% - 24px);margin:0 12px 10px;padding:10px 12px;border-radius:11px;background:linear-gradient(135deg,#12253c,#0e1e33);border:1px solid #2a5a72;color:var(--cyan);font:700 13px/1.2 inherit;cursor:pointer;transition:box-shadow .2s}
+.install-app-btn:hover{box-shadow:0 0 14px #69e0e855}
+.install-modal-backdrop{position:fixed;inset:0;z-index:120;background:#040a14cc;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.install-modal{position:relative;max-width:420px;width:100%;background:linear-gradient(160deg,#142036,#0e1830);border:1px solid #2a5a72;border-radius:18px;padding:22px;box-shadow:0 18px 50px #000000aa}
+.install-modal h3{margin:0 0 10px;color:var(--cyan);font-size:18px}
+.install-modal ol{margin:10px 0;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:var(--txt)}
+.install-modal .install-close{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--muted);font-size:26px;cursor:pointer;line-height:1}
+

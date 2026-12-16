@@ -3,7 +3,7 @@ const CORE=[
   'index.html','ev-training.html','breeding-lab.html','egg-moves.html','guide.html','mmo-tools.html','pokedex.html','empire-trainers.html',
   'assets/css/style.css','assets/js/app.js','assets/js/egg-moves.js','assets/js/ev-training.js','assets/js/empire-updates.js','assets/js/pvp-builds.js',
   'data/ev-yields.js','data/pokemon-reference-gen1-4.js','data/gen4-forms.js','data/pvp-reference.js','data/empire-trainers-updates.json',
-  'assets/img/icon-192.png','assets/img/icon-512.png','manifest.json'
+  'assets/img/icon-192.png','assets/img/icon-512.png','assets/img/apple-touch-icon.png','assets/img/icon-maskable-192.png','assets/img/icon-maskable-512.png','manifest.json'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>Promise.allSettled(CORE.map(url=>cache.add(new Request(url,{cache:'reload'}))))).then(()=>self.skipWaiting()));

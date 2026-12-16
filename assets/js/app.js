@@ -978,6 +978,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMobileMenu(false)
 const currentPage=document.body.dataset.page;
 if(currentPage==='breeding'){importPlanFromHash();renderBreedingHistory();}
 setupLabWizard();
+initInstallApp();
 document.querySelectorAll('.side-nav a[data-page]').forEach(link=>{
   if(link.dataset.page===currentPage){link.classList.add('active');const group=link.closest('.nav-group');if(group)group.open=true;}
   link.addEventListener('click',()=>setMobileMenu(false));
@@ -1021,4 +1022,34 @@ function setupLabWizard(){
   stages.forEach(s=>io.observe(s));
   setCurrent(0);
   document.body.classList.add('has-wizard');
+}
+
+let installPromptEvent=null;
+function initInstallApp(){
+  const btn=$('installAppBtn');if(!btn)return;
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(standalone||localStorage.getItem('primal-install-dismissed')==='1'){btn.hidden=true;return}
+  const show=()=>{btn.hidden=false};
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPromptEvent=e;show()});
+  window.addEventListener('appinstalled',()=>{btn.hidden=true;installPromptEvent=null});
+  // No beforeinstallprompt (iOS/Firefox): still offer manual instructions after a moment.
+  setTimeout(show,2500);
+  btn.addEventListener('click',async()=>{
+    if(installPromptEvent){installPromptEvent.prompt();const {outcome}=await installPromptEvent.userChoice.catch(()=>({outcome:'dismissed'}));if(outcome==='accepted')btn.hidden=true;return}
+    const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    openInstallModal(isIOS);
+  });
+}
+function openInstallModal(isIOS){
+  document.getElementById('installModal')?.remove();
+  const m=document.createElement('div');m.id='installModal';m.className='install-modal-backdrop';
+  m.innerHTML=`<div class="install-modal" role="dialog" aria-label="Εγκατάσταση εφαρμογής">
+    <button type="button" class="install-close" aria-label="Κλείσιμο">×</button>
+    <h3>📲 Εγκατάσταση ως εφαρμογή</h3>
+    <p>Το Breeding Compendium γίνεται app στο κινητό σου — πλήρης οθόνη, offline δεδομένα, εικονίδιο στην οθόνη αρχικής.</p>
+    ${isIOS?`<ol><li>Πάτα το κουμπί <b>Κοινοποίηση</b> ⎋ (τετραγωνάκι με βέλος) της Safari</li><li>Σκρόλαρε και διάλεξε <b>«Προσθήκη στην Οθόνη Αρχικής»</b></li><li>Πάτα <b>Προσθήκη</b> — τέλος!</li></ol>`:`<ol><li>Άνοιξε το μενού του browser (⋮ ή ☰)</li><li>Διάλεξε <b>«Εγκατάσταση εφαρμογής»</b> ή <b>«Προσθήκη στην Οθόνη Αρχικής»</b></li><li>Επιβεβαίωσε — τέλος!</li></ol>`}
+    <p class="muted">Tip: μετά την εγκατάσταση ανοίγει κατευθείαν σαν app — ιδανικό για τα Route Boss και τα events.</p>
+  </div>`;
+  m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('install-close'))m.remove()});
+  document.body.append(m);
 }
