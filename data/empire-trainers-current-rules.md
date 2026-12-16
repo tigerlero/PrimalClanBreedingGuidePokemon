@@ -1,10 +1,10 @@
 # Project Empire MMO — Current Rules and Data Sources
 
 - Game name: Project Empire. The official site itself is branded "Project Empire" (page titles, logo, `dl/ProjectEmpire.zip`); the older "Empire Trainers" naming survives only in the domain name and older references. Both refer to the same game.
-- Retrieved: 2026-12-13 (updates re-checked against `https://empiretrainers.com/api/updates` the same day: 351/351 versions match, no content or date differences)
-- Current game version: 0.37.26
+- Retrieved: 2026-12-16 (updates re-checked against `https://empiretrainers.com/api/updates`: 367 versions; the 351 previously archived versions are identical except three releases — 0.30.84, 0.30.93, 0.30.95 — where the official text was later reworded, e.g. the Hidden Ability inheritance 60% figure and Shiny Charm percentages were removed upstream; the current API wording is authoritative)
+- Current game version: 0.37.46
 - Official sources: https://empiretrainers.com/guide and https://empiretrainers.com/updates
-- Offline update history: `empire-trainers-updates.json` and `assets/js/empire-updates-data.js` (351 releases, v0.27.0–v0.37.26)
+- Offline update history: `empire-trainers-updates.json` and `assets/js/empire-updates-data.js` (367 releases, v0.27.0–v0.37.46)
 - The current official guide and latest applicable update take precedence over older release notes.
 
 ## Battle rules and learnsets
@@ -43,10 +43,12 @@
 
 ## Event schedule (Greek time, from the official guide)
 
-- Route Boss: 8× daily at 00:15, 04:15, 05:20, 07:15, 10:15, 14:15, 16:15, 19:15 (Sunday 00:15 boss spawns at 01:05 after sieges). Stays up to 20 minutes; 15-minute warning via game/Discord/phone.
+- Route Boss: 7× daily at 00:15, 04:15, 05:20, 07:15, 10:15, 16:15, 19:15 (the 14:15 slot was removed in 0.37.45; Sunday's first boss spawns at 01:05 after sieges). Stays up to 20 minutes; 15-minute warning via game/Discord/phone. Since 0.37.34 Kanto runs 18 different bosses on a weekly program — every time slot has its own boss with its own name, location and drops (official wiki /wiki/daily).
 - Tournaments (sign-ups open 24h before, need 2+ hours played, starts with 4+ online, cap 64): Wednesday 21:00 Standard, Saturday 21:00 Ubers, Sunday 21:00 Standard.
 - Catch the Starters!: Wednesday/Saturday/Sunday at 19:40 for 60 minutes; rewards go to the top 3 catches scored by IV, HP and level.
-- Clan war sieges end Sunday 23:00 Greek time; neutral cities are decided then.
+- Clan war sieges: Saturday 23:00–01:00 Greek time (0.37.46 wiki); clan war ends Sunday 23:00 and neutral cities are decided then.
+- Other dailies (0.37.46 wiki): King of the Plateau (Indigo Plateau, 10.000₽ challenge, Lv50 Ranked rules) Mon/Tue/Thu/Fri 21:00, Wed 23:00, Sat/Sun 12:10; Last Man Standing Mon/Tue/Thu/Fri 20:00 (sign-up 19:50); Double EXP daily 02:00–03:00 and 17:00–18:00; Bug Catching Contest Mon/Wed/Fri 03:05 and Tue/Thu/Sat/Sun 18:10; Fishing Contest opposite days.
+- Treasure Hunt: given fixed own times in 0.37.42 but removed from the daily schedule entirely in 0.37.45 — no fixed slots as of 0.37.46, don't schedule reminders for it.
 - Seasonal events recur yearly: Valentine's 10–16 February (Cerulean/Cianwood), Carnival until Clean Monday. Legendary island events (Southern Island, Birth Island, Navel Rock, Faraway Island, birds, Mewtwo, Johto beasts) open ad-hoc for a few days; ticket/Legend Pass costs 1,000 💎 + 300,000₽; legends are never shiny and can be met once per event.
 
 ## Data provenance
