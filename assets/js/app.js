@@ -966,6 +966,7 @@ const currentPage=document.body.dataset.page;
 if(currentPage==='breeding'){importPlanFromHash();renderBreedingHistory();}
 setupLabWizard();
 initInstallApp();
+initEventReminders();initDesktopBanner();
 initPoolRegistry();
 document.querySelectorAll('.side-nav a[data-page]').forEach(link=>{
   if(link.dataset.page===currentPage){link.classList.add('active');const group=link.closest('.nav-group');if(group)group.open=true;}
@@ -1356,3 +1357,90 @@ function initOfflineSprites(){
     btn.disabled=!failed;
   });
 }
+
+/* ---------- Event reminder engine (toasts + Notifications) ---------- */
+const EVENT_LABELS={boss:'Route Boss',dexp:'Διπλό EXP',bug:'Διαγωνισμός Εντόμων',fish:'Διαγωνισμός Ψαρέματος',lms:'Last Man Standing',kop:'Ο Βασιλιάς του Plateau',rare:'Πιάσε τα Starters!',tour:'Τουρνουά PvP'};
+function todaysEvents(){
+  const S=window.EVENT_SCHEDULE;if(!S)return[];
+  const now=new Date();const dow=now.getDay();
+  const day=S.days.find(x=>x.dow===dow);if(!day)return[];
+  const mm=now.getHours()*60+now.getMinutes();
+  const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+  return day.ev.map(e=>({...e,start:toMin(e.s),end:e.e?toMin(e.e):null})).filter(e=>e.start>=mm&&e.start-mm<=240)
+    .sort((a,b)=>a.start-b.start);
+}
+function hhmm(min){return String(Math.floor(min/60)%24).padStart(2,'0')+':'+String(min%60).padStart(2,'0')}
+function showEventToast(title,body){
+  const wrap=document.getElementById('eventToasts')||(()=>{const w=document.createElement('div');w.id='eventToasts';w.className='event-toast-wrap';document.body.append(w);return w})();
+  const el=document.createElement('div');el.className='event-toast';
+  el.innerHTML='<b>'+poolEsc(title)+'</b><span>'+poolEsc(body)+'</span>';
+  el.addEventListener('click',()=>{location.href='empire-trainers.html#event-schedule';el.remove()});
+  wrap.append(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400)},14000);
+  while(wrap.children.length>3)wrap.firstChild.remove();
+}
+function fireEventAlert(ev,minutesLeft){
+  const when=minutesLeft===0?'Ξεκινά ΤΩΡΑ ('+ev.s+')':'σε '+minutesLeft+' λεπτά ('+ev.s+')';
+  const body=(ev.name&&EVENT_LABELS[ev.k]!==ev.name?ev.name+' · ':'')+when+(ev.where?' · '+ev.where:'');
+  showEventToast('⏰ '+ev.label,body);
+  try{if('Notification'in window&&Notification.permission==='granted')new Notification('⏰ '+ev.label+' — Project Empire',{body,tag:'pe-'+ev.k+'-'+ev.s+'-'+minutesLeft})}catch{}
+}
+function checkEventAlerts(){
+  const now=new Date();const key=now.toISOString().slice(0,13); // hour bucket
+  const fired=JSON.parse(sessionStorage.getItem('pe-fired-alerts')||'{}');
+  for(const ev of todaysEvents()){
+    const mm=now.getHours()*60+now.getMinutes();
+    const left=ev.start-mm;
+    for(const m of [15,0]){
+      if(left!==m)continue;
+      const k=key+'|'+ev.k+'|'+ev.s+'|'+m;
+      if(!fired[k]){fired[k]=1;sessionStorage.setItem('pe-fired-alerts',JSON.stringify(fired));fireEventAlert(ev,m)}
+    }
+  }
+  // update bell label with next event
+  const bell=$('notifBellBtn');
+  if(bell&&window.EVENT_SCHEDULE){
+    const evs=todaysEvents();
+    const mm=now.getHours()*60+now.getMinutes();
+    const next=evs.find(e=>e.start>=mm);
+    const perm='Notification'in window?Notification.permission:'unsupported';
+    bell.hidden=false;
+    bell.textContent=next?('🔔 Επόμενο: '+next.label+' '+hhmm(next.start)):'🔔 Κανένα event σύντομα';
+    bell.title=perm==='granted'?'Οι ειδοποιήσεις browser είναι ενεργές':'Κλικ για άδεια ειδοποιήσεων browser';
+  }
+}
+function initEventReminders(){
+  if(!window.EVENT_SCHEDULE)return;
+  const bell=$('notifBellBtn');
+  if(bell)bell.addEventListener('click',async()=>{
+    if(!('Notification'in window)){showEventToast('🔔 Ειδοποιήσεις','Ο browser σου δεν υποστηρίζει Notifications — τα in-page pop-ups δουλεύουν κανονικά.');return}
+    let perm=Notification.permission;
+    if(perm==='default')perm=await Notification.requestPermission();
+    showEventToast(perm==='granted'?'✅ Ειδοποιήσεις ενεργές':'🔔 Άδεια: '+perm,perm==='granted'?'Θα χτυπούν 15 λεπτά πριν από κάθε event και στην ώρα του.':'Δεν δόθηκε άδεια — τα in-page pop-ups συνεχίζουν.');
+    checkEventAlerts();
+  });
+  checkEventAlerts();
+  setInterval(checkEventAlerts,20000);
+}
+/* ---------- Desktop install banner (PC) ---------- */
+function initDesktopBanner(){
+  const DISMISS='primal-desktop-banner-dismissed';
+  const show=()=>{
+    if(localStorage.getItem(DISMISS)&&Date.now()-Number(localStorage.getItem(DISMISS))<7*864e5)return;
+    if(document.getElementById('desktopBanner'))return;
+    const b=document.createElement('div');b.id='desktopBanner';b.className='desktop-banner';
+    b.innerHTML='<div><b>📲 Εγκατάστασέ το σαν εφαρμογή στο PC</b><span>Πλήρης οθόνη, offline δεδομένα, εικονίδιο στο taskbar</span></div>';
+    const install=document.createElement('button');install.type='button';install.className='action-btn';install.textContent='Εγκατάσταση';
+    const close=document.createElement('button');close.type='button';close.className='desktop-banner-close';close.textContent='×';close.setAttribute('aria-label','Κλείσιμο');
+    install.addEventListener('click',()=>{
+      if(installPromptEvent){installPromptEvent.prompt();installPromptEvent.userChoice.then(()=>{b.remove()}).catch(()=>{})}
+      else showInstallInstructions();
+    });
+    close.addEventListener('click',()=>{try{localStorage.setItem(DISMISS,String(Date.now()))}catch{}b.remove()});
+    b.append(install,close);document.body.append(b);
+  };
+  window.addEventListener('beforeinstallprompt',()=>setTimeout(show,4000));
+  // fallback: show after 20s on desktop for browsers without the event (manual path)
+  setTimeout(()=>{if(!document.getElementById('desktopBanner')&&window.matchMedia('(min-width: 901px)').matches&&!window.matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)show()},20000);
+}
+function showInstallInstructions(){openInstallModal(false)}
