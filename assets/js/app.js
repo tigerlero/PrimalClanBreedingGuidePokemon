@@ -68,6 +68,7 @@ function applyDexSpecies(species){
   if(currentPage==='breeding'){normalizeParentPool();renderParentEditors();applyQueuedBreedingPokemon()}
   if(currentPage==='dex'&&!dexState.selected&&dexState.species.length)showDetail(dexState.species[0]);
   if(currentPage==='dex')renderPvpTeamPanel();
+  if(currentPage==='dex')initOfflineSprites();
 }
 async function loadDex(){
   const bundled=window.POKEMON_REFERENCE?.pokemon;
@@ -1317,4 +1318,41 @@ function renderPvpTeamPanel(){
     setTimeout(()=>{const b=$('teamExportBtn');if(b)b.textContent='📋 Αντιγραφή για Discord'},2000);
   });
   $('teamClearBtn')?.addEventListener('click',()=>{if(confirm('Καθαρισμός όλης της ομάδας;')){pvpTeamSave(Array(PVP_TEAM_SIZE()).fill(null));renderPvpTeamPanel()}});
+}
+
+/* ---------- Offline sprites downloader ---------- */
+function spriteUrls(){
+  const urls=[];
+  for(let id=1;id<=493;id++)urls.push(artUrl(id));
+  for(let id=1;id<=493;id++)urls.push('https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/'+id+'.png');
+  try{const forms=window.GEN4_FORM_REFERENCE?.forms||{};for(const k of Object.keys(forms))for(const f of forms[k])if(f?.sprite)urls.push(f.sprite)}catch{}
+  return [...new Set(urls)];
+}
+function initOfflineSprites(){
+  if(document.body.dataset.page!=='dex'||!$('downloadSpritesBtn'))return;
+  const btn=$('downloadSpritesBtn'),prog=$('spritesProgress');
+  const key='primal-sprites-downloaded';
+  if(localStorage.getItem(key)==='1'){btn.textContent='✓ Σε cache — offline έτοιμο';btn.disabled=true;prog.textContent='Τα sprites αποθηκεύτηκαν νωρίτερα.';return}
+  const total0=spriteUrls().length;btn.textContent='⬇️ Λήψη '+total0+' εικόνων';
+  btn.addEventListener('click',async()=>{
+    btn.disabled=true;
+    const urls=spriteUrls(),cache=await caches.open('primal-sprites');
+    let done=0,failed=0;const total=urls.length;
+    const tick=()=>{prog.textContent=done+' / '+total+(failed?' ('+failed+' απέτυχαν — θα ξαναδοκιμάσουν next visit)':'')};
+    const BATCH=10;
+    for(let i=0;i<urls.length;i+=BATCH){
+      await Promise.allSettled(urls.slice(i,i+BATCH).map(async u=>{
+        try{const hit=await cache.match(u);if(hit){done++;return}
+          const res=await fetch(u,{mode:'cors'});
+          if(res.ok){await cache.put(u,res.clone())}else failed++;
+        }catch{failed++}
+        done++;tick();
+      }));
+      if(i%100===0)tick();
+    }
+    tick();
+    if(failed<total*0.02){try{localStorage.setItem(key,'1')}catch{}}
+    btn.textContent=failed?'⟳ Ξαναδοκίμασε ('+failed+' αποτυχίες)':'✓ Σε cache — offline έτοιμο';
+    btn.disabled=!failed;
+  });
 }

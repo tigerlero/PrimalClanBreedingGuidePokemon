@@ -89,6 +89,12 @@
   <div id="dexList" class="dex-list" role="list" aria-label="Λίστα Pokémon"></div>
   <article id="dexDetail" class="dex-detail"><div class="muted" style="text-align:center;padding:65px 10px">Επίλεξε ένα Pokémon από τη λίστα για να δεις αναλυτικά στοιχεία και συμβατούς parents.</div></article>
 </div>
+  <div class="card offline-sprites" id="offlineSprites">
+    <h3>📷 Λήψη sprites για offline</h3>
+    <p class="muted">Κατεβάζει τα 493 επίσημα artworks + fallback sprites (~25 MB) στο cache της εφαρμογής. Αφού τελειώσει, το Pokédex δουλεύει 100% offline — ακόμα και οι εικόνες. Κάνεται μία φορά, παραμένει για πάντα (μέχρι καθαρισμό cache από τα settings του browser).</p>
+    <button type="button" class="action-btn" id="downloadSpritesBtn">⬇️ Λήψη sprites</button>
+    <div id="spritesProgress" class="muted"></div>
+  </div>
   <div class="card pvp-team-panel" id="pvpTeamPanel"></div>
 </section>
 

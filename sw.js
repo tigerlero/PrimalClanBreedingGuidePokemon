@@ -13,7 +13,17 @@ self.addEventListener('activate',event=>{
 });
 self.addEventListener('fetch',event=>{
   const request=event.request;
-  if(request.method!=='GET'||new URL(request.url).origin!==location.origin)return;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  // Cross-origin sprites/artwork: cache-first forever (immutable content)
+  if(url.hostname==='raw.githubusercontent.com'&&url.pathname.includes('/sprites/')){
+    event.respondWith(caches.open('primal-sprites').then(cache=>cache.match(request).then(hit=>hit||fetch(request).then(res=>{
+      if(res.ok||res.type==='opaque'){const copy=res.clone();cache.put(request,copy)}
+      return res;
+    }).catch(()=>caches.match(request)))));
+    return;
+  }
+  if(url.origin!==location.origin)return;
   const isHtml=request.mode==='navigate'||(request.headers.get('accept')||'').includes('text/html');
   if(isHtml){
     event.respondWith(fetch(request).then(response=>{
