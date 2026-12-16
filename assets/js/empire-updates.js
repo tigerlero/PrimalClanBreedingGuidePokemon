@@ -54,3 +54,38 @@
     .then(renderArchive)
     .catch(error=>{meta.textContent=`Δεν φορτώθηκε το τοπικό αρχείο ενημερώσεων: ${error.message}.`;});
 })();
+
+(()=>{
+  const LABELS={boss:'Route Boss',dexp:'Διπλό EXP',bug:'Διαγωνισμός Εντόμων',fish:'Διαγωνισμός Ψαρέματος',lms:'Last Man Standing',kop:'Ο Βασιλιάς του Plateau',rare:'Πιάσε τα Starters!',tour:'Τουρνουά PvP'};
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+  const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const root=document.getElementById('todayNextEvents');
+  const S=window.EVENT_SCHEDULE;
+  if(!root||!S)return;
+  const now=new Date(),dow=now.getDay();
+  const mm=now.getHours()*60+now.getMinutes();
+  const fmtDate=off=>{const d=new Date(now);d.setDate(d.getDate()+off);return d.toLocaleDateString('el-GR',{weekday:'short',day:'2-digit',month:'2-digit'})};
+  const day=S.days.find(x=>x.dow===dow);
+  const today=day?day.ev.slice().sort((a,b)=>toMin(a.s)-toMin(b.s)):[];
+  const next5=[];let idx=dow,off=0;
+  while(next5.length<5&&off<8){
+    const d2=S.days.find(x=>x.dow===idx);
+    if(d2)for(const ev of d2.ev.slice().sort((a,b)=>toMin(a.s)-toMin(b.s))){
+      if(off===0&&toMin(ev.s)<=mm)continue;
+      if(next5.length>=5)break;
+      next5.push({...ev,when:fmtDate(off)+' '+ev.s});
+    }
+    idx=(idx+1)%7;off++;
+  }
+  const li=ev=>'<li><b>'+hhmm(toMin(ev.s))+(ev.e?'–'+hhmm(toMin(ev.e)):'')+'</b> '+esc(ev.label)+(ev.name&&LABELS[ev.k]!==ev.name?' <small class="muted">('+esc(ev.name)+')</small>':'')+'</li>';
+  const todayHtml=today.length?'<h4>📅 Σήμερα ('+fmtDate(0)+')</h4><ul class="today-ev-list">'+today.map(ev=>{
+    const st=toMin(ev.s),en=ev.e?toMin(ev.e):st+30;
+    const cls=mm>=en?' class="past"':mm>=st?' class="live"':'';
+    return '<li'+cls+'>'+li(ev).slice(4).replace('</li>','')+(mm>=st&&mm<en?' <span class="tag">ΤΩΡΑ</span>':'')+'</li>';
+  }).join('')+'</ul>':'<p class="muted">Σήμερα δεν υπάρχει προγραμματισμένο event.</p>';
+  const nextHtml=next5.length?'<h4>⏭️ Επόμενα 5</h4><ul class="today-ev-list">'+next5.map(li).join('')+'</ul>':'';
+  const up=window.EMPIRE_TRAINERS_UPDATES;
+  const upHtml=up?'<h4>🆕 Τελευταίες εκδόσεις <small class="muted">(έλεγχος '+up.retrieved+')</small></h4><ul class="today-ev-list">'+up.versions.slice(0,3).map(v=>'<li><b>v'+v.v+'</b> <small class="muted">'+(v.d||'')+'</small><br><small class="muted">'+esc((v.gr&&v.gr[0]||'').slice(0,110))+'</small></li>').join('')+'</ul><p class="muted"><small>Το πλήρες αρχείο είναι πιο κάτω — και νέες εκδόσεις τσεκάρονται αυτόματα από το watchdog κάθε 6 ώρες.</small></p>':'';
+  root.innerHTML=todayHtml+nextHtml+upHtml;
+})();

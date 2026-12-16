@@ -967,6 +967,7 @@ if(currentPage==='breeding'){importPlanFromHash();renderBreedingHistory();}
 setupLabWizard();
 initInstallApp();
 initEventReminders();initDesktopBanner();
+
 initPoolRegistry();
 document.querySelectorAll('.side-nav a[data-page]').forEach(link=>{
   if(link.dataset.page===currentPage){link.classList.add('active');const group=link.closest('.nav-group');if(group)group.open=true;}

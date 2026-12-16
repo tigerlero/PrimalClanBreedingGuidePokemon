@@ -572,3 +572,11 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .desktop-banner .action-btn{padding:8px 14px}
 .desktop-banner-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;align-self:flex-start}
 @media(max-width:900px){.desktop-banner{display:none}}
+/* Today & next events */
+#todayNextEvents{background:#0d1626;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+#todayNextEvents h4{margin:8px 0 6px;color:var(--cyan)}
+.today-ev-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px}
+.today-ev-list li{padding:6px 10px;border-radius:8px;background:#0b1220;border:1px solid var(--line)}
+.today-ev-list li.past{opacity:.42}
+.today-ev-list li.live{border-color:#4fc98a;box-shadow:0 0 10px #8ce5b044}
+.today-ev-list li b{margin-right:6px;font-variant-numeric:tabular-nums}
