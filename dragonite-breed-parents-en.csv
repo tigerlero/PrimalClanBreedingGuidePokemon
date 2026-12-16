@@ -1,0 +1,15 @@
+Step,Code,Species,Gender,Nature,IVs (31),Held item,Item price,Consumed?,Role / Source,Acquisition cost (estimate)
+0,P0,Dratini,Any,Adamant,no required 31s,Everstone,15000,YES (in Gen 1),"The 'mother' of the line — learns Dragon Dance from the Egg Move Teacher (250000)","wild / Market / GTS / clan — ~0-50000"
+1,P1,Ditto,Genderless,Any,31 Atk,Power Bracer,40000,YES (in Gen 1),Locks Atk via Power item (rule 0.37.17),"wild (rare) / Market / clan Registry — find one with 31 Atk"
+1,C1,Dratini (Gen 1 child),Any,Adamant,31 Atk + luck,Everstone,15000,YES (in Gen 2),Produced by Gen 1 — keep the child with the most 31s,Gen 1 egg (70000/egg · median 2-3 attempts)
+2,P2,Ditto,Genderless,Any,31 HP,Power Weight,40000,YES (in Gen 2),Locks HP,wild / Market / clan Registry
+2,C2,Dratini (Gen 2 child),Any,Adamant,31 Atk + 31 HP,Everstone,15000,YES (in Gen 3),Produced by Gen 2,Gen 2 egg (70000/egg)
+3,P3,Ditto,Genderless,Any,31 Spe,Power Anklet,40000,YES (in Gen 3),Locks Spe,wild / Market / clan Registry
+3,C3,Dratini (Gen 3 child),Any,Adamant,31 Atk/HP/Spe,Everstone,15000,YES (in Gen 4),Produced by Gen 3,Gen 3 egg (70000/egg)
+4,P4,Ditto,Genderless,Any,31 Def,Power Belt,40000,YES (in Gen 4),Locks Def,wild / Market / clan Registry
+4,C4,Dratini (Gen 4 child),Any,Adamant,31 Atk/HP/Spe/Def,Everstone,15000,YES (in Gen 5),Produced by Gen 4,Gen 4 egg (70000/egg)
+5,P5,Ditto,Genderless,Any,31 SpD,Power Band,40000,YES (in Gen 5),Locks SpD,wild / Market / clan Registry
+5,C5,Dratini (Gen 5 child),Any,Adamant,5x31 (SpA trash),Everstone,15000,YES (in Gen 6),Produced by Gen 5 — a ready 5x31!,Gen 5 egg (70000/egg)
+6,P6,Ditto PERFECT,Genderless,Any,6x31,Power Lens,40000,YES (in Gen 6),The star — makes Gen 6 100% guaranteed (both parents 31 everywhere),clan Registry loan or Market (precious!)
+6,C6,Dratini FINAL,Any,Adamant,6x31 + Dragon Dance,—,0,NO — this is the prize 🎯,Produced by Gen 6 deterministically (1 attempt),Train to lv55 → PERFECT DRAGONITE
+,,Dragonite,—,Adamant,6x31,—,0,—,Ability: Inner Focus · Moves: Dragon Dance / Dragon Claw / Earthquake / Extreme Speed,EVs: 252 Atk / 252 Spe / 4 HP
