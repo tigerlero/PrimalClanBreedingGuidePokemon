@@ -968,6 +968,7 @@ if(currentPage==='breeding'){importPlanFromHash();renderBreedingHistory();}
 setupLabWizard();
 initInstallApp();
 initEventReminders();initDesktopBanner();
+initProfileBackup();
 
 initPoolRegistry();
 document.querySelectorAll('.side-nav a[data-page]').forEach(link=>{
@@ -1513,4 +1514,47 @@ function buildAutoPlan(){
   breedingPlanSteps.push(...result.steps);
   breedingPlanSteps=breedingPlanSteps.slice(-40);saveBreedingPlanSteps();renderBreedingPlan();
   status.innerHTML='✅ Auto-πλάνο: <b>'+result.steps.length+' βήματα</b> ('+goals.map(j=>statNames[j]).join(', ')+') — επιλεγμένο ως το φθηνότερο από όλες τις αλυσίδες του pool. Δες το στο στάδιο 4.';
+}
+
+/* ---------- Profile backup / restore ---------- */
+function BACKUP_KEYS(){return ['primal-breeding-plan-steps','primal-breeding-plan-parents','primal-clan-journal','primal-pvp-team','primal-my-trainer','primal-seen-version','primal-ev-tracker']}
+function initProfileBackup(){
+  const ex=$('backupExportBtn'),im=$('backupImportBtn'),file=$('backupFileInput');
+  if(!ex||!im||!file)return;
+  const hasData=BACKUP_KEYS().some(k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch{return null}});
+  if(hasData)im.hidden=false;
+  ex.addEventListener('click',()=>{
+    const data={app:'primal-order-breeding-compendium',version:1,exported:new Date().toISOString(),data:{}};
+    for(const k of BACKUP_KEYS()){
+      let v=null;
+      try{v=localStorage.getItem(k)||sessionStorage.getItem(k)}catch{}
+      if(v!==null)data.data[k]=v;
+    }
+    if(!Object.keys(data.data).length){showEventToast('💾 Backup','Δεν υπάρχουν αποθηκευμένα δεδομένα ακόμα.');return}
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='primal-order-backup-'+new Date().toISOString().slice(0,10)+'.json';
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    showEventToast('💾 Backup','Κατέβηκε το αρχείο backup — φύλαξέ το ή στείλε το στον νέο σου συσκευή.');
+  });
+  im.addEventListener('click',()=>file.click());
+  file.addEventListener('change',()=>{
+    const f=file.files[0];if(!f)return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const parsed=JSON.parse(reader.result);
+        if(parsed.app!=='primal-order-breeding-compendium'||!parsed.data)throw new Error('μη αναγνωρίσιμο αρχείο');
+        let applied=0;
+        for(const [k,v] of Object.entries(parsed.data)){
+          if(!BACKUP_KEYS().includes(k))continue;
+          try{localStorage.setItem(k,v);applied++}catch{}
+        }
+        if(!applied)throw new Error('κανένα έγκυρο δεδομένο');
+        if(confirm('Επαναφέρθηκαν '+applied+' κατηγορίες δεδομένων.\n\nOK: Φόρτωση ξανά της σελίδας για να ενεργοποιηθούν\nCancel: Άκυρο'))location.reload();
+      }catch(e){showEventToast('↩️ Επαναφορά','Σφάλμα: '+e.message)}
+      file.value='';
+    };
+    reader.readAsText(f);
+  });
 }
