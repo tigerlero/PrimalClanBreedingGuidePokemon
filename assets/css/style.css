@@ -524,3 +524,9 @@ body[data-page="rules"] .page-content section a{color:var(--cyan)}
 .iv31-chip{min-width:64px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#0d1626;color:var(--muted);font:800 13px/1 inherit;cursor:pointer;transition:all .15s}
 .iv31-chip:hover{border-color:#2a5a72;color:var(--cyan)}
 .iv31-chip.on{background:#0f2b1f;border-color:#4fc98a;color:var(--green);box-shadow:0 0 10px #8ce5b055}
+/* Monte Carlo panel */
+.mc-result{margin-top:12px}
+.mc-hist{display:flex;align-items:flex-end;gap:7px;height:140px;margin:14px 0 4px;padding:0 4px}
+.mc-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
+.mc-bar{width:100%;max-width:56px;background:linear-gradient(180deg,var(--cyan),#2a7c96);border-radius:6px 6px 2px 2px;transition:height .3s ease}
+.mc-col small{color:var(--muted);font-size:10.5px;white-space:nowrap}

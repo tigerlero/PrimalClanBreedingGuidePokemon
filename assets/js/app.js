@@ -681,6 +681,8 @@ function ensurePlanExtras(){
   if(!result){result=document.createElement('div');result.id='planResult';result.className='card';result.style.display='none';tree.after(result)}
   let charts=$('planCharts');
   if(!charts){charts=document.createElement('div');charts.id='planCharts';charts.className='card';charts.style.display='none';result.after(charts)}
+  let mc=$('monteCarloPanel');
+  if(!mc){mc=document.createElement('div');mc.id='monteCarloPanel';mc.className='card';mc.innerHTML='<h3>🎲 Monte Carlo — «πόσο θα με κοστίσει;»</h3><p class="muted">Προσομοιώνει 10.000 πραγματικά κύκλους breeding για το ζευγάρι του σταδίου 3: 3 IVs κληρονομούνται τυχαία, τα υπόλοιπα βγαίνουν μέσος όρος, Power items και Everstone μπαίνουν στη μάχη. Σου δείχνει κατανομή, όχι μόνο μέση τιμή.</p><button type="button" class="action-btn" id="runMonteCarlo">🎲 Τρέξε 10.000 κύκλους</button><div id="mcResult" class="mc-result"></div>';charts.after(mc);$('runMonteCarlo').addEventListener('click',runMonteCarlo)}
   if(!tree.querySelector('.plan-tree-controls')){
     const ctl=document.createElement('div');ctl.className='plan-tree-controls';
     ctl.innerHTML='<h3>Δέντρο αναπαραγωγής</h3><div class="plan-tree-zoom"><button type="button" class="secondary-btn" id="treeZoomOut" aria-label="Zoom out">−</button><button type="button" class="secondary-btn" id="treeZoomReset">100%</button><button type="button" class="secondary-btn" id="treeZoomIn" aria-label="Zoom in">+</button></div>';
@@ -1034,4 +1036,61 @@ function openInstallModal(isIOS){
   </div>`;
   m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('install-close'))m.remove()});
   document.body.append(m);
+}
+function runMonteCarlo(){
+  const box=$('mcResult');if(!box)return;
+  const a=parentPool[+$('chosenA').value],b=parentPool[+$('chosenB').value];
+  if(!a||!b||!canBreedPair(a,b)){box.innerHTML='<p class="muted">Διάλεξε έγκυρο ζευγάρι στο στάδιο 3 πρώτα.</p>';return}
+  const goals=[...document.querySelectorAll('[data-goal-stat]:checked')].map(el=>Number(el.dataset.goalStat));
+  if(!goals.length){box.innerHTML='<p class="muted">Διάλεξε τουλάχιστον έναν στόχο-IV στο στάδιο 1.</p>';return}
+  for(const st of goals){
+    const forced=a.powerStat===st?a:b.powerStat===st?b:null;
+    const can=forced?(forced.ivs[st]===31):(a.ivs[st]===31||b.ivs[st]===31);
+    if(!can){box.innerHTML='<p class="warning">Αδύνατο: κανένας γονέας δεν έχει 31 στο <b>'+statNames[st]+'</b>. Χωρίς 31 σε γονέα (ή Power item με 31), το αυγό δεν μπορεί να το αποκτήσει.</p>';return}
+  }
+  const needNature=a.nature||b.nature;
+  const natureP=!needNature?1:(num('useEverstone')?1:0.5);
+  const perAttempt=planCostPerAttempt(a,b);
+  const TRIALS=10000,MAX_ATTEMPTS=2000;
+  const withPower=a.powerStat>=0||b.powerStat>=0;
+  const ivOf=(p,j)=>p.ivs[j]??0;
+  const results=new Array(TRIALS);let failed=0;
+  for(let t=0;t<TRIALS;t++){
+    let attempts=0,ok=false;
+    while(attempts<MAX_ATTEMPTS){
+      attempts++;
+      const stats=[0,1,2,3,4,5];
+      for(let j=5;j>0;j--){const k=Math.floor(Math.random()*(j+1));const tmp=stats[j];stats[j]=stats[k];stats[k]=tmp}
+      const inherited=stats.slice(0,3);
+      const egg=new Array(6);
+      for(let j=0;j<6;j++){
+        if(a.powerStat===j)egg[j]=ivOf(a,j);
+        else if(b.powerStat===j)egg[j]=ivOf(b,j);
+        else if(inherited.includes(j))egg[j]=Math.random()<0.5?ivOf(a,j):ivOf(b,j);
+        else egg[j]=Math.floor((ivOf(a,j)+ivOf(b,j))/2);
+      }
+      const natureOk=!needNature||Math.random()<natureP;
+      if(natureOk&&goals.every(st=>egg[st]===31)){ok=true;break}
+    }
+    if(ok)results[t]=attempts;else{results[t]=MAX_ATTEMPTS;failed++}
+  }
+  if(failed>TRIALS/100){box.innerHTML='<p class="warning">Με αυτούς τους γονείς σχεδόν κανένα αυγό δεν τα καταφέρνει (απέτυχαν '+failed+' από '+TRIALS+' προσομοιώσεις — μάλλον κάποιον στόχο τον εξυπηρετεί μόνο ο μέσος όρος με μη-31 γονέα). Στήσε 31s στους στόχους.</p>';return}
+  const sorted=results.slice().sort((x,y)=>x-y);
+  const q=p=>sorted[Math.min(TRIALS-1,Math.floor(p*TRIALS))];
+  const mean=sorted.reduce((s2,v)=>s2+v,0)/TRIALS;
+  const buckets=[['1',v=>v===1],['2',v=>v===2],['3',v=>v===3],['4',v=>v===4],['5',v=>v===5],['6–10',v=>v>=6&&v<=10],['11–20',v=>v>=11&&v<=20],['21–50',v=>v>=21&&v<=50],['51–100',v=>v>=51&&v<=100],['100+',v=>v>100]];
+  const counts=buckets.map(([,f])=>results.filter(f).length);
+  const maxCount=Math.max.apply(null,counts.concat([1]));
+  const pAttempt=1/mean;
+  const hist='<div class="mc-hist">'+buckets.map(([label],i)=>'<div class="mc-col"><div class="mc-bar" style="height:'+Math.max(4,Math.round(counts[i]/maxCount*110))+'px" title="'+counts[i]+' από '+TRIALS+' ('+(counts[i]/100).toFixed(1)+'%)"></div><small>'+label+'</small></div>').join('')+'</div>';
+  const tiles='<div class="plan-stat-tiles">'
+    +'<div class="stat-tile"><b>'+q(0.5).toLocaleString('el-GR')+'</b><small>κύκλοι (median)</small></div>'
+    +'<div class="stat-tile"><b>'+Math.round(mean).toLocaleString('el-GR')+'</b><small>κύκλοι (μέσος όρος)</small></div>'
+    +'<div class="stat-tile"><b>'+q(0.9).toLocaleString('el-GR')+'</b><small>p90 κύκλοι</small></div>'
+    +'<div class="stat-tile"><b>'+Math.round(mean*perAttempt).toLocaleString('el-GR')+' ₽</b><small>αναμενόμενο κόστος</small></div>'
+    +'<div class="stat-tile"><b>'+Math.round(q(0.9)*perAttempt).toLocaleString('el-GR')+' ₽</b><small>p90 κόστος</small></div></div>';
+  const luck=sorted[Math.floor(0.1*TRIALS)];
+  box.innerHTML='<p><b>'+TRIALS.toLocaleString('el-GR')+'</b> προσομοιώσεις'+(needNature?' · Nature '+(natureP===1?'εγγυημένο (Everstone)': '50% χωρίς Everstone'):'')+(withPower?' · <span class="tag">με Power item — η αναλυτική πιθανότητα δεν υπολογίζει εδώ, το MC ναι</span>':'')+'</p>'
+    +tiles+hist
+    +'<p class="muted">Πιθανότητα επιτυχίας ανά κύκλο: ~'+(pAttempt*100).toFixed(1)+'% · στο 10% της τύχης τα καταφέρνεις σε '+luck+' κύκλους ('+(luck*perAttempt).toLocaleString('el-GR')+' ₽). Κόστος/κύκλος: '+perAttempt.toLocaleString('el-GR')+' ₽. Η κατανομή δείχνει πόσο «λαχτάρα» έχει το breeding — τα p90/p95 σου λένε πόσα να έχεις έτοιμα.</p>';
 }
