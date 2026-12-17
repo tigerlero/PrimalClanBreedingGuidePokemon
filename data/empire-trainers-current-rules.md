@@ -31,6 +31,7 @@
 - An Egg receives three IVs from its parents; the remaining three are the average of both parents' values. Power items lock their matching IV.
 - Current rule: Power items always pass that IV (update 0.37.17). This supersedes update 0.37.15's temporary 95% chance.
 - Everstone passes the parent's Nature. Parents belonging to different trainers make a shiny six times more likely (official guide).
+- Gender fee (choosing the child's sex): live price 0.37.50 is ₽35,000 per player report — the old official-guide tiers (₽12,000 for 50/50 up to ₽60,000 for rare 87.5/12.5) no longer match live pricing. Verify at the Day Care before budgeting.
 - Breeding costs ₽15,000 regardless of the parents' natural perfect IVs (update 0.36.64, superseding 0.36.62's temporary scaling price). Power items cost ₽40,000 and Everstone costs ₽15,000 at the Breeder (official guide). Other confirmed sources: Clan Mart — Power item 60 Clan Tokens, Everstone 30; Battle Tower — Power item 176 BP, Everstone 11 BP.
 - Because both parents stay with the Breeder along with their held items, the calculator charges held-item prices on every attempt, not once.
 - A Bottle Cap costs 40 Hunter Seals and ₽75,000 to apply. It makes one selected stat count as IV 31 for that creature only; capped IVs do not pass to Eggs. Use requires level 50+, at most two Caps per creature, and no more than four perfect stats total. A capped creature is trade-locked for seven days; capped IVs show the ⛭ mark (official guide).

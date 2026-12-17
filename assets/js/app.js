@@ -869,7 +869,7 @@ function renderBreedingPlan(){
     if(skews.length){
       const skewNote=document.createElement('p');skewNote.className='plan-consumption';
       const desc=r=>r==='87.5M'?'87.5% αρσενικό':r==='100M'?'100% αρσενικό':r==='100F'?'100% θηλυκό':r==='D-only'?' genderless — μόνο Ditto':'τραβηγμένο ratio';
-      skewNote.innerHTML='⚖ Ποσοστό φύλου είδους: <b>'+[...new Set(skews)].map(desc).join(' · ')+'</b> — σε στρεβλό ratio η «επιλογή φύλου» στο παιχνίδι κοστίζει συνήθως περισσότερο από το flat ₽12.000 που υποθέτουμε (κάνει η ίδια η αλυσίδα λιγότερο φθηνή απ’ ό,τι γράφει εδώ). Το επίσημο εργαλείο το υπολογίζει ακριβώς.';
+      skewNote.innerHTML='⚖ Ποσοστό φύλου είδους: <b>'+[...new Set(skews)].map(desc).join(' · ')+'</b> — σε στρεβλό ratio η «επιλογή φύλου» στο παιχνίδι κοστίζει συνήθως περισσότερο από το flat ₽35.000 που υποθέτουμε (ζωντανή τιμή 0.37.50 — αναφορά παίκτη) (κάνει η ίδια η αλυσίδα λιγότερο φθηνή απ’ ό,τι γράφει εδώ). Το επίσημο εργαλείο το υπολογίζει ακριβώς.';
       card.append(skewNote);
     }
     if(check){
@@ -1405,8 +1405,8 @@ function buildAutoPlan(){
         if(!canBreedPair(work,cand)){
           const wM=canBreedPair({...work,gender:'male'},{...cand,gender:'female'});
           const wF=canBreedPair({...work,gender:'female'},{...cand,gender:'male'});
-          if(wM){cand2={...cand,gender:'female'};genderFee=12000}
-          else if(wF){cand2={...cand,gender:'male'};genderFee=12000}
+          if(wM){cand2={...cand,gender:'female'};genderFee=35000}
+          else if(wF){cand2={...cand,gender:'male'};genderFee=35000}
           else continue;
         }
         const newStats=need.filter(j=>cand2.ivs[j]===31);
@@ -1423,7 +1423,7 @@ function buildAutoPlan(){
       }
       if(!best)return null;
       const workLabel=steps.length?parentLabel(work)+' (ενδιάμεσο αυγό)':parentLabel(work);
-      steps.push({parents:[workLabel,parentLabel(best.donor)],parentData:[snap(work),snap(best.donor)],goals:best.newStats.map(j=>statNames[j]),probability:best.p,perAttempt:best.cost,model:'Auto-plan · '+(best.powerMode?'Power item στο '+statNames[best.newStats[0]]:'χωρίς Power item')+(best.genderFee?' · αγορά φύλου ₽12.000':'')});
+      steps.push({parents:[workLabel,parentLabel(best.donor)],parentData:[snap(work),snap(best.donor)],goals:best.newStats.map(j=>statNames[j]),probability:best.p,perAttempt:best.cost,model:'Auto-plan · '+(best.powerMode?'Power item στο '+statNames[best.newStats[0]]:'χωρίς Power item')+(best.genderFee?' · αγορά φύλου ₽35.000':'')});
       used.add(best.cand.index);
       const eggSpecies=work.id===132?best.cand.id:work.id;
       work={...work,id:eggSpecies,gender:flip(best.donor.gender),powerStat:-1,ivs:work.ivs.map((v,j)=>best.allStats.includes(j)?31:v)};
@@ -1455,7 +1455,7 @@ function buildAutoPlan(){
 
 /* Gender-ratio awareness — η γνώση που «κλέψαμε» από τον επίσημο Σχεδιαστή (0.37.42):
    το παιχνίδι ξέρει το φυλετικό ratio του είδους και το κόστος επιλογής φύλου
-   ποικίλλει. Flat ₽12.000 είναι εκτίμηση για 50/50· σε στρεβλά ratios το πραγματικό
+   ποικίλλει. Flat ₽35.000 είναι εκτίμηση (ζωντανή τιμή 0.37.50)· σε στρεβλά ratios το πραγματικό
    κόστος είναι συνήθως υψηλότερο. */
 const GENDER_SKEW={ '87.5M':['Chikorita','Bayleef','Meganium','Cyndaquil','Quilava','Typhlosion','Totodile','Croconaw','Feraligatr','Treecko','Grovyle','Sceptile','Torchic','Combusken','Blaziken','Mudkip','Marshtomp','Swampert','Turtwig','Grotle','Torterra','Chimchar','Monferno','Infernape','Piplup','Prinplup','Empoleon','Eevee','Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Leafeon','Glaceon','Riolu','Lucario','Omanyte','Omastar','Kabuto','Kabutops','Aerodactyl','Lileep','Cradily','Anorith','Armaldo','Cranidos','Rampardos','Shieldon','Bastiodon','Relicanth','Bagon','Shelgon','Salamence','Gible','Gabite','Garchomp'],
   '87.5M':['Combee'],

@@ -1,4 +1,4 @@
-const CACHE='primal-order-v4';
+const CACHE='primal-order-v5';
 const CORE=[
   'index.html','ev-training.html','shiny-hunting.html','breeding-lab.html','egg-moves.html','guide.html','mmo-tools.html','pokedex.html','empire-trainers.html',
   'assets/css/style.css','assets/js/app.js','assets/js/egg-moves.js','assets/js/ev-training.js','assets/js/shiny-hunting.js','assets/js/shared.js','assets/js/global-search.js','assets/js/empire-updates.js','assets/js/pvp-builds.js',

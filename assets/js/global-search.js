@@ -46,7 +46,7 @@
     {t:'Dusk Ball / Quick Ball / Oval Stone / Razor Claw',s:'Σφαιρίδια & πέτρες εξέλιξης',href:'empire-trainers.html#costs',k:'dusk quick ball oval stone razor claw εξέλιξη',ic:'💎',g:'Αντικείμενο'},
     {t:'Leftovers / Choice (Band/Scarf/Specs)',s:'Held items · Κατάστημα PvP',href:'empire-trainers.html#costs',k:'leftovers choice band scarf specs held',ic:'💎',g:'Αντικείμενο'},
     {t:'Breeding fee — ₽15.000 ανά αυγό',s:'Κόστος εκκόλαψης στο Day Care',href:'guide.html#items',k:'breeding fee αυγό κόστος 15000 day care',ic:'₽',g:'Κόστος'},
-    {t:'Gender fee — ₽12.000 (αυτόματο)',s:'Όταν ζητάς συγκεκριμένο φύλο',href:'guide.html#items',k:'gender fee φύλο 12000 αρσενικό θηλυκό',ic:'₽',g:'Κόστος'},
+    {t:'Gender fee — ₽35.000 (αυτόματο, τιμή 0.37.50)',s:'Όταν ζητάς συγκεκριμένο φύλο',href:'guide.html#items',k:'gender fee φύλο 35000 αρσενικό θηλυκό',ic:'₽',g:'Κόστος'},
     {t:'Move Tutor — ₽250.000',s:'Ειδικές κινήσεις',href:'guide.html#moves',k:'tutor 250000 κίνηση δάσκαλος',ic:'₽',g:'Κόστος'},
     {t:'Togepi αυγό δώρου',s:'Κανονικές shiny πιθανότητες (0.30.79)',href:'shiny-hunting.html#shiny-guide',k:'togepi αυγό δώρο gift',ic:'🥚',g:'Δώρα'},
     {t:'EV berries / χυμοί',s:'Μείωση EV (κατηγορίες)',href:'ev-training.html#rules',k:'ev berry μούρα μειωση hondew kelpsy qualot grepa tamato pauk',ic:'⚡',g:'EV'},
