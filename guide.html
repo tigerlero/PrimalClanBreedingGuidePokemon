@@ -260,7 +260,7 @@
 <p class="muted">Το παιχνίδι απέκτησε <a href="https://empiretrainers.com/tools/breeding" target="_blank" rel="noopener">επίσημο εργαλείο</a> στα Εργαλεία του site. Του δώσαμε προσομοίωση αλγόριθμου: memoized bitmask solver (≤8 δικά σου Pokémon, φύλο/nature/HA ως στόχοι, κόστος με gender-ratio ανά είδος, share URL, zoomable δέντρο, shopping list, EL/EN). Ανταγωνιστική σύγκριση:</p>
 <table><thead><tr><th>Χαρακτηριστικό</th><th>Επίσημο</th><th>Breeding Lab</th></tr></thead><tbody>
 <tr><td>Αναζήτηση βέλτιστης αλυσίδας</td><td>✅ Καλύτερο — πλήρης memoized solver σε bitmask καταστάσεις</td><td>🟡 Backtracking πάνω σε όλες τις αλυσίδες του pool (φθηνότερη από κάθε start)</td></tr>
-<tr><td>Gender ratio ανά είδος (87.5♂ starters κ.λπ.)</td><td>✅ Το γνωρίζει</td><td>🟡 Flat ₽35.000 (ζωντανή τιμή) + προειδοποίηση όταν το είδος είναι στρεβλό (πίνακας κάτω)</td></tr>
+<tr><td>Gender ratio ανά είδος (87.5♂ starters κ.λπ.)</td><td>✅ Το γνωρίζει</td><td>🟡 Tiered fees (12k/25k/60k ανά ratio) + προειδοποίηση όταν το είδος είναι στρεβλό (πίνακας κάτω)</td></tr>
 <tr><td>Nature &amp; Hidden Ability ως στόχοι πλάνου</td><td>✅ Ναι</td><td>🟡 Nature/HA φαίνονται στους parents, δεν είναι στόχοι engine</td></tr>
 <tr><td>Monte Carlo (10.000 δοκιμές, median/p90/histogram)</td><td>❌</td><td>✅ <b>Μόνο εμείς</b> — δουλεύει και με Power items όπου η αναλυτική επιστρέφει null</td></tr>
 <tr><td>Ζωντανά γραφήματα (donut, μπάρες κόστους, μήτρα στόχων)</td><td>❌</td><td>✅ <b>Μόνο εμείς</b></td></tr>
@@ -284,7 +284,7 @@
 </section>
 
 <section id="mmo-costs"><h2>09 · MMO Breeding Costs & Budget</h2>
-<p>Υπολόγισε το συνολικό κόστος breeding στο MMO. Ο Κτηνοτρόφος δείχνει ₽40.000 ανά Power Item και ₽15.000 ανά Everstone — και επειδή οι δύο γονείς μένουν σε αυτόν για πάντα μαζί με τα items τους, κάθε attempt χρεώνει ξανά τα held items. Επιλογή φύλου: <b>ζωντανή τιμή 0.37.50 ≈ ₽35.000</b> (αναφορά παίκτη — επιβεβαίωσε στο Day Care πριν υπολογίσεις· ο παλιός official guide ανέφερε βαθμίδες ₽12.000 για 50/50 έως ₽60.000 για σπάνιο φύλο 87.5/12.5).</p><div class="callout"><b>Shiny tip:</b> γονείς από δύο διαφορετικούς εκπαιδευτές κάνουν το shiny 6× πιο πιθανό (official guide). Χρήσιμο στο chain breeding: μοιράστε τα ζευγαρώματα σε δύο accounts — αφού κάθε σύζευξη καταναλώνει τους γονείς της, κάθε βήμα μπορεί να γίνει σε άλλον trainer χωρίς επιπλέον κόστος OT.
+<p>Υπολόγισε το συνολικό κόστος breeding στο MMO. Ο Κτηνοτρόφος δείχνει ₽40.000 ανά Power Item και ₽15.000 ανά Everstone — και επειδή οι δύο γονείς μένουν σε αυτόν για πάντα μαζί με τα items τους, κάθε attempt χρεώνει ξανά τα held items. Επιλογή φύλου (official guide + επίσημο εργαλείο): <b>₽12.000 για 50/50</b> · ₽20.000/₽35.000 για 75/25 · ₽25.000/₽60.000 για 87.5/12.5 (συχνό/σπάνιο — το σπάνιο φύλο κοστίζει πάντα περισσότερο).</p><div class="callout"><b>Shiny tip:</b> γονείς από δύο διαφορετικούς εκπαιδευτές κάνουν το shiny 6× πιο πιθανό (official guide). Χρήσιμο στο chain breeding: μοιράστε τα ζευγαρώματα σε δύο accounts — αφού κάθε σύζευξη καταναλώνει τους γονείς της, κάθε βήμα μπορεί να γίνει σε άλλον trainer χωρίς επιπλέον κόστος OT.
 <div class="grid">
 <div class="card"><h3>Κόστη ανά breeding</h3>
 <label>Power Item (Pokéyen ₽)</label><input id="costIv" type="number" min="0" step="1" value="40000">

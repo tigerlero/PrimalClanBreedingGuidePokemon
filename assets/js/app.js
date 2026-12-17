@@ -869,7 +869,7 @@ function renderBreedingPlan(){
     if(skews.length){
       const skewNote=document.createElement('p');skewNote.className='plan-consumption';
       const desc=r=>r==='87.5M'?'87.5% αρσενικό':r==='100M'?'100% αρσενικό':r==='100F'?'100% θηλυκό':r==='D-only'?' genderless — μόνο Ditto':'τραβηγμένο ratio';
-      skewNote.innerHTML='⚖ Ποσοστό φύλου είδους: <b>'+[...new Set(skews)].map(desc).join(' · ')+'</b> — σε στρεβλό ratio η «επιλογή φύλου» στο παιχνίδι κοστίζει συνήθως περισσότερο από το flat ₽35.000 που υποθέτουμε (ζωντανή τιμή 0.37.50 — αναφορά παίκτη) (κάνει η ίδια η αλυσίδα λιγότερο φθηνή απ’ ό,τι γράφει εδώ). Το επίσημο εργαλείο το υπολογίζει ακριβώς.';
+      skewNote.innerHTML='⚖ Ποσοστό φύλου είδους: <b>'+[...new Set(skews)].map(desc).join(' · ')+'</b> — σε στρεβλό ratio η «επιλογή φύλου» στο παιχνίδι κοστίζει συνήθως περισσότερο από τη βαθμίδα του ratio σου (12k για 50/50 έως 60k για σπάνιο φύλο — επίσημο εργαλείο) (κάνει η ίδια η αλυσίδα λιγότερο φθηνή απ’ ό,τι γράφει εδώ). Το επίσημο εργαλείο το υπολογίζει ακριβώς.';
       card.append(skewNote);
     }
     if(check){
@@ -1405,8 +1405,11 @@ function buildAutoPlan(){
         if(!canBreedPair(work,cand)){
           const wM=canBreedPair({...work,gender:'male'},{...cand,gender:'female'});
           const wF=canBreedPair({...work,gender:'female'},{...cand,gender:'male'});
-          if(wM){cand2={...cand,gender:'female'};genderFee=35000}
-          else if(wF){cand2={...cand,gender:'male'};genderFee=35000}
+          // tiered official-guide pricing: 50/50 → 12k · 75/25 → 20k/35k · 87.5/12.5 → 25k/60k (rare gender costs more)
+          const skew=speciesSkew(work.id);
+          const tier=(common,rare)=>skew==='87.5M'?(work.gender==='female'?rare:common):12000;
+          if(wM){cand2={...cand,gender:'female'};genderFee=skew?tier(25000,60000):12000}
+          else if(wF){cand2={...cand,gender:'male'};genderFee=skew?tier(25000,60000):12000}
           else continue;
         }
         const newStats=need.filter(j=>cand2.ivs[j]===31);
@@ -1423,7 +1426,7 @@ function buildAutoPlan(){
       }
       if(!best)return null;
       const workLabel=steps.length?parentLabel(work)+' (ενδιάμεσο αυγό)':parentLabel(work);
-      steps.push({parents:[workLabel,parentLabel(best.donor)],parentData:[snap(work),snap(best.donor)],goals:best.newStats.map(j=>statNames[j]),probability:best.p,perAttempt:best.cost,model:'Auto-plan · '+(best.powerMode?'Power item στο '+statNames[best.newStats[0]]:'χωρίς Power item')+(best.genderFee?' · αγορά φύλου ₽35.000':'')});
+      steps.push({parents:[workLabel,parentLabel(best.donor)],parentData:[snap(work),snap(best.donor)],goals:best.newStats.map(j=>statNames[j]),probability:best.p,perAttempt:best.cost,model:'Auto-plan · '+(best.powerMode?'Power item στο '+statNames[best.newStats[0]]:'χωρίς Power item')+(best.genderFee?' · αγορά φύλου ₽'+best.genderFee.toLocaleString('el-GR'):'')});
       used.add(best.cand.index);
       const eggSpecies=work.id===132?best.cand.id:work.id;
       work={...work,id:eggSpecies,gender:flip(best.donor.gender),powerStat:-1,ivs:work.ivs.map((v,j)=>best.allStats.includes(j)?31:v)};
