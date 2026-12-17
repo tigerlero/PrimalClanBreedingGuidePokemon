@@ -17,13 +17,13 @@
 ΑΠΟΘΕΜΑ,S16,Dratini,Αρσενικό,Adamant,31 SpA,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής,άγριο/Market,~0-50000
 ΑΠΟΘΕΜΑ,S17,Dratini,Αρσενικό,Adamant,31 SpD,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής,άγριο/Market,~0-50000
 ΑΠΟΘΕΜΑ,S18,Dratini,Αρσενικό,Adamant,31 Spe,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής,άγριο/Market,~0-50000
-ΑΠΟΘΕΜΑ,S19,Dratini,Θηλυκό,Adamant,31 HP,5,Everstone (όταν breed),Εφεδρικές μητέρες — το αυγό βγαίνει από αυτές,άγριο/Market,~0-50000
-ΑΠΟΘΕΜΑ,S20,Dratini,Θηλυκό,Adamant,31 Atk,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
-ΑΠΟΘΕΜΑ,S21,Dratini,Θηλυκό,Adamant,31 Def,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
-ΑΠΟΘΕΜΑ,S22,Dratini,Θηλυκό,Adamant,31 SpA,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
-ΑΠΟΘΕΜΑ,S23,Dratini,Θηλυκό,Adamant,31 SpD,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
-ΑΠΟΘΕΜΑ,S24,Dratini,Θηλυκό,Adamant,31 Spe,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
-ΑΠΟΘΕΜΑ,SUM,ΣΥΝΟΛΟ ΑΠΟΘΕΜΑΤΟΣ,—,—,—,150,—,60 Ditto + 30 Gyarados ♂ + 30 Dratini ♂ + 30 Dratini ♀,—,—
+ΑΠΟΘΕΜΑ,S19,Dratini,Θηλυκό,Adamant,31 HP,10,Everstone (όταν breed),Εφεδρικές μητέρες — το αυγό βγαίνει από αυτές,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S20,Dratini,Θηλυκό,Adamant,31 Atk,10,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S21,Dratini,Θηλυκό,Adamant,31 Def,10,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S22,Dratini,Θηλυκό,Adamant,31 SpA,10,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S23,Dratini,Θηλυκό,Adamant,31 SpD,10,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S24,Dratini,Θηλυκό,Adamant,31 Spe,10,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,SUM,ΣΥΝΟΛΟ ΑΠΟΘΕΜΑΤΟΣ,—,—,—,180,—,60 Ditto + 30 Gyarados ♂ + 30 Dratini ♂ + 60 Dratini ♀,—,—
 ΓΕΝΙΑ 1,PG,Gyarados,Αρσενικό,Οποιοδήποτε,κανένα υποχρεωτικό,1,— (χωρίς item),DD δότης — μαθαίνει Dragon Dance στο lv 44 (Magikarp → leveling). Water 2/Dragon = συμβατός. Το DD περνάει στο αυγό γιατί είναι egg move της Dratini,Magikarp catch + leveling σε 44 — δωρεάν,0
 ΓΕΝΙΑ 1,F0,Dratini,ΘΗΛΥΚΑ (από το απόθεμα S13-S24),Adamant,κανένα υποχρεωτικό,Everstone,15000,Το αυγό είναι πάντα του είδους της μητέρας — ΜΙΑ θηλυκή αρκεί για να μπει το DD στην αρσενική γραμμή,από το απόθεμα,0
 ΓΕΝΙΑ 1,C1,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,Dragon Dance + τύχη,Everstone,15000,Παράγεται από Γ1 — έχει DD (ντετερμινιστικό πέρασμα). Από εδώ και πέρα ΟΛΑ αρσενικά × Ditto,αυγό Γ1 (42000/αυγό · median 1-2 attempts),84000
