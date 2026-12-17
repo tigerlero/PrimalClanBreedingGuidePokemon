@@ -2,9 +2,9 @@
 
 - Game name: Project Empire. The official site itself is branded "Project Empire" (page titles, logo, `dl/ProjectEmpire.zip`); the older "Empire Trainers" naming survives only in the domain name and older references. Both refer to the same game.
 - Retrieved: 2026-12-16 (updates re-checked against `https://empiretrainers.com/api/updates`: 367 versions; the 351 previously archived versions are identical except three releases — 0.30.84, 0.30.93, 0.30.95 — where the official text was later reworded, e.g. the Hidden Ability inheritance 60% figure and Shiny Charm percentages were removed upstream; the current API wording is authoritative)
-- Current game version: 0.37.46
+- Current game version: 0.37.50
 - Official sources: https://empiretrainers.com/guide and https://empiretrainers.com/updates
-- Offline update history: `empire-trainers-updates.json` and `assets/js/empire-updates-data.js` (367 releases, v0.27.0–v0.37.46)
+- Offline update history: `empire-trainers-updates.json` and `assets/js/empire-updates-data.js` (371 releases, v0.27.0–v0.37.50)
 - The current official guide and latest applicable update take precedence over older release notes.
 
 ## Battle rules and learnsets
@@ -43,12 +43,12 @@
 
 ## Event schedule (Greek time, from the official guide)
 
-- Route Boss: 7× daily at 00:15, 04:15, 05:20, 07:15, 10:15, 16:15, 19:15 (the 14:15 slot was removed in 0.37.45; Sunday's first boss spawns at 01:05 after sieges). Stays up to 20 minutes; 15-minute warning via game/Discord/phone. Since 0.37.34 Kanto runs 18 different bosses on a weekly program — every time slot has its own boss with its own name, location and drops (official wiki /wiki/daily).
+- Route Boss: 7× daily with day-specific hours since 0.37.50 («Route Bosses are back during the day»): Mon/Tue/Thu/Fri 00:15, 04:15, 05:20, 07:15, 12:00, 14:30, 19:15 · Wed 00:15, 04:15, 05:20, 07:15, 11:30, 13:00, 14:30 · Sat 00:15, 04:15, 05:20, 07:15, 08:30, 11:15, 14:30 · Sun 01:05, 04:15, 05:20, 06:20, 07:15, 08:30, 11:15. Stays up to 20 minutes; 15-minute warning via game/Discord/phone. Since 0.37.34 Kanto runs 18 different bosses on a weekly program — every time slot has its own boss with its own name, location and drops (official wiki /wiki/daily).
 - Tournaments (sign-ups open 24h before, need 2+ hours played, starts with 4+ online, cap 64): Wednesday 21:00 Standard, Saturday 21:00 Ubers, Sunday 21:00 Standard.
 - Catch the Starters!: Wednesday/Saturday/Sunday at 19:40 for 60 minutes; rewards go to the top 3 catches scored by IV, HP and level.
 - Clan war sieges: Saturday 23:00–01:00 Greek time (0.37.46 wiki); clan war ends Sunday 23:00 and neutral cities are decided then.
-- Other dailies (0.37.46 wiki): King of the Plateau (Indigo Plateau, 10.000₽ challenge, Lv50 Ranked rules) Mon/Tue/Thu/Fri 21:00, Wed 23:00, Sat/Sun 12:10; Last Man Standing Mon/Tue/Thu/Fri 20:00 (sign-up 19:50); Double EXP daily 02:00–03:00 and 17:00–18:00; Bug Catching Contest Mon/Wed/Fri 03:05 and Tue/Thu/Sat/Sun 18:10; Fishing Contest opposite days.
-- Treasure Hunt: given fixed own times in 0.37.42 but removed from the daily schedule entirely in 0.37.45 — no fixed slots as of 0.37.46, don't schedule reminders for it.
+- Other dailies (0.37.50 wiki): King of the Plateau (Indigo Plateau, 10.000₽ challenge, Lv50 Ranked rules) Mon/Tue/Thu/Fri 21:00, Wed 23:00, Sat 12:10–14:10, Sun 12:10–16:10; Last Man Standing and new 2v2 Tournament (`duo` in daily.json, 0.37.48) ALTERNATE weekly Mon/Tue/Thu/Fri 20:00–20:40; NEW Capture the Flag (`ctf`, 0.37.49): Red vs Blue random teams, Flag Points + Flag Shop, daily 10:00–10:45, 16:15–17:00, 22:05–22:50 (Wed/Sat/Sun evening slot 19:12–19:37); leaving early = no rewards. Double EXP daily 02:00–03:00 and 17:00–18:00; Bug Catching Contest Mon/Wed/Fri 03:05 and Tue/Thu/Sat/Sun 18:10; Fishing Contest opposite days; Starters Wed/Sat/Sun 19:40; PvP Tournaments Wed/Sat/Sun 21:00.
+- Treasure Hunt: removed from the daily schedule in 0.37.45 — still absent in 0.37.50, don't schedule reminders for it.
 - Seasonal events recur yearly: Valentine's 10–16 February (Cerulean/Cianwood), Carnival until Clean Monday. Legendary island events (Southern Island, Birth Island, Navel Rock, Faraway Island, birds, Mewtwo, Johto beasts) open ad-hoc for a few days; ticket/Legend Pass costs 1,000 💎 + 300,000₽; legends are never shiny and can be met once per event.
 
 ## Data provenance

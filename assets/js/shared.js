@@ -39,12 +39,26 @@ function openInstallModal(isIOS){
 
 function showInstallInstructions(){openInstallModal(false)}
 
-const EVENT_LABELS={boss:'Route Boss',dexp:'Διπλό EXP',bug:'Διαγωνισμός Εντόμων',fish:'Διαγωνισμός Ψαρέματος',lms:'Last Man Standing',kop:'Ο Βασιλιάς του Plateau',rare:'Πιάσε τα Starters!',tour:'Τουρνουά PvP'};
+const EVENT_LABELS={boss:'Route Boss',dexp:'Διπλό EXP',bug:'Διαγωνισμός Εντόμων',fish:'Διαγωνισμός Ψαρέματος',lms:'Last Man Standing',kop:'Ο Βασιλιάς του Plateau',rare:'Πιάσε τα Starters!',tour:'Τουρνουά PvP',ctf:'Capture the Flag (Σημαία)',duo:'Τουρνουά 2v2'};
 
+function scheduleDay(S,dow){
+  const matches=S.days.filter(x=>x.dow===dow);
+  if(matches.length<=1)return matches[0];
+  // two-week rotation (LMS week vs 2v2 week) anchored at S.ref = Monday of rotation week A
+  const now=new Date();
+  const monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+  let parity=0;
+  if(Array.isArray(S.ref)&&S.ref.length===3){
+    const ref=new Date(S.ref[0],S.ref[1]-1,S.ref[2]);
+    parity=Math.round((monday-ref)/6048e5);
+    parity=((parity%2)+2)%2;
+  }
+  return matches[Math.min(parity,matches.length-1)];
+}
 function todaysEvents(){
   const S=window.EVENT_SCHEDULE;if(!S)return[];
   const now=new Date();const dow=now.getDay();
-  const day=S.days.find(x=>x.dow===dow);if(!day)return[];
+  const day=scheduleDay(S,dow);if(!day)return[];
   const mm=now.getHours()*60+now.getMinutes();
   const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
   return day.ev.map(e=>({...e,start:toMin(e.s),end:e.e?toMin(e.e):null})).filter(e=>e.start>=mm&&e.start-mm<=240)

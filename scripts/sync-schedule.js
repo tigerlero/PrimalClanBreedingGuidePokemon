@@ -26,7 +26,7 @@ function fetch(url) {
   });
 }
 
-const KLABEL = { boss:'Route Boss', dexp:'Διπλό EXP', bug:'Διαγωνισμός Εντόμων', fish:'Διαγωνισμός Ψαρέματος', lms:'Last Man Standing', kop:'Ο Βασιλιάς του Plateau', rare:'Πιάσε τα Starters!', tour:'Τουρνουά PvP' };
+const KLABEL = { boss:'Route Boss', dexp:'Διπλό EXP', bug:'Διαγωνισμός Εντόμων', fish:'Διαγωνισμός Ψαρέματος', lms:'Last Man Standing', kop:'Ο Βασιλιάς του Plateau', rare:'Πιάσε τα Starters!', tour:'Τουρνουά PvP', ctf:'Capture the Flag (Σημαία)', duo:'Τουρνουά 2v2' };
 
 async function main() {
   const daily = JSON.parse(await fetch('https://empiretrainers.com/wiki/data/daily.json'));
@@ -36,7 +36,7 @@ async function main() {
     dow: day.dow,
     ev: (day.ev || []).map(ev => ({ k: ev.k, label: KLABEL[ev.k] || ev.k, s: ev.s, e: ev.e || '', name: t(ev.n), where: t(ev.w), reg: ev.reg || '' }))
   }));
-  const schedule = { tz: 'Ελλάδα', note: (daily.note || {}).el || '', days };
+  const schedule = { tz: 'Ελλάδα', ref: daily.ref || null, note: (daily.note || {}).el || '', days };
   const scheduleJs = 'window.EVENT_SCHEDULE = ' + JSON.stringify(schedule) + ';\n';
 
   // updates archive: keep existing metadata, refresh versions list when the API responds

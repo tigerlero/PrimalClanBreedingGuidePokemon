@@ -56,7 +56,8 @@
 })();
 
 (()=>{
-  const LABELS={boss:'Route Boss',dexp:'Διπλό EXP',bug:'Διαγωνισμός Εντόμων',fish:'Διαγωνισμός Ψαρέματος',lms:'Last Man Standing',kop:'Ο Βασιλιάς του Plateau',rare:'Πιάσε τα Starters!',tour:'Τουρνουά PvP'};
+  const LABELS={boss:'Route Boss',dexp:'Διπλό EXP',bug:'Διαγωνισμός Εντόμων',fish:'Διαγωνισμός Ψαρέματος',lms:'Last Man Standing',kop:'Ο Βασιλιάς του Plateau',rare:'Πιάσε τα Starters!',tour:'Τουρνουά PvP',ctf:'Capture the Flag (Σημαία)',duo:'Τουρνουά 2v2'};
+  const scheduleDay=(S,dow)=>{const m=S.days.filter(x=>x.dow===dow);if(m.length<=1)return m[0];const now=new Date();const mo=new Date(now);mo.setHours(0,0,0,0);mo.setDate(mo.getDate()-((mo.getDay()+6)%7));let p=0;if(Array.isArray(S.ref)&&S.ref.length===3){const r=new Date(S.ref[0],S.ref[1]-1,S.ref[2]);p=((Math.round((mo-r)/6048e5)%2)+2)%2}return m[Math.min(p,m.length-1)]};
   const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
   const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
@@ -66,11 +67,11 @@
   const now=new Date(),dow=now.getDay();
   const mm=now.getHours()*60+now.getMinutes();
   const fmtDate=off=>{const d=new Date(now);d.setDate(d.getDate()+off);return d.toLocaleDateString('el-GR',{weekday:'short',day:'2-digit',month:'2-digit'})};
-  const day=S.days.find(x=>x.dow===dow);
+  const day=scheduleDay(S,dow);
   const today=day?day.ev.slice().sort((a,b)=>toMin(a.s)-toMin(b.s)):[];
   const next5=[];let idx=dow,off=0;
   while(next5.length<5&&off<8){
-    const d2=S.days.find(x=>x.dow===idx);
+    const d2=scheduleDay(S,idx);
     if(d2)for(const ev of d2.ev.slice().sort((a,b)=>toMin(a.s)-toMin(b.s))){
       if(off===0&&toMin(ev.s)<=mm)continue;
       if(next5.length>=5)break;
