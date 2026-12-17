@@ -1,17 +1,42 @@
-Βήμα,Κωδικός,Είδος,Φύλο,Nature,IVs (31),Held item,Τιμή item,Καταναλώνεται;,Ρόλος / Από πού,Κόστος απόκτησης (εκτίμηση)
-1,PG,Gyarados,Αρσενικό,Οποιοδήποτε,κανένα υποχρεωτικό,— (χωρίς item),0,ΝΑΙ (στο Γ1),"Δότης Dragon Dance — το μαθαίνει στο lv 44 (Magikarp → leveling). Water 2/Dragon = συμβατός. Ζευγαρώνεται με τη θηλυκή Dratini για να περάσει το DD στη γραμμή","Magikarp catch + leveling σε 44 — δωρεάν"
-1,F0,Dratini,ΘΗΛΥΚΑ (η μοναδική που χρειάζεσαι!),Adamant,κανένα υποχρεωτικό,Everstone,15000,ΝΑΙ (στο Γ1),"Το αυγό είναι πάντα του είδους της μητέρας — αυτή η ΜΙΑ θηλυκή είναι ο μόνος δρόμος για να μπει το DD στην αρσενική γραμμή (Gyarados + Ditto θα έδιναν αυγό Gyarados, όχι Dratini)","άγριο / Market / GTS / clan — ~0-50000"
-1,C1,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,Dragon Dance + τύχη,Everstone,15000,ΝΑΙ (στο Γ2),"Παράγεται από Γ1 — έχει DD (ντετερμινιστικό πέρασμα). Από εδώ και πέρα ΟΛΑ αρσενικά + Ditto",αυγό Γ1 (42000/αυγό · median 1-2 attempts)
-2,P1,Ditto,Genderless,Οποιοδήποτε,31 Atk,Power Bracer,40000,ΝΑΙ (στο Γ2),Κλειδώνει το Atk με Power item (κανόνας 0.37.17) — ζευγαρώνεται με το αρσενικό Dratini,"άγριο σπάνιο / Market / clan Registry — βρες 31 Atk"
-2,C2,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 31 Atk + τύχη,Everstone,15000,ΝΑΙ (στο Γ3),Παράγεται από Γ2 — κράτα το παιδί με τα περισσότερα 31,αυγό Γ2 (82000/αυγό · median 2-3 attempts)
-3,P2,Ditto,Genderless,Οποιοδήποτε,31 HP,Power Weight,40000,ΝΑΙ (στο Γ3),Κλειδώνει το HP,άγριο / Market / clan Registry
-3,C3,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 31 Atk + 31 HP,Everstone,15000,ΝΑΙ (στο Γ4),Παράγεται από Γ3,αυγό Γ3 (82000/αυγό)
-4,P3,Ditto,Genderless,Οποιοδήποτε,31 Spe,Power Anklet,40000,ΝΑΙ (στο Γ4),Κλειδώνει το Spe,άγριο / Market / clan Registry
-4,C4,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 31 Atk/HP/Spe,Everstone,15000,ΝΑΙ (στο Γ5),Παράγεται από Γ4,αυγό Γ4 (82000/αυγό)
-5,P4,Ditto,Genderless,Οποιοδήποτε,31 Def,Power Belt,40000,ΝΑΙ (στο Γ5),Κλειδώνει το Def,άγριο / Market / clan Registry
-5,C5,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 31 Atk/HP/Spe/Def,Everstone,15000,ΝΑΙ (στο Γ6),Παράγεται από Γ5,αυγό Γ5 (82000/αυγό)
-6,P5,Ditto,Genderless,Οποιοδήποτε,31 SpD,Power Band,40000,ΝΑΙ (στο Γ6),Κλειδώνει το SpD,άγριο / Market / clan Registry
-6,C6,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 5x31 (SpA trash),Everstone,15000,ΝΑΙ (στο Γ7),Παράγεται από Γ6 — έτοιμο 5x31!,αυγό Γ6 (82000/αυγό)
-7,P6,Ditto ΤΕΛΕΙΟ,Genderless,Οποιοδήποτε,6x31,Power Lens,40000,ΝΑΙ (στο Γ7),Το αστέρι — κάνει τη Γ7 100% εγγυημένη (και οι δύο γονείς 31 παντού),clan Registry δάνειο ή Market (πολύτιμο!)
-7,C7,Dratini ΤΕΛΙΚΟ ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,6x31 + Dragon Dance,—,0,ΟΧΙ — αυτό είναι το βραβείο 🎯,Παράγεται από Γ7 ντετερμινιστικά (1 attempt),Train to lv55 → ΤΕΛΕΙΟ DRAGONITE
-,,Dragonite,ΑΡΣΕΝΙΚΟ,Adamant,6x31,—,0,—,Ability: Inner Focus · Moves: Dragon Dance / Dragon Claw / Earthquake / Extreme Speed · Καθολικός αρσενικός δότης για όλο το Dragon egg group,EVs: 252 Atk / 252 Spe / 4 HP
+Κατηγορία,Κωδικός,Είδος,Φύλο,Nature,IVs (31),Ποσότητα,Held item,Ρόλος / Σημείωση,Κόστος μονάδας (εκτίμηση),Σύνολο (εκτίμηση)
+ΑΠΟΘΕΜΑ,S01,Ditto,Genderless,Οποιοδήποτε,31 HP,10,—,Ασφάλεια: 10 ανά stat — ένα καίγεται ανά αποτυχημένη γενιά,Market/clan/άγριο (σπάνιο),—
+ΑΠΟΘΕΜΑ,S02,Ditto,Genderless,Οποιοδήποτε,31 Atk,10,—,Ασφάλεια — κλειδώνει το Atk (Power Bracer),Market/clan/άγριο (σπάνιο),—
+ΑΠΟΘΕΜΑ,S03,Ditto,Genderless,Οποιοδήποτε,31 Def,10,—,Ασφάλεια — κλειδώνει το Def (Power Belt),Market/clan/άγριο (σπάνιο),—
+ΑΠΟΘΕΜΑ,S04,Ditto,Genderless,Οποιοδήποτε,31 SpA,10,—,Ασφάλεια — κλειδώνει το SpA (Power Lens),Market/clan/άγριο (σπάνιο),—
+ΑΠΟΘΕΜΑ,S05,Ditto,Genderless,Οποιοδήποτε,31 SpD,10,—,Ασφάλεια — κλειδώνει το SpD (Power Band),Market/clan/άγριο (σπάνιο),—
+ΑΠΟΘΕΜΑ,S06,Ditto,Genderless,Οποιοδήποτε,31 Spe,10,—,Ασφάλεια — κλειδώνει το Spe (Power Anklet),Market/clan/άγριο (σπάνιο),—
+ΑΠΟΘΕΜΑ,S07,Gyarados,Αρσενικό,Οποιοδήποτε,31 HP,5,—,DD δότης (lv44) + εφεδρικός δότης IV για τη γραμμή,Magikarp leveling — δωρεάν,0
+ΑΠΟΘΕΜΑ,S08,Gyarados,Αρσενικό,Οποιοδήποτε,31 Atk,5,—,DD δότης + εφεδρικός,Magikarp leveling — δωρεάν,0
+ΑΠΟΘΕΜΑ,S09,Gyarados,Αρσενικό,Οποιοδήποτε,31 Def,5,—,DD δότης + εφεδρικός,Magikarp leveling — δωρεάν,0
+ΑΠΟΘΕΜΑ,S10,Gyarados,Αρσενικό,Οποιοδήποτε,31 SpA,5,—,DD δότης + εφεδρικός,Magikarp leveling — δωρεάν,0
+ΑΠΟΘΕΜΑ,S11,Gyarados,Αρσενικό,Οποιοδήποτε,31 SpD,5,—,DD δότης + εφεδρικός,Magikarp leveling — δωρεάν,0
+ΑΠΟΘΕΜΑ,S12,Gyarados,Αρσενικό,Οποιοδήποτε,31 Spe,5,—,DD δότης + εφεδρικός,Magikarp leveling — δωρεάν,0
+ΑΠΟΘΕΜΑ,S13,Dratini,Αρσενικό,Adamant,31 HP,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής — 5 ανά stat,άγριο/Market — φτηνά + 1/32 ανά stat,~0-50000
+ΑΠΟΘΕΜΑ,S14,Dratini,Αρσενικό,Adamant,31 Atk,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S15,Dratini,Αρσενικό,Adamant,31 Def,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S16,Dratini,Αρσενικό,Adamant,31 SpA,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S17,Dratini,Αρσενικό,Adamant,31 SpD,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S18,Dratini,Αρσενικό,Adamant,31 Spe,5,Everstone (όταν breed),Εφεδρικοί πατέρες γραμμής,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S19,Dratini,Θηλυκό,Adamant,31 HP,5,Everstone (όταν breed),Εφεδρικές μητέρες — το αυγό βγαίνει από αυτές,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S20,Dratini,Θηλυκό,Adamant,31 Atk,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S21,Dratini,Θηλυκό,Adamant,31 Def,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S22,Dratini,Θηλυκό,Adamant,31 SpA,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S23,Dratini,Θηλυκό,Adamant,31 SpD,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,S24,Dratini,Θηλυκό,Adamant,31 Spe,5,Everstone (όταν breed),Εφεδρικές μητέρες,άγριο/Market,~0-50000
+ΑΠΟΘΕΜΑ,SUM,ΣΥΝΟΛΟ ΑΠΟΘΕΜΑΤΟΣ,—,—,—,150,—,60 Ditto + 30 Gyarados ♂ + 30 Dratini ♂ + 30 Dratini ♀,—,—
+ΓΕΝΙΑ 1,PG,Gyarados,Αρσενικό,Οποιοδήποτε,κανένα υποχρεωτικό,1,— (χωρίς item),DD δότης — μαθαίνει Dragon Dance στο lv 44 (Magikarp → leveling). Water 2/Dragon = συμβατός. Το DD περνάει στο αυγό γιατί είναι egg move της Dratini,Magikarp catch + leveling σε 44 — δωρεάν,0
+ΓΕΝΙΑ 1,F0,Dratini,ΘΗΛΥΚΑ (από το απόθεμα S13-S24),Adamant,κανένα υποχρεωτικό,Everstone,15000,Το αυγό είναι πάντα του είδους της μητέρας — ΜΙΑ θηλυκή αρκεί για να μπει το DD στην αρσενική γραμμή,από το απόθεμα,0
+ΓΕΝΙΑ 1,C1,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,Dragon Dance + τύχη,Everstone,15000,Παράγεται από Γ1 — έχει DD (ντετερμινιστικό πέρασμα). Από εδώ και πέρα ΟΛΑ αρσενικά × Ditto,αυγό Γ1 (42000/αυγό · median 1-2 attempts),84000
+ΓΕΝΙΑ 2,P1,Ditto,Genderless,Οποιοδήποτε,31 Atk,1,Power Bracer,Κλειδώνει το Atκ με Power item (κανόνας 0.37.17) — ζευγαρώνεται με το αρσενικό Dratini,από το απόθεμα S02,40000
+ΓΕΝΙΑ 2,C2,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 31 Atκ + τύχη,Everstone,15000,Παράγεται από Γ2 — κράτα το παιδί με τα περισσότερα 31,αυγό Γ2 (82000/αυγό · median 2-3 attempts),205000
+ΓΕΝΙΑ 3,P2,Ditto,Genderless,Οποιοδήποτε,31 HP,1,Power Weight,Κλειδώνει το HP,από το απόθεμα S01,40000
+ΓΕΝΙΑ 3,C3,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 31 Atκ + 31 HP,Everstone,15000,Παράγεται από Γ3,αυγό Γ3 (82000/αυγό),82000
+ΓΕΝΙΑ 4,P3,Ditto,Genderless,Οποιοδήποτε,31 Spe,1,Power Anklet,Κλειδώνει το Spe,από το απόθεμα S06,40000
+ΓΕΝΙΑ 4,C4,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 31 Atκ/HP/Spe,Everstone,15000,Παράγεται από Γ4,αυγό Γ4 (82000/αυγό),82000
+ΓΕΝΙΑ 5,P4,Ditto,Genderless,Οποιοδήποτε,31 Def,1,Power Belt,Κλειδώνει το Def,από το απόθεμα S03,40000
+ΓΕΝΙΑ 5,C5,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 31 Atκ/HP/Spe/Def,Everstone,15000,Παράγεται από Γ5,αυγό Γ5 (82000/αυγό),82000
+ΓΕΝΙΑ 6,P5,Ditto,Genderless,Οποιοδήποτε,31 SpD,1,Power Band,Κλειδώνει το SpD,από το απόθεμα S05,40000
+ΓΕΝΙΑ 6,C6,Dratini ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,DD + 5x31 (SpA trash),Everstone,15000,Παράγεται από Γ6 — έτοιμο 5x31!,αυγό Γ6 (82000/αυγό),82000
+ΓΕΝΙΑ 7,P6,Ditto ΤΕΛΕΙΟ,Genderless,Οποιοδήποτε,6x31,1,Power Lens,Το αστέρι — κάνει τη Γ7 100% εγγυημένη (και οι δύο γονείς 31 παντού),clan Registry δάνειο ή Market (πολύτιμο!),40000
+ΓΕΝΙΑ 7,C7,Dratini ΤΕΛΙΚΟ ΑΡΣΕΝΙΚΟ,Αρσενικό (gender fee 12000),Adamant,6x31 + Dragon Dance,—,0,ΟΧΙ — αυτό είναι το βραβείο 🎯,Παράγεται από Γ7 ντετερμινιστικά (1 attempt),82000
+ΤΕΛΙΚΟ,FIN,Dragonite,ΑΡΣΕΝΙΚΟ,Adamant,6x31,1,— (χωρίς item),Ability: Inner Focus · Moves: Dragon Dance / Dragon Claw / Earthquake / Extreme Speed · Καθολικός αρσενικός δότης για όλο το Dragon egg group,EVs: 252 Atk / 252 Spe / 4 HP,≈740000-1100000 ₽

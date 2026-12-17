@@ -1,17 +1,42 @@
-Step,Code,Species,Gender,Nature,IVs (31),Held item,Item price,Consumed?,Role / Source,Acquisition cost (estimate)
-1,PG,Gyarados,Male,Any,none needed,— (no item),0,YES (in Gen 1),"DD donor — learns Dragon Dance at lv 44 (Magikarp → level up). Water 2/Dragon = compatible. Pairs with the female Dratini to pass DD into the line","Magikarp catch + leveling to 44 — free"
-1,F0,Dratini,FEMALE (the only one you need!),Adamant,no required 31s,Everstone,15000,YES (in Gen 1),"The egg is always the mother's species — this one female is the ONLY way DD enters the male Dratini line (Gyarados + Ditto would give a Gyarados egg, not Dratini)","wild / Market / GTS / clan — ~0-50000"
-1,C1,Dratini MALE,Male (gender fee 12000),Adamant,Dragon Dance + luck,Everstone,15000,YES (in Gen 2),"Produced by Gen 1 — has DD (deterministic pass). From here on everything is MALE + Ditto",Gen 1 egg (42000/egg · median 1-2 attempts)
-2,P1,Ditto,Genderless,Any,31 Atk,Power Bracer,40000,YES (in Gen 2),Locks Atk via Power item (rule 0.37.17) — pairs with the male Dratini,"wild (rare) / Market / clan Registry — find one with 31 Atk"
-2,C2,Dratini MALE,Male (gender fee 12000),Adamant,DD + 31 Atk + luck,Everstone,15000,YES (in Gen 3),Produced by Gen 2 — keep the child with the most 31s,Gen 2 egg (82000/egg · median 2-3 attempts)
-3,P2,Ditto,Genderless,Any,31 HP,Power Weight,40000,YES (in Gen 3),Locks HP,wild / Market / clan Registry
-3,C3,Dratini MALE,Male (gender fee 12000),Adamant,DD + 31 Atk/HP,Everstone,15000,YES (in Gen 4),Produced by Gen 3,Gen 3 egg (82000/egg)
-4,P3,Ditto,Genderless,Any,31 Spe,Power Anklet,40000,YES (in Gen 4),Locks Spe,wild / Market / clan Registry
-4,C4,Dratini MALE,Male (gender fee 12000),Adamant,DD + 31 Atk/HP/Spe,Everstone,15000,YES (in Gen 5),Produced by Gen 4,Gen 4 egg (82000/egg)
-5,P4,Ditto,Genderless,Any,31 Def,Power Belt,40000,YES (in Gen 5),Locks Def,wild / Market / clan Registry
-5,C5,Dratini MALE,Male (gender fee 12000),Adamant,DD + 31 Atk/HP/Spe/Def,Everstone,15000,YES (in Gen 6),Produced by Gen 5,Gen 5 egg (82000/egg)
-6,P5,Ditto,Genderless,Any,31 SpD,Power Band,40000,YES (in Gen 6),Locks SpD,wild / Market / clan Registry
-6,C6,Dratini MALE,Male (gender fee 12000),Adamant,DD + 5x31 (SpA trash),Everstone,15000,YES (in Gen 7),Produced by Gen 6 — a ready 5x31!,Gen 6 egg (82000/egg)
-7,P6,Ditto PERFECT,Genderless,Any,6x31,Power Lens,40000,YES (in Gen 7),The star — makes Gen 7 100% guaranteed (both parents 31 everywhere),clan Registry loan or Market (precious!)
-7,C7,Dratini FINAL MALE,Male (gender fee 12000),Adamant,6x31 + Dragon Dance,—,0,NO — this is the prize 🎯,Produced by Gen 7 deterministically (1 attempt),Train to lv55 → PERFECT DRAGONITE
-,,Dragonite,MALE,Adamant,6x31,—,0,—,Ability: Inner Focus · Moves: Dragon Dance / Dragon Claw / Earthquake / Extreme Speed · Universal male donor for the whole Dragon egg group,EVs: 252 Atk / 252 Spe / 4 HP
+Category,Code,Species,Gender,Nature,IVs (31),Quantity,Held item,Role / Note,Unit cost (estimate),Total (estimate)
+STOCK,S01,Ditto,Genderless,Any,31 HP,10,—,Safety: 10 per stat — one burns per failed generation,Market/clan/wild (rare),—
+STOCK,S02,Ditto,Genderless,Any,31 Atk,10,—,Safety — locks Atk (Power Bracer),Market/clan/wild (rare),—
+STOCK,S03,Ditto,Genderless,Any,31 Def,10,—,Safety — locks Def (Power Belt),Market/clan/wild (rare),—
+STOCK,S04,Ditto,Genderless,Any,31 SpA,10,—,Safety — locks SpA (Power Lens),Market/clan/wild (rare),—
+STOCK,S05,Ditto,Genderless,Any,31 SpD,10,—,Safety — locks SpD (Power Band),Market/clan/wild (rare),—
+STOCK,S06,Ditto,Genderless,Any,31 Spe,10,—,Safety — locks Spe (Power Anklet),Market/clan/wild (rare),—
+STOCK,S07,Gyarados,Male,Any,31 HP,5,—,DD donor (lv44) + spare IV donor for the line,Magikarp leveling — free,0
+STOCK,S08,Gyarados,Male,Any,31 Atk,5,—,DD donor + spare,Magikarp leveling — free,0
+STOCK,S09,Gyarados,Male,Any,31 Def,5,—,DD donor + spare,Magikarp leveling — free,0
+STOCK,S10,Gyarados,Male,Any,31 SpA,5,—,DD donor + spare,Magikarp leveling — free,0
+STOCK,S11,Gyarados,Male,Any,31 SpD,5,—,DD donor + spare,Magikarp leveling — free,0
+STOCK,S12,Gyarados,Male,Any,31 Spe,5,—,DD donor + spare,Magikarp leveling — free,0
+STOCK,S13,Dratini,Male,Adamant,31 HP,5,Everstone (when breeding),Spare line fathers — 5 per stat,"wild/Market — cheap, 1/32 per stat",~0-50000
+STOCK,S14,Dratini,Male,Adamant,31 Atk,5,Everstone (when breeding),Spare line fathers,wild/Market,~0-50000
+STOCK,S15,Dratini,Male,Adamant,31 Def,5,Everstone (when breeding),Spare line fathers,wild/Market,~0-50000
+STOCK,S16,Dratini,Male,Adamant,31 SpA,5,Everstone (when breeding),Spare line fathers,wild/Market,~0-50000
+STOCK,S17,Dratini,Male,Adamant,31 SpD,5,Everstone (when breeding),Spare line fathers,wild/Market,~0-50000
+STOCK,S18,Dratini,Male,Adamant,31 Spe,5,Everstone (when breeding),Spare line fathers,wild/Market,~0-50000
+STOCK,S19,Dratini,FEMALE,Adamant,31 HP,5,Everstone (when breeding),Spare mothers — the egg comes from these,wild/Market,~0-50000
+STOCK,S20,Dratini,FEMALE,Adamant,31 Atk,5,Everstone (when breeding),Spare mothers,wild/Market,~0-50000
+STOCK,S21,Dratini,FEMALE,Adamant,31 Def,5,Everstone (when breeding),Spare mothers,wild/Market,~0-50000
+STOCK,S22,Dratini,FEMALE,Adamant,31 SpA,5,Everstone (when breeding),Spare mothers,wild/Market,~0-50000
+STOCK,S23,Dratini,FEMALE,Adamant,31 SpD,5,Everstone (when breeding),Spare mothers,wild/Market,~0-50000
+STOCK,S24,Dratini,FEMALE,Adamant,31 Spe,5,Everstone (when breeding),Spare mothers,wild/Market,~0-50000
+STOCK,SUM,TOTAL STOCK,—,—,—,150,—,60 Ditto + 30 Gyarados ♂ + 30 Dratini ♂ + 30 Dratini ♀,—,—
+GEN 1,PG,Gyarados,Male,Any,none required,1,— (no item),DD donor — learns Dragon Dance at lv 44 (Magikarp → leveling). Water 2/Dragon = compatible. DD passes because it is an egg move of Dratini,Magikarp catch + leveling to 44 — free,0
+GEN 1,F0,Dratini,FEMALE (from stock S13-S24),Adamant,none required,Everstone,15000,The egg is always the mother's species — ONE female puts DD into the male line,from stock,0
+GEN 1,C1,Dratini MALE,Male (gender fee 12000),Adamant,Dragon Dance + luck,Everstone,15000,Produced by Gen 1 — has DD (deterministic). From here on ALL male × Ditto,Gen 1 egg (42000/egg · median 1-2 attempts),84000
+GEN 2,P1,Ditto,Genderless,Any,31 Atk,1,Power Bracer,Locks Atk (rule 0.37.17) — pairs with the male Dratini,from stock S02,40000
+GEN 2,C2,Dratini MALE,Male (gender fee 12000),Adamant,DD + 31 Atk + luck,Everstone,15000,Produced by Gen 2 — keep the child with the most 31s,Gen 2 egg (82000/egg · median 2-3 attempts),205000
+GEN 3,P2,Ditto,Genderless,Any,31 HP,1,Power Weight,Locks HP,from stock S01,40000
+GEN 3,C3,Dratini MALE,Male (gender fee 12000),Adamant,DD + 31 Atk/HP,Everstone,15000,Produced by Gen 3,Gen 3 egg (82000/egg),82000
+GEN 4,P3,Ditto,Genderless,Any,31 Spe,1,Power Anklet,Locks Spe,from stock S06,40000
+GEN 4,C4,Dratini MALE,Male (gender fee 12000),Adamant,DD + 31 Atk/HP/Spe,Everstone,15000,Produced by Gen 4,Gen 4 egg (82000/egg),82000
+GEN 5,P4,Ditto,Genderless,Any,31 Def,1,Power Belt,Locks Def,from stock S03,40000
+GEN 5,C5,Dratini MALE,Male (gender fee 12000),Adamant,DD + 31 Atk/HP/Spe/Def,Everstone,15000,Produced by Gen 5,Gen 5 egg (82000/egg),82000
+GEN 6,P5,Ditto,Genderless,Any,31 SpD,1,Power Band,Locks SpD,from stock S05,40000
+GEN 6,C6,Dratini MALE,Male (gender fee 12000),Adamant,DD + 5x31 (SpA trash),Everstone,15000,Produced by Gen 6 — a ready 5x31!,Gen 6 egg (82000/egg),82000
+GEN 7,P6,Ditto PERFECT,Genderless,Any,6x31,1,Power Lens,The star — makes Gen 7 100% guaranteed,clan Registry loan or Market (precious!),40000
+GEN 7,C7,Dratini FINAL MALE,Male (gender fee 12000),Adamant,6x31 + Dragon Dance,—,0,NO — this is the prize 🎯,Produced by Gen 7 deterministically (1 attempt),82000
+FINAL,FIN,Dragonite,MALE,Adamant,6x31,1,— (no item),Ability: Inner Focus · Moves: Dragon Dance / Dragon Claw / Earthquake / Extreme Speed · Universal male donor for the Dragon egg group,EVs: 252 Atk / 252 Spe / 4 HP,≈740000-1100000 ₽
