@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dragonite 6×31 — Breeding Tree</title>
+<style>
+:root{--bg:#080e19;--card:#0d1626;--line:#22314d;--txt:#e8eef8;--muted:#8ba1c2;--gold:#ffd76a;--pink:#ff8eb6;--cyan:#69e0e8;--green:#8ce5b0;--purple:#c9a7ff;--orange:#ffb46a;--red:#ff7a7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 50% -100px,#12203a,var(--bg));color:var(--txt);font:15px/1.5 'Segoe UI',system-ui,sans-serif;padding:28px 16px 60px}
+.wrap{max-width:860px;margin:0 auto}
+h1{text-align:center;font-size:26px;letter-spacing:2px;color:var(--gold)}
+h1 small{display:block;font-size:13px;letter-spacing:4px;color:var(--muted);margin-top:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:18px 0 26px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.gen{position:relative;margin:0 auto 0;max-width:640px}
+.gen-head{display:flex;align-items:center;gap:10px;margin:26px 0 10px}
+.gen-badge{background:linear-gradient(135deg,#1d3a5f,#12253c);border:1px solid var(--line);border-radius:20px;padding:3px 14px;font-weight:700;color:var(--cyan);font-size:13px;white-space:nowrap}
+.gen-title{color:var(--muted);font-size:13px}
+.pair{display:grid;grid-template-columns:1fr 34px 1fr;gap:0;align-items:stretch}
+.parent{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.parent.ditto{border-color:var(--purple)}
+.parent.gyarados{border-color:var(--orange)}
+.parent.female{border-color:var(--pink)}
+.parent.child{border-color:var(--green)}
+.parent.final{border-color:var(--gold);background:linear-gradient(160deg,#2a2410,#0d1626)}
+.consumed{position:absolute;top:8px;right:10px;font-size:10px;color:var(--red);font-weight:700;letter-spacing:1px}
+.p-species{font-weight:700;font-size:15px}
+.p-sex{font-size:11px;color:var(--muted);margin-left:6px}
+.p-meta{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:10.5px;background:#16233b;border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:var(--muted)}
+.chip.iv{color:var(--green);border-color:#2e5f4a}
+.chip.item{color:var(--gold);border-color:#5f512e}
+.chip.fee{color:var(--cyan)}
+.x{display:flex;align-items:center;justify-content:center;color:var(--red);font-weight:800;font-size:18px}
+.arrow{display:flex;flex-direction:column;align-items:center;margin:2px 0 2px}
+.arrow .line{width:2px;height:22px;background:linear-gradient(var(--line),var(--green))}
+.arrow .head{color:var(--green);font-size:13px;line-height:8px}
+.result{display:flex;justify-content:center}
+.childbox{width:100%;max-width:520px}
+.plus-note{font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.total{max-width:640px;margin:30px auto 0;background:var(--card);border:1px solid #5f512e;border-radius:14px;padding:16px 20px}
+.total h3{color:var(--gold);font-size:15px;margin-bottom:8px}
+.total table{width:100%;border-collapse:collapse;font-size:13px}
+.total td{padding:4px 6px;border-bottom:1px solid var(--line)}
+.total td:last-child{text-align:right;color:var(--gold);font-weight:700}
+.total tr.grand td{border:none;font-size:15px;padding-top:10px}
+.warn{max-width:640px;margin:14px auto 0;font-size:12.5px;color:var(--muted);background:#1a1220;border:1px solid #4a2e42;border-radius:12px;padding:12px 16px}
+.warn b{color:var(--pink)}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🐉 DRAGONITE 6×31<small>ADAMANT · DRAGON DANCE · ΔΙΕΒΔΟΜΑΔΙΚΟ BREEDING TREE</small></h1>
+<div class="legend">
+<span><i class="dot" style="background:var(--orange)"></i>Gyarados (DD δότης)</span>
+<span><i class="dot" style="background:var(--pink)"></i>Μοναδική θηλυκή</span>
+<span><i class="dot" style="background:var(--purple)"></i>Ditto</span>
+<span><i class="dot" style="background:var(--green)"></i>Ενδιάμεσο παιδί</span>
+<span><i class="dot" style="background:var(--gold)"></i>Τελικό</span>
+<span><i class="dot" style="background:var(--red)"></i>Καταναλώνεται</span>
+</div>
+
+<!-- Γ1 -->
+<div class="gen">
+<div class="gen-head"><span class="gen-badge">Γ1 · DD</span><span class="gen-title">Το Dragon Dance μπαίνει στη γραμμή — το αυγό είναι πάντα του είδους της μητέρας</span></div>
+<div class="pair">
+<div class="parent gyarados"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">Gyarados <span class="p-sex">♂</span></div><div class="p-meta"><span class="chip">Dragon Dance @ lv44</span><span class="chip">Water 2/Dragon ✓</span><span class="chip fee">δωρεάν (Magikarp→lv44)</span></div></div>
+<div class="x">×</div>
+<div class="parent female"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">Dratini <span class="p-sex">♀ ΜΟΝΑΔΙΚΗ</span></div><div class="p-meta"><span class="chip">Adamant</span><span class="chip item">Everstone 15k</span><span class="chip">αυγό = Dratini ✓</span></div></div>
+</div>
+<div class="arrow"><div class="line"></div><div class="head">▼</div></div>
+<div class="result"><div class="childbox"><div class="parent child"><div class="p-species">C1 · Dratini ♂ <span class="p-sex">με Dragon Dance</span></div><div class="p-meta"><span class="chip">Adamant (Everstone)</span><span class="chip fee">gender fee 12k</span><span class="chip fee">αυγό 42k · 1-2 attempts</span></div></div><div class="plus-note">Από εδώ και πέρα: ΟΛΑ αρσενικά × Ditto</div></div></div>
+</div>
+
+<!-- Γ2 -->
+<div class="gen">
+<div class="gen-head"><span class="gen-badge">Γ2 · Atk</span><span class="gen-title">Power Bracer κλειδώνει το Attack (κανόνας 0.37.17)</span></div>
+<div class="pair">
+<div class="parent child"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">C1 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD ✓</span><span class="chip item">Everstone 15k</span></div></div>
+<div class="x">×</div>
+<div class="parent ditto"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">Ditto <span class="p-sex">⊘</span></div><div class="p-meta"><span class="chip iv">31 Atk</span><span class="chip item">Power Bracer 40k</span></div></div>
+</div>
+<div class="arrow"><div class="line"></div><div class="head">▼</div></div>
+<div class="result"><div class="childbox"><div class="parent child"><div class="p-species">C2 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 31 Atk εγγυημένο</span><span class="chip fee">αυγό 82k · 2-3 attempts</span></div></div></div></div>
+</div>
+
+<!-- Γ3 -->
+<div class="gen">
+<div class="gen-head"><span class="gen-badge">Γ3 · HP</span><span class="gen-title">Power Weight κλειδώνει το HP</span></div>
+<div class="pair">
+<div class="parent child"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">C2 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 31 Atk</span><span class="chip item">Everstone 15k</span></div></div>
+<div class="x">×</div>
+<div class="parent ditto"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">Ditto <span class="p-sex">⊘</span></div><div class="p-meta"><span class="chip iv">31 HP</span><span class="chip item">Power Weight 40k</span></div></div>
+</div>
+<div class="arrow"><div class="line"></div><div class="head">▼</div></div>
+<div class="result"><div class="childbox"><div class="parent child"><div class="p-species">C3 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 31 Atk + 31 HP</span><span class="chip fee">αυγό 82k</span></div></div></div></div>
+</div>
+
+<!-- Γ4 -->
+<div class="gen">
+<div class="gen-head"><span class="gen-badge">Γ4 · Spe</span><span class="gen-title">Power Anklet κλειδώνει το Speed</span></div>
+<div class="pair">
+<div class="parent child"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">C3 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 31 Atk/HP</span><span class="chip item">Everstone 15k</span></div></div>
+<div class="x">×</div>
+<div class="parent ditto"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">Ditto <span class="p-sex">⊘</span></div><div class="p-meta"><span class="chip iv">31 Spe</span><span class="chip item">Power Anklet 40k</span></div></div>
+</div>
+<div class="arrow"><div class="line"></div><div class="head">▼</div></div>
+<div class="result"><div class="childbox"><div class="parent child"><div class="p-species">C4 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 31 Atk/HP/Spe</span><span class="chip fee">αυγό 82k</span></div></div></div></div>
+</div>
+
+<!-- Γ5 -->
+<div class="gen">
+<div class="gen-head"><span class="gen-badge">Γ5 · Def</span><span class="gen-title">Power Belt κλειδώνει το Defense</span></div>
+<div class="pair">
+<div class="parent child"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">C4 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 31 Atk/HP/Spe</span><span class="chip item">Everstone 15k</span></div></div>
+<div class="x">×</div>
+<div class="parent ditto"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">Ditto <span class="p-sex">⊘</span></div><div class="p-meta"><span class="chip iv">31 Def</span><span class="chip item">Power Belt 40k</span></div></div>
+</div>
+<div class="arrow"><div class="line"></div><div class="head">▼</div></div>
+<div class="result"><div class="childbox"><div class="parent child"><div class="p-species">C5 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 31 Atk/HP/Spe/Def</span><span class="chip fee">αυγό 82k</span></div></div></div></div>
+</div>
+
+<!-- Γ6 -->
+<div class="gen">
+<div class="gen-head"><span class="gen-badge">Γ6 · SpD</span><span class="gen-title">Power Band κλειδώνει το Sp. Defense → έτοιμο 5×31</span></div>
+<div class="pair">
+<div class="parent child"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">C5 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 31 ×4</span><span class="chip item">Everstone 15k</span></div></div>
+<div class="x">×</div>
+<div class="parent ditto"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">Ditto <span class="p-sex">⊘</span></div><div class="p-meta"><span class="chip iv">31 SpD</span><span class="chip item">Power Band 40k</span></div></div>
+</div>
+<div class="arrow"><div class="line"></div><div class="head">▼</div></div>
+<div class="result"><div class="childbox"><div class="parent child"><div class="p-species">C6 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 5×31 (SpA trash)</span><span class="chip fee">αυγό 82k</span></div></div></div></div>
+</div>
+
+<!-- Γ7 -->
+<div class="gen">
+<div class="gen-head"><span class="gen-badge">Γ7 · SpA ⭐</span><span class="gen-title">Τέλειο Ditto → 100% εγγυημένο, 1 attempt</span></div>
+<div class="pair">
+<div class="parent child"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">C6 · Dratini ♂</div><div class="p-meta"><span class="chip iv">DD + 5×31</span><span class="chip item">Everstone 15k</span></div></div>
+<div class="x">×</div>
+<div class="parent ditto" style="border-color:var(--gold)"><span class="consumed">✖ ΦΑΓΕΤΑΙ</span><div class="p-species">Ditto ΤΕΛΕΙΟ <span class="p-sex">⊘ ⭐</span></div><div class="p-meta"><span class="chip iv">6×31</span><span class="chip item">Power Lens 40k</span><span class="chip fee">clan Registry δάνειο</span></div></div>
+</div>
+<div class="arrow"><div class="line"></div><div class="head">▼</div></div>
+<div class="result"><div class="childbox"><div class="parent final"><div class="p-species">🎯 C7 · Dratini ♂ ΤΕΛΙΚΟ</div><div class="p-meta"><span class="chip iv">6×31</span><span class="chip iv">Adamant</span><span class="chip iv">Dragon Dance</span><span class="chip fee">εγγυημένο — 1 αυγό</span></div><div class="plus-note">Train to lv 55 → 🐉</div></div></div></div>
+</div>
+
+<!-- FINAL -->
+<div class="gen">
+<div class="gen-head"><span class="gen-badge">🏆 ΤΕΛΙΚΟ</span><span class="gen-title">Ο καθολικός αρσενικός δότης για όλο το Dragon egg group</span></div>
+<div class="result"><div class="childbox"><div class="parent final" style="padding:18px"><div class="p-species" style="font-size:19px;color:var(--gold)">🐉 DRAGONITE ♂ · #149</div><div class="p-meta" style="margin-top:8px"><span class="chip iv">6×31 IVs</span><span class="chip iv">Adamant (+Atk −SpA)</span><span class="chip iv">Inner Focus</span><span class="chip iv">Dragon Dance</span><span class="chip iv">Dragon Claw</span><span class="chip iv">Earthquake</span><span class="chip iv">Extreme Speed</span><span class="chip fee">EVs 252 Atk / 252 Spe</span></div></div></div></div>
+</div>
+
+<div class="total">
+<h3>💰 ΤΑΜΕΙΟ</h3>
+<table>
+<tr><td>Γ1 — DD βήμα (fee 15k + Everstone 15k + gender 12k)</td><td>42.000 ₽</td></tr>
+<tr><td>Γ2-Γ7 — 6 γενιές × (fee 15k + Power item 40k + Everstone 15k + gender 12k)</td><td>492.000 ₽</td></tr>
+<tr><td>Extra attempts (median ×1.5 στις Γ2-Γ6)</td><td>~205.000 ₽</td></tr>
+<tr><td>Gyarados (Magikarp → lv 44)</td><td>0 ₽</td></tr>
+<tr class="grand"><td><b>ΣΥΝΟΛΟ</b> (χωρίς αγορές Ditto — με clan Registry δάνεια λιγότερο)</td><td><b>≈ 740.000 ₽</b></td></tr>
+</table>
+</div>
+
+<div class="warn">⚠️ <b>Ο κανόνας που καίει:</b> σε ΚΑΘΕ breeding και οι δύο γονείς + τα held items τους καταναλώνονται. Κάθε Ditto, Power item και Everstone είναι single-use. Το Power item περνάει το IV του γονέα που το κρατάει — γι' αυτό κάθε Ditto ΠΡΕΠΕΙ να έχει ήδη 31 στο stat που κλειδώνει.</div>
+
+<footer>Primal Order Clan · Breeding Compendium · Project Empire 0.37.50 · πηγή κανόνων: επίσημος οδηγός + update notes</footer>
+</div>
+</body>
+</html>
