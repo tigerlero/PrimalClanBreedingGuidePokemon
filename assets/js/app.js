@@ -212,10 +212,17 @@ async function translateAbilityEntries(entries,root){
     }catch{}
   }));
 }
+function isGenderlessSpecies(s){
+  if(!s||s.name==='ditto')return false;
+  const rate=window.POKEMON_REFERENCE?.species?.[s.id-1]?.genderRate;
+  return rate===-1;
+}
 function compatible(a,b){
   if(isNoEgg(a)||isNoEgg(b))return false;
   if(a.name==='ditto')return b.name!=='ditto';
   if(b.name==='ditto')return a.name!=='ditto';
+  // Genderless Pokémon (other than Ditto) can only breed with Ditto.
+  if(isGenderlessSpecies(a)||isGenderlessSpecies(b))return false;
   return a.groups.some(g=>b.groups.includes(g)&&g!=='Ditto'&&g!=='No Eggs Discovered');
 }
 function speciesCanBreedTogether(a,b){
@@ -1464,7 +1471,7 @@ const GENDER_SKEW={ '87.5M':['Chikorita','Bayleef','Meganium','Cyndaquil','Quila
   '87.5M':['Combee'],
   '100M':['Tauros','Hitmonlee','Hitmonchan','Hitmontop','Volbeat','Mothim','Gallade','Froslass?','Braviary?'],
   '100F':['Miltank','Kangaskhan','Illumise','Wormadam','Froslass','Vespiquen','Chansey','Blissey','Cresselia'],
-  'D-only':['Magnemite','Magneton','Magnezone','Voltorb','Electrode','Porygon','Porygon2','Porygon-Z','Staryu','Starmie','Bronzor','Bronzong','Baltoy','Claydol','Lunatone','Solrock','Beldum','Metang','Metagross','Castform','Shedinja','Golurk','Golett','Rotom','Unown','Carbink?','Phione','Manaphy'] };
+  'D-only':['Magnemite','Magneton','Voltorb','Electrode','Staryu','Starmie','Porygon','Porygon2','Shedinja','Lunatone','Solrock','Baltoy','Claydol','Beldum','Metang','Metagross','Bronzor','Bronzong','Magnezone','Porygon-Z','Rotom','Phione','Manaphy'] };
 const SKEW_BY_ID={};
 (()=>{const byName={};(window.POKEMON_REFERENCE&&window.POKEMON_REFERENCE.pokemon||[]).forEach(p=>byName[p.name]=p.id);
 for(const [ratio,names] of Object.entries(GENDER_SKEW))for(const n of names){if(n.endsWith('?'))continue;const id=byName[n.toLowerCase()];if(id)SKEW_BY_ID[id]=ratio}})();
